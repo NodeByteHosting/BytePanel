@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/empty";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/session";
+import { getPanelSettings } from "@/lib/settings";
 import { cn } from "@/lib/utils";
 
 import { PageBody, PageHeader } from "./components/page-header";
@@ -20,6 +21,7 @@ import { ServerGrid } from "./components/server-grid";
 
 const DashboardPage = async () => {
   const user = await requireUser();
+  const settings = await getPanelSettings();
   const rows = await prisma.server.findMany({
     include: {
       allocation: { select: { ip: true, ipAlias: true, port: true } },
@@ -63,7 +65,11 @@ const DashboardPage = async () => {
   if (servers.length === 0) {
     return (
       <>
-        <PageHeader actions={newServerAction} title="Servers" />
+        {settings.billingProvider === "nobilling" ? (
+          <PageHeader title="Servers" />
+        ) : (
+          <PageHeader actions={newServerAction} title="Servers" />
+        )}
         <PageBody wide>
           <Empty>
             <EmptyHeader>
@@ -88,12 +94,14 @@ const DashboardPage = async () => {
               </EmptyDescription>
             </EmptyHeader>
             <EmptyContent>
-              <Button asChild size="lg">
-                <Link href="/dashboard/new" prefetch={false}>
-                  <PlusIcon />
-                  Create your first server
-                </Link>
-              </Button>
+              {settings.billingProvider === "nobilling" ? null : (
+                <Button asChild size="lg">
+                  <Link href="/dashboard/new" prefetch={false}>
+                    <PlusIcon />
+                    Create your first server
+                  </Link>
+                </Button>
+              )}
             </EmptyContent>
           </Empty>
         </PageBody>

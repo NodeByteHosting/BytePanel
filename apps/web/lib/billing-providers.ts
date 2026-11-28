@@ -4,6 +4,7 @@ export const BILLING_PROVIDERS = [
   "blesta",
   "paymenter",
   "builtin",
+  "nobilling",
 ] as const;
 
 export type BillingProvider = (typeof BILLING_PROVIDERS)[number];
@@ -34,6 +35,12 @@ export const BILLING_PROVIDER_INFO: Record<
     label: "BytePay",
     setup:
       "Add a BytePanel server in BytePay with the API URL and key below, then set the BYTEPAY_* variables for sign-in.",
+  },
+  nobilling: {
+    description: "Just using BytePanel for personal use? Disable Billing!",
+    external: false,
+    label: "No Billing",
+    setup: "No setup needed!",
   },
   paymenter: {
     description: "Sell servers in Paymenter. Customers order and pay there.",

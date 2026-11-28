@@ -466,6 +466,7 @@ enum BillingProvider {
   blesta
   paymenter
   builtin
+  nobilling
 }
 
 model PanelSettings {
