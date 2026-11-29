@@ -2,7 +2,7 @@ import "server-only";
 import type { Node } from "@prisma/client";
 import { NextResponse } from "next/server";
 
-import type { DaemonClient } from "@/lib/daemon/client";
+import type { Daemon } from "@/lib/daemon/client";
 import { DaemonError, daemonFor } from "@/lib/daemon/client";
 import type { ServerRole } from "@/lib/server-roles";
 
@@ -14,7 +14,7 @@ type Handler<P> = (ctx: {
   request: Request;
   params: P;
   access: ServerAccess & { server: ServerAccess["server"] & { node: Node } };
-  daemon: DaemonClient;
+  daemon: Daemon;
 }) => Promise<Response>;
 
 export const daemonRoute =

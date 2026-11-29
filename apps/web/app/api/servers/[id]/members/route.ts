@@ -3,6 +3,7 @@ import { ulid } from "ulid";
 import { z } from "zod";
 
 import { prisma } from "@/lib/db";
+import { demoForbidden, isDemoUser } from "@/lib/demo/guard";
 import { env } from "@/lib/env";
 import { sendServerInviteEmail, sendServerMemberAddedEmail } from "@/lib/mail";
 import { requireServerRole } from "@/lib/rbac";
@@ -56,12 +57,13 @@ export const GET = async (
   return NextResponse.json({ invites, members, owner: server?.user ?? null });
 };
 
-export const POST = async (
+type SessionUser = Awaited<ReturnType<typeof requireUser>>;
+
+const createInvite = async (
   req: Request,
-  { params }: { params: Promise<{ id: string }> }
+  serverId: string,
+  user: SessionUser
 ) => {
-  const { id: serverId } = await params;
-  const user = await requireUser();
   const userRole = (user as { role?: string }).role ?? "user";
   const userSuperAdmin = (user as { superAdmin?: boolean }).superAdmin ?? false;
 
@@ -178,4 +180,16 @@ export const POST = async (
   });
 
   return NextResponse.json({ invite, type: "invited" }, { status: 201 });
+};
+
+export const POST = async (
+  req: Request,
+  { params }: { params: Promise<{ id: string }> }
+) => {
+  const { id: serverId } = await params;
+  const user = await requireUser();
+  if (isDemoUser(user)) {
+    return demoForbidden();
+  }
+  return createInvite(req, serverId, user);
 };

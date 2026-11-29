@@ -19,6 +19,7 @@ export interface Branding {
   supportUrl: string | null;
   signUpEnabled: boolean;
   bytepayLogin: boolean;
+  demoMode: boolean;
 }
 
 export interface PanelSettings extends Omit<
@@ -35,6 +36,7 @@ const DEFAULTS: PanelSettings = {
   billingApiKeyHint: null,
   billingProvider: "bytepay",
   currency: "GBP",
+  demoMode: false,
   logoUrl: null,
   panelName: DEFAULT_PANEL_NAME,
   storeUrl: null,
@@ -54,6 +56,7 @@ export const readPanelSettings = async (): Promise<PanelSettings> => {
     billingApiKeyHint: row.billingApiKeyHint,
     billingProvider: row.billingProvider,
     currency: row.currency,
+    demoMode: row.demoMode,
     logoUrl: row.logoUrl,
     panelName: row.panelName,
     storeUrl: row.storeUrl,
@@ -79,10 +82,17 @@ export const signUpOpen = async (provider: BillingProvider): Promise<boolean> =>
   provider === "builtin" || (await prisma.user.count()) === 0;
 
 export const getBranding = async (): Promise<Branding> => {
-  const { billingProvider, panelName, logoUrl, websiteUrl, supportUrl } =
-    await getPanelSettings();
+  const {
+    billingProvider,
+    demoMode,
+    panelName,
+    logoUrl,
+    websiteUrl,
+    supportUrl,
+  } = await getPanelSettings();
   return {
     bytepayLogin: customersUseBytepay(billingProvider),
+    demoMode,
     logoUrl,
     panelName,
     signUpEnabled: await signUpOpen(billingProvider),

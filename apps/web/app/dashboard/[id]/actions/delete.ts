@@ -5,6 +5,7 @@ import { z } from "zod";
 
 import { logEvent } from "@/lib/audit";
 import { DaemonError } from "@/lib/daemon/client";
+import { demoFailure, isDemoUser } from "@/lib/demo/guard";
 import { sendServerDeletedEmail } from "@/lib/mail";
 import { getServerAccess } from "@/lib/servers/access";
 import { destroyServer } from "@/lib/servers/service";
@@ -27,6 +28,9 @@ export const deleteServer = async (
     return { error: "Not found", ok: false };
   }
   const { server, user } = access;
+  if (isDemoUser(user)) {
+    return demoFailure();
+  }
 
   try {
     await destroyServer(server.id);

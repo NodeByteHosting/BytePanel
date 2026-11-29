@@ -3,6 +3,7 @@ import { requireSuperAdmin } from "@/lib/session";
 import { getPanelSettings } from "@/lib/settings";
 
 import { PageBody, PageHeader } from "../../dashboard/components/page-header";
+import { DemoModeForm } from "./demo-mode-form";
 import { BillingForm, BrandingForm } from "./settings-client";
 import type { BillingValues } from "./settings-client";
 
@@ -42,6 +43,7 @@ const AdminSettingsPage = async () => {
               storeUrl: settings.storeUrl ?? "",
             }}
           />
+          <DemoModeForm enabled={settings.demoMode} />
         </div>
       </PageBody>
     </>

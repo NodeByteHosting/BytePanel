@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import { startCheckout } from "@/lib/billing/service";
 import { prisma } from "@/lib/db";
+import { demoFailure, isDemoUser } from "@/lib/demo/guard";
 import { paypalEnabled, stripeEnabled } from "@/lib/env";
 import { requireUser } from "@/lib/session";
 import { getPanelSettings } from "@/lib/settings";
@@ -21,10 +22,12 @@ export type PlaceOrderResult =
   | { ok: true; url: string }
   | { error: string; ok: false };
 
-export const placeOrder = async (
+type SessionUser = Awaited<ReturnType<typeof requireUser>>;
+
+const submitOrder = async (
+  user: SessionUser,
   input: z.input<typeof orderSchema>
 ): Promise<PlaceOrderResult> => {
-  const user = await requireUser();
   const parsed = orderSchema.safeParse(input);
   if (!parsed.success) {
     return { error: "Choose a plan and a game", ok: false };
@@ -107,4 +110,11 @@ export const placeOrder = async (
       ok: false,
     };
   }
+};
+
+export const placeOrder = async (
+  input: z.input<typeof orderSchema>
+): Promise<PlaceOrderResult> => {
+  const user = await requireUser();
+  return isDemoUser(user) ? demoFailure() : submitOrder(user, input);
 };

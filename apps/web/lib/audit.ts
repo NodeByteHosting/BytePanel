@@ -57,6 +57,7 @@ export type AuditAction =
   | "admin.settings.billing_changed"
   | "admin.settings.api_key_generated"
   | "admin.settings.api_key_revoked"
+  | "admin.settings.demo_mode_changed"
   | "application.user.create"
   | "application.server.create"
   | "application.server.suspend"

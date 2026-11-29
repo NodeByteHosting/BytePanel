@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 
 import { Panel, PanelCard } from "@/components/panel";
 import { Badge } from "@/components/ui/badge";
-import { DaemonClient } from "@/lib/daemon/client";
+import { daemonFor } from "@/lib/daemon/client";
 import { buildNodeDaemonConfig } from "@/lib/daemon/configuration";
 import { prisma } from "@/lib/db";
 import { API_URL } from "@/lib/env";
@@ -27,7 +27,7 @@ import { AllocationManager, CopyBlock, NodeDangerZone } from "./node-client";
 
 const fetchSystem = async (node: Node) => {
   try {
-    return { info: await new DaemonClient(node).system(), ok: true as const };
+    return { info: await daemonFor(node).system(), ok: true as const };
   } catch (error) {
     return {
       error: error instanceof Error ? error.message : "unreachable",

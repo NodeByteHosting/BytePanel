@@ -3,11 +3,20 @@ import { passkey } from "@better-auth/passkey";
 import { compare } from "bcryptjs";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
-import { APIError, createAuthMiddleware } from "better-auth/api";
+import {
+  APIError,
+  createAuthMiddleware,
+  getSessionFromCtx,
+} from "better-auth/api";
 import { hashPassword, verifyPassword } from "better-auth/crypto";
 import { nextCookies } from "better-auth/next-js";
 import { admin, genericOAuth, twoFactor } from "better-auth/plugins";
 
+import {
+  DEMO_DISABLED_MESSAGE,
+  DEMO_EMAIL,
+  isDemoUserId,
+} from "@/lib/demo/constants";
 import { bytepayEnabled, env } from "@/lib/env";
 import { loginLinks } from "@/lib/login-link-plugin";
 import { sendPasswordResetEmail, sendWelcomeEmail } from "@/lib/mail";
@@ -31,6 +40,28 @@ const findRole = (where: { email: string } | { id: string }) =>
     select: { role: true, superAdmin: true },
     where,
   });
+
+// Account changes the shared demo account must not make.
+const DEMO_BLOCKED_PATHS = new Set([
+  "/change-email",
+  "/change-password",
+  "/delete-user",
+  "/link-social",
+  "/revoke-other-sessions",
+  "/revoke-session",
+  "/revoke-sessions",
+  "/set-password",
+  "/unlink-account",
+  "/update-user",
+]);
+const DEMO_BLOCKED_PREFIXES = ["/two-factor/", "/passkey/"];
+
+const demoBlocked = (path: string) =>
+  DEMO_BLOCKED_PATHS.has(path) ||
+  DEMO_BLOCKED_PREFIXES.some((prefix) => path.startsWith(prefix));
+
+const demoForbidden = () =>
+  new APIError("FORBIDDEN", { message: DEMO_DISABLED_MESSAGE });
 
 const bytepayPlugins = () =>
   bytepayEnabled
@@ -98,6 +129,9 @@ export const auth = betterAuth({
     account: {
       create: {
         before: async (account) => {
+          if (isDemoUserId(account.userId)) {
+            throw demoForbidden();
+          }
           if (account.providerId !== BYTEPAY) {
             return;
           }
@@ -147,12 +181,25 @@ export const auth = betterAuth({
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
       if (
+        (ctx.path === "/request-password-reset" ||
+          ctx.path === "/forget-password") &&
+        String(ctx.body?.email ?? "").toLowerCase() === DEMO_EMAIL
+      ) {
+        throw demoForbidden();
+      }
+      if (demoBlocked(ctx.path)) {
+        const session = await getSessionFromCtx(ctx);
+        if (isDemoUserId(session?.user.id)) {
+          throw demoForbidden();
+        }
+      }
+      if (
         ctx.path === "/sign-in/email" &&
         customersUseBytepay(await getBillingProvider())
       ) {
         const email = String(ctx.body?.email ?? "").toLowerCase();
         const owner = await findRole({ email });
-        if (owner && !isStaffAccount(owner)) {
+        if (owner && !isStaffAccount(owner) && email !== DEMO_EMAIL) {
           throw new APIError("UNAUTHORIZED", {
             message: "Invalid email or password",
           });

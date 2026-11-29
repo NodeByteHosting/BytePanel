@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 
 import { logEvent } from "@/lib/audit";
 import { prisma } from "@/lib/db";
+import { demoForbidden, isDemoUser } from "@/lib/demo/guard";
 import { requireUser } from "@/lib/session";
 import { generateSftpPassword } from "@/lib/sftp";
 
@@ -10,6 +11,9 @@ export const runtime = "nodejs";
 
 export const POST = async () => {
   const user = await requireUser();
+  if (isDemoUser(user)) {
+    return demoForbidden();
+  }
   const password = generateSftpPassword();
   const passwordHash = await hashPassword(password);
   await prisma.sftpCredential.upsert({

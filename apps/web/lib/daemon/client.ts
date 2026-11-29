@@ -12,6 +12,9 @@ import type {
 } from "@bytepanel/protocol";
 import type { Node } from "@prisma/client";
 
+import { isDemoNode } from "@/lib/demo/constants";
+import { demoDaemon } from "@/lib/demo/daemon";
+
 import { DaemonError } from "./errors";
 import { nodeToken } from "./tokens";
 import { daemonBaseUrl } from "./urls";
@@ -267,4 +270,8 @@ export class DaemonClient {
   }
 }
 
-export const daemonFor = (node: Node) => new DaemonClient(node);
+/** The public surface of a node daemon, real or simulated. */
+export type Daemon = Pick<DaemonClient, keyof DaemonClient>;
+
+export const daemonFor = (node: Node): Daemon =>
+  isDemoNode(node) ? demoDaemon : new DaemonClient(node);

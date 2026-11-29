@@ -5,6 +5,7 @@ import { cache } from "react";
 
 import { DaemonClient } from "@/lib/daemon/client";
 import { prisma } from "@/lib/db";
+import { DEMO_NODE_ID } from "@/lib/demo/constants";
 import {
   getLatestRelease,
   getUpdateBeta,
@@ -25,7 +26,10 @@ export const getUpdateOverview = cache(async () => {
   const [panelLatest, agentLatest, nodes] = await Promise.all([
     getLatestRelease("panel", { beta }),
     getLatestRelease("agent", { beta }),
-    prisma.node.findMany({ orderBy: { name: "asc" } }),
+    prisma.node.findMany({
+      orderBy: { name: "asc" },
+      where: { id: { not: DEMO_NODE_ID } },
+    }),
   ]);
   const agents = await Promise.all(nodes.map((node) => fetchAgent(node)));
 
