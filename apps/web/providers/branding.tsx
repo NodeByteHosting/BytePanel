@@ -7,6 +7,7 @@ import type { Branding } from "@/lib/settings";
 
 const BrandingContext = createContext<Branding>({
   bytepayLogin: false,
+  demoMode: false,
   logoUrl: null,
   panelName: "BytePanel",
   signUpEnabled: true,

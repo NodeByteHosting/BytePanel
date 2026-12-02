@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { prisma } from "@/lib/db";
+import { demoForbidden, isDemoUser } from "@/lib/demo/guard";
 import { requireUser } from "@/lib/session";
 import {
   deleteObject,
@@ -54,6 +55,9 @@ export const GET = async (request: Request) => {
 
 export const POST = async (request: Request) => {
   const user = await requireUser();
+  if (isDemoUser(user)) {
+    return demoForbidden();
+  }
   if (!storageConfigured()) {
     return NextResponse.json(
       { error: "Avatar uploads are not available" },
@@ -102,6 +106,9 @@ export const POST = async (request: Request) => {
 
 export const DELETE = async () => {
   const user = await requireUser();
+  if (isDemoUser(user)) {
+    return demoForbidden();
+  }
   if (!user.image) {
     return NextResponse.json({ ok: true });
   }

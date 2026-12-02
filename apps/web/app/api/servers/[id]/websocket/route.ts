@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import { signWebsocketToken } from "@/lib/daemon/jwt";
 import { daemonWebsocketUrl } from "@/lib/daemon/urls";
+import { isDemoNode } from "@/lib/demo/constants";
 import { getServerAccess } from "@/lib/servers/access";
 import { daemonPermissionsFor } from "@/lib/servers/permissions";
 
@@ -25,6 +26,12 @@ export const GET = async (
   }
   if (server.status === "suspended" && !isSystemAdmin) {
     return NextResponse.json({ error: "Server is suspended" }, { status: 403 });
+  }
+  if (isDemoNode(server.node)) {
+    return NextResponse.json(
+      { demo: true, socket: "", token: "" },
+      { headers: { "cache-control": "no-store" } }
+    );
   }
   const token = await signWebsocketToken(server.node, {
     permissions: daemonPermissionsFor(role, isSystemAdmin),

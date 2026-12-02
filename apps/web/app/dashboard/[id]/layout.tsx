@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { prisma } from "@/lib/db";
+import { isDemoNode } from "@/lib/demo/constants";
 import { requireServerRole } from "@/lib/rbac";
 import { meetsMinServerRole } from "@/lib/server-roles";
 import type { ServerRole } from "@/lib/server-roles";
@@ -102,7 +103,9 @@ const ServerLayout = async ({
           : null,
         planName: server.plan?.name ?? null,
         sftp:
-          server.node && meetsMinServerRole(serverRole, "admin")
+          server.node &&
+          !isDemoNode(server.node) &&
+          meetsMinServerRole(serverRole, "admin")
             ? {
                 host: server.node.fqdn,
                 port: server.node.daemonSftp,

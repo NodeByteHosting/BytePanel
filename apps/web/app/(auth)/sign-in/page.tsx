@@ -1,5 +1,5 @@
 "use client";
-import { FingerprintIcon } from "lucide-react";
+import { FingerprintIcon, FlaskConicalIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient, signIn } from "@/lib/auth-client";
+import { DEMO_EMAIL, DEMO_PASSWORD } from "@/lib/demo/constants";
 import { useBranding } from "@/providers/branding";
 
 const nextPath = () => {
@@ -17,7 +18,7 @@ const nextPath = () => {
 };
 
 const SignInPage = () => {
-  const { bytepayLogin, panelName, signUpEnabled } = useBranding();
+  const { bytepayLogin, demoMode, panelName, signUpEnabled } = useBranding();
   const router = useRouter();
   const [pending, setPending] = useState(false);
   const [passkeyPending, setPasskeyPending] = useState(false);
@@ -65,14 +66,9 @@ const SignInPage = () => {
     };
   }, [router]);
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
+  const signInWithPassword = async (email: string, password: string) => {
     setPending(true);
-    const { data, error } = await signIn.email({
-      email: String(form.get("email")),
-      password: String(form.get("password")),
-    });
+    const { data, error } = await signIn.email({ email, password });
     if (error) {
       setPending(false);
       toast.error(error.message ?? "Sign in failed");
@@ -85,6 +81,15 @@ const SignInPage = () => {
     setPending(false);
     router.push(nextPath());
     router.refresh();
+  };
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    void signInWithPassword(
+      String(form.get("email")),
+      String(form.get("password"))
+    );
   };
 
   const handleBytepaySignIn = async () => {
@@ -185,6 +190,22 @@ const SignInPage = () => {
           Sign in to manage your {panelName} servers.
         </p>
       </div>
+      {demoMode && (
+        <div className="border-border/60 bg-muted/40 flex flex-col gap-3 rounded-xl border p-4 text-sm">
+          <span className="flex items-center gap-2 font-medium">
+            <FlaskConicalIcon className="size-4" />
+            Try the demo
+          </span>
+          <Button
+            disabled={pending}
+            type="button"
+            variant="secondary"
+            onClick={() => signInWithPassword(DEMO_EMAIL, DEMO_PASSWORD)}
+          >
+            {pending ? "Signing in…" : "Sign in to the demo"}
+          </Button>
+        </div>
+      )}
       {bytepayLogin ? (
         <>
           <Button

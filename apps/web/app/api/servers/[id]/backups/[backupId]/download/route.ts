@@ -3,6 +3,8 @@ import { NextResponse } from "next/server";
 import { signTransferToken } from "@/lib/daemon/jwt";
 import { daemonBaseUrl } from "@/lib/daemon/urls";
 import { prisma } from "@/lib/db";
+import { isDemoNode } from "@/lib/demo/constants";
+import { demoForbidden } from "@/lib/demo/guard";
 import { daemonRoute } from "@/lib/servers/route";
 
 export const runtime = "nodejs";
@@ -10,6 +12,9 @@ export const runtime = "nodejs";
 export const GET = daemonRoute<{ id: string; backupId: string }>(
   "admin",
   async ({ access, params }) => {
+    if (isDemoNode(access.server.node)) {
+      return demoForbidden();
+    }
     const { backupId } = params;
     const backup = await prisma.backup.findFirst({
       where: {

@@ -6,6 +6,7 @@ import { ulid } from "ulid";
 
 import { DaemonError, daemonFor } from "@/lib/daemon/client";
 import { prisma } from "@/lib/db";
+import { DEMO_SERVER_ID, isDemoNode } from "@/lib/demo/constants";
 import { validateVariable } from "@/lib/eggs/rules";
 import { emitActivity } from "@/lib/events/emit";
 
@@ -221,6 +222,9 @@ export const deployServer = async (
       });
   if (!node) {
     throw new ServiceError("No node has capacity for this server right now");
+  }
+  if (isDemoNode(node) && serverId !== DEMO_SERVER_ID) {
+    throw new ServiceError("The demo node only hosts the demo server");
   }
 
   const claimed = await prisma.$transaction(async (tx) => {

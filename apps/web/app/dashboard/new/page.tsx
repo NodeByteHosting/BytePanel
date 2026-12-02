@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { formatMoney } from "@/lib/billing/money";
 import { listStoreProducts } from "@/lib/bytepay";
 import { prisma } from "@/lib/db";
+import { isDemoUser } from "@/lib/demo/guard";
 import { env, paypalEnabled, stripeEnabled } from "@/lib/env";
 import { requireUser } from "@/lib/session";
 import { getPanelSettings } from "@/lib/settings";
@@ -100,7 +101,9 @@ const NewServerPage = async ({
 }: {
   searchParams: Promise<{ canceled?: string }>;
 }) => {
-  await requireUser();
+  if (isDemoUser(await requireUser())) {
+    redirect("/dashboard");
+  }
   const settings = await getPanelSettings();
   if (settings.billingProvider === "builtin") {
     const { canceled } = await searchParams;

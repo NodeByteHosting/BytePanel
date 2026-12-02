@@ -483,6 +483,7 @@ model PanelSettings {
   billingApiKeyHash String?
   billingApiKeyHint String?
   updateBeta        Boolean         @default(false)
+  demoMode          Boolean         @default(false)
   updatedAt         DateTime        @updatedAt
 
   @@map("panel_settings")

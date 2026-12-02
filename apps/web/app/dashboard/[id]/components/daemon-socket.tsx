@@ -16,6 +16,8 @@ import {
 } from "react";
 import type { ReactNode } from "react";
 
+import { DemoSocket } from "./demo-socket";
+
 export interface ConsoleLine {
   id: number;
   text: string;
@@ -187,7 +189,11 @@ export const DaemonSocketProvider = ({
         const body = (await res.json().catch(() => ({}))) as { error?: string };
         throw new Error(body.error ?? `HTTP ${res.status}`);
       }
-      return (await res.json()) as { token: string; socket: string };
+      return (await res.json()) as {
+        token: string;
+        socket: string;
+        demo?: boolean;
+      };
     };
 
     const reauth = async () => {
@@ -219,7 +225,7 @@ export const DaemonSocketProvider = ({
 
     connect = async () => {
       setStatus("connecting");
-      let details: { token: string; socket: string };
+      let details: Awaited<ReturnType<typeof fetchToken>>;
       try {
         details = await fetchToken();
       } catch (error_) {
@@ -232,7 +238,9 @@ export const DaemonSocketProvider = ({
       if (cancelled) {
         return;
       }
-      const ws = new WebSocket(details.socket);
+      const ws = details.demo
+        ? (new DemoSocket(serverId) as unknown as WebSocket)
+        : new WebSocket(details.socket);
       socketRef.current = ws;
 
       ws.addEventListener("open", () => {

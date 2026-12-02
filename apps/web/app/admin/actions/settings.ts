@@ -8,6 +8,11 @@ import type { AuditAction } from "@/lib/audit";
 import { BILLING_PROVIDERS } from "@/lib/billing-providers";
 import { CURRENCIES } from "@/lib/billing/money";
 import { prisma } from "@/lib/db";
+import {
+  DemoSetupError,
+  disableDemoMode,
+  enableDemoMode,
+} from "@/lib/demo/setup";
 import { requireSuperAdmin } from "@/lib/session";
 import {
   generateBillingApiKey,
@@ -177,5 +182,20 @@ export const revokeApiKey = async (): Promise<ActionResult> => {
   await upsert({ billingApiKeyHash: null, billingApiKeyHint: null });
   await audit(user, "admin.settings.api_key_revoked");
   revalidatePath("/admin/settings");
+  return { ok: true };
+};
+
+export const setDemoMode = async (enabled: boolean): Promise<ActionResult> => {
+  const user = await requireSuperAdmin();
+  try {
+    await (enabled ? enableDemoMode() : disableDemoMode());
+  } catch (error) {
+    if (error instanceof DemoSetupError) {
+      return fail(error.message);
+    }
+    throw error;
+  }
+  await audit(user, "admin.settings.demo_mode_changed", { enabled });
+  refresh();
   return { ok: true };
 };
