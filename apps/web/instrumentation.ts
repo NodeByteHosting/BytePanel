@@ -11,5 +11,7 @@ export const register = async () => {
   if (process.env.NEXT_RUNTIME === "nodejs") {
     const { startBillingSweep } = await import("@/lib/billing/sweep");
     startBillingSweep();
+    const { startScheduleSweep } = await import("@/lib/schedules/sweep");
+    startScheduleSweep();
   }
 };

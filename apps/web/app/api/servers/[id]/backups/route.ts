@@ -1,12 +1,10 @@
-import { randomUUID } from "node:crypto";
-
 import { NextResponse } from "next/server";
-import { ulid } from "ulid";
 import { z } from "zod";
 
 import { prisma } from "@/lib/db";
 import { emitActivity } from "@/lib/events/emit";
 import { requestIp } from "@/lib/servers/access";
+import { startBackup } from "@/lib/servers/backups";
 import { daemonRoute } from "@/lib/servers/route";
 
 export const runtime = "nodejs";
@@ -60,44 +58,16 @@ export const POST = daemonRoute(
     if (!parsed.success) {
       return NextResponse.json({ error: "Invalid body" }, { status: 400 });
     }
-    const { server } = access;
-    const count = await prisma.backup.count({
-      where: { deletedAt: null, serverId: server.id },
+    const { backup } = await startBackup(access.server, daemon, {
+      ignored: parsed.data.ignored,
+      name: parsed.data.name,
     });
-    if (count >= server.backupLimit) {
-      return NextResponse.json(
-        {
-          error:
-            server.backupLimit === 0
-              ? "Your plan doesn't include backups."
-              : `Backup limit reached (${server.backupLimit}). Delete an old backup first.`,
-        },
-        { status: 400 }
-      );
-    }
-    const backup = await prisma.backup.create({
-      data: {
-        id: ulid(),
-        ignoredFiles: parsed.data.ignored,
-        name:
-          parsed.data.name ||
-          `Backup ${new Date().toISOString().slice(0, 16).replace("T", " ")}`,
-        serverId: server.id,
-        uuid: randomUUID(),
-      },
-    });
-    try {
-      await daemon.createBackup(server.uuid, backup.uuid, parsed.data.ignored);
-    } catch (error) {
-      await prisma.backup.delete({ where: { id: backup.id } });
-      throw error;
-    }
     await emitActivity({
       actorId: access.user.id,
       ip: requestIp(request.headers),
       message: `Started backup "${backup.name}"`,
       phase: "server:backup.start",
-      serverId: server.id,
+      serverId: access.server.id,
     });
     return NextResponse.json({ backup: serialize(backup) }, { status: 202 });
   }

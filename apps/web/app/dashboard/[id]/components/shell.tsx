@@ -5,6 +5,7 @@ import {
   AlertTriangleIcon,
   ArchiveIcon,
   BarChart2Icon,
+  CalendarClockIcon,
   FolderIcon,
   GamepadIcon,
   InfoIcon,
@@ -91,6 +92,12 @@ const ALL_TABS = [
   },
   { icon: FolderIcon, label: "Files", minRole: "admin", value: "files" },
   { icon: ArchiveIcon, label: "Backups", minRole: "admin", value: "backups" },
+  {
+    icon: CalendarClockIcon,
+    label: "Schedules",
+    minRole: "admin",
+    value: "schedules",
+  },
   { icon: InfoIcon, label: "Details", minRole: "member", value: "details" },
   {
     icon: Settings2Icon,
