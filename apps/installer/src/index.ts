@@ -21,8 +21,9 @@ Usage: bytepanel [options]
 Opens a web page to install, change, update or remove BytePanel modules.
 
   --dir <path>     Where BytePanel lives (default /opt/bytepanel)
-  --port <number>  Port for the page (default 8443)
-  --local          Only listen on this machine, over plain HTTP. Use an SSH tunnel to reach it.
+  --port <number>  Port for the page (default 8090)
+  --https          Encrypt the page with a self-signed certificate (browsers will warn)
+  --local          Only listen on this machine. Use an SSH tunnel to reach it.
   --source <path>  Use module files from a local checkout instead of a release
   --version        Print the version
   --help           Print this help
@@ -32,14 +33,15 @@ const { values } = parseArgs({
   options: {
     dir: { default: "/opt/bytepanel", type: "string" },
     help: { type: "boolean" },
+    https: { type: "boolean" },
     local: { type: "boolean" },
-    port: { default: "8443", type: "string" },
+    port: { default: "8090", type: "string" },
     source: { type: "string" },
     version: { type: "boolean" },
   },
 });
 
-/** The page takes passwords, so it is encrypted even before there's a domain. */
+/** For --https: encrypts the page before the server has a domain. */
 const selfSignedCertificate = async () => {
   const dir = await mkdtemp(path.join(tmpdir(), "bytepanel-tls-"));
   try {
@@ -104,7 +106,7 @@ const main = async () => {
   }
 
   const token = randomBytes(24).toString("base64url");
-  const tls = values.local ? undefined : await selfSignedCertificate();
+  const tls = values.https ? await selfSignedCertificate() : undefined;
   let lastUsed = Date.now();
   const api = createApi({
     commit,
@@ -150,10 +152,20 @@ const main = async () => {
   for (const host of hosts.length > 0 ? hosts : ["<server address>"]) {
     console.log(`  ${scheme}://${host}:${port}/#${token}`);
   }
+  if (!values.local) {
+    console.log(
+      "\nIf that is a private address, use your server's public one instead."
+    );
+  }
+  if (!tls && !values.local) {
+    console.log(
+      `\nThis page isn't encrypted, so passwords you enter can be read on the network
+between you and this server. Use --https, or --local with an SSH tunnel, to avoid that.`
+    );
+  }
   if (tls) {
     console.log(
-      `\nIf that is a private address, use your server's public one instead.
-Your browser will warn about the certificate, because it was made just now for
+      `\nYour browser will warn about the certificate, because it was made just now for
 this page. Its SHA-256 fingerprint is:\n\n  ${tls.fingerprint}`
     );
   }

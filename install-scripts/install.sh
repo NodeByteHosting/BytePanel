@@ -4,7 +4,7 @@
 #   sudo bash <(curl -fsSL https://raw.githubusercontent.com/NodeByteHosting/BytePanel/main/install-scripts/install.sh)
 #
 # Options: --beta includes pre-releases, --version 1.2.0 picks a release.
-# Anything after "--" is passed to the installer, for example: -- --port 9443
+# Anything after "--" is passed to the installer, for example: -- --https
 #
 # This installs the web products. The agent for game nodes is installed separately.
 
@@ -46,7 +46,7 @@ case "$(uname -m)" in
   *) fail "Unsupported processor: $(uname -m)" ;;
 esac
 
-for tool in curl openssl sha256sum tar; do
+for tool in curl sha256sum tar; do
   command -v "$tool" > /dev/null || fail "Install '$tool' first, then run this again."
 done
 

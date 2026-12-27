@@ -19,7 +19,12 @@ bash <(curl -fsSL https://raw.githubusercontent.com/NodeByteHosting/BytePanel/ma
 
 Add `--beta` to include pre-releases. The script offers to install Docker if it's missing, then prints a link. Open it to choose modules, addresses, databases and settings.
 
-The page uses a certificate made on the spot, so your browser warns about it; the terminal shows the fingerprint to compare. To avoid opening a port, run `bytepanel --local` and use an SSH tunnel: `ssh -L 8443:127.0.0.1:8443 your-server`, then open the link.
+The page is served over plain HTTP on port 8090, so passwords you enter aren't encrypted on the way to the server. On a network you don't trust, use one of these instead:
+
+- `bytepanel --local` with an SSH tunnel: run `ssh -L 8090:127.0.0.1:8090 your-server`, then open the link.
+- `bytepanel --https`, which makes a certificate on the spot (needs `openssl`). Your browser warns about it; the terminal shows the fingerprint to compare.
+
+This only affects the installer page. The modules still get HTTPS.
 
 ## Change your mind later
 
@@ -64,7 +69,7 @@ The page, env files, release archives and tests pick it up from there. To connec
 ## Develop
 
 ```bash
-bun run dev      # http://127.0.0.1:8443, using this checkout and apps/installer/.dev
+bun run dev      # http://127.0.0.1:8090, using this checkout and apps/installer/.dev
 bun run types
 bun test
 bun run build    # Linux binaries in dist/
