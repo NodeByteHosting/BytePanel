@@ -1,0 +1,621 @@
+{
+    "config": [
+        [
+            "admin.settings.view",
+            "View Settings"
+        ],
+        [
+            "admin.settings.update",
+            "Update Settings"
+        ],
+        [
+            "admin.users.create",
+            "Create Users"
+        ],
+        [
+            "admin.users.update",
+            "Update Users"
+        ],
+        [
+            "admin.users.viewAny",
+            "View Users"
+        ],
+        [
+            "admin.users.delete",
+            "Delete Users"
+        ],
+        [
+            "admin.users.impersonate",
+            "Impersonate Users"
+        ],
+        [
+            "admin.credits.create",
+            "Create Credits"
+        ],
+        [
+            "admin.credits.update",
+            "Update Credits"
+        ],
+        [
+            "admin.credits.viewAny",
+            "View Credits"
+        ],
+        [
+            "admin.credits.delete",
+            "Delete Credits"
+        ],
+        [
+            "admin.billing_agreements.viewAny",
+            "View Billing Agreements"
+        ],
+        [
+            "admin.invoices.create",
+            "Create Invoices"
+        ],
+        [
+            "admin.invoices.update",
+            "Update Invoices"
+        ],
+        [
+            "admin.invoices.viewAny",
+            "View Invoices"
+        ],
+        [
+            "admin.invoices.delete",
+            "Delete Invoices"
+        ],
+        [
+            "admin.invoices.deleteAny",
+            "Bulk Delete Invoices"
+        ],
+        [
+            "admin.invoice_transactions.create",
+            "Create Invoice Transactions"
+        ],
+        [
+            "admin.invoice_transactions.update",
+            "Update Invoice Transactions"
+        ],
+        [
+            "admin.invoice_transactions.viewAny",
+            "View Invoice Transactions"
+        ],
+        [
+            "admin.invoice_transactions.delete",
+            "Delete Invoice Transactions"
+        ],
+        [
+            "admin.invoice_transactions.deleteAny",
+            "Bulk Delete Invoice Transactions"
+        ],
+        [
+            "admin.products.create",
+            "Create Products"
+        ],
+        [
+            "admin.products.update",
+            "Update Products"
+        ],
+        [
+            "admin.products.viewAny",
+            "View Products"
+        ],
+        [
+            "admin.products.delete",
+            "Delete Products"
+        ],
+        [
+            "admin.products.deleteAny",
+            "Bulk Delete Products"
+        ],
+        [
+            "admin.categories.create",
+            "Create Categories"
+        ],
+        [
+            "admin.categories.update",
+            "Update Categories"
+        ],
+        [
+            "admin.categories.viewAny",
+            "View Categories"
+        ],
+        [
+            "admin.categories.delete",
+            "Delete Categories"
+        ],
+        [
+            "admin.categories.deleteAny",
+            "Bulk Delete Categories"
+        ],
+        [
+            "admin.tickets.create",
+            "Create Tickets"
+        ],
+        [
+            "admin.tickets.update",
+            "Update Tickets"
+        ],
+        [
+            "admin.tickets.viewAny",
+            "View Tickets"
+        ],
+        [
+            "admin.tickets.delete",
+            "Delete Tickets"
+        ],
+        [
+            "admin.tickets.deleteAny",
+            "Bulk Delete Tickets"
+        ],
+        [
+            "admin.ticket_messages.delete",
+            "Delete Ticket Messages"
+        ],
+        [
+            "admin.orders.create",
+            "Create Orders"
+        ],
+        [
+            "admin.orders.update",
+            "Update Orders"
+        ],
+        [
+            "admin.orders.viewAny",
+            "View Orders"
+        ],
+        [
+            "admin.orders.delete",
+            "Delete Orders"
+        ],
+        [
+            "admin.orders.deleteAny",
+            "Bulk Delete Orders"
+        ],
+        [
+            "admin.services.create",
+            "Create Services"
+        ],
+        [
+            "admin.services.update",
+            "Update Services"
+        ],
+        [
+            "admin.services.viewAny",
+            "View Services"
+        ],
+        [
+            "admin.services.delete",
+            "Delete Services"
+        ],
+        [
+            "admin.services.deleteAny",
+            "Bulk Delete Services"
+        ],
+        [
+            "admin.service_cancellations.create",
+            "Create Service Cancellations"
+        ],
+        [
+            "admin.service_cancellations.update",
+            "Update Service Cancellations"
+        ],
+        [
+            "admin.service_cancellations.viewAny",
+            "View Service Cancellations"
+        ],
+        [
+            "admin.service_cancellations.delete",
+            "Delete Service Cancellations"
+        ],
+        [
+            "admin.service_cancellations.deleteAny",
+            "Bulk Delete Service Cancellations"
+        ],
+        [
+            "admin.custom_properties.create",
+            "Create Custom Properties"
+        ],
+        [
+            "admin.custom_properties.update",
+            "Update Custom Properties"
+        ],
+        [
+            "admin.custom_properties.viewAny",
+            "View Custom Properties"
+        ],
+        [
+            "admin.custom_properties.delete",
+            "Delete Custom Properties"
+        ],
+        [
+            "admin.custom_properties.deleteAny",
+            "Bulk Delete Custom Properties"
+        ],
+        [
+            "admin.currencies.create",
+            "Create Currencies"
+        ],
+        [
+            "admin.currencies.update",
+            "Update Currencies"
+        ],
+        [
+            "admin.currencies.viewAny",
+            "View Currencies"
+        ],
+        [
+            "admin.currencies.delete",
+            "Delete Currencies"
+        ],
+        [
+            "admin.currencies.deleteAny",
+            "Bulk Delete Currencies"
+        ],
+        [
+            "admin.audits.viewAny",
+            "View Audits"
+        ],
+        [
+            "admin.cron_stats.view",
+            "View Cron Stats"
+        ],
+        [
+            "admin.looking_glass.viewAny",
+            "View Looking Glass Locations"
+        ],
+        [
+            "admin.looking_glass.update",
+            "Manage Looking Glass Locations"
+        ],
+        [
+            "admin.debug_logs.view",
+            "View Debug Logs"
+        ],
+        [
+            "admin.roles.create",
+            "Create Roles"
+        ],
+        [
+            "admin.roles.update",
+            "Update Roles"
+        ],
+        [
+            "admin.roles.viewAny",
+            "View Roles"
+        ],
+        [
+            "admin.roles.delete",
+            "Delete Roles"
+        ],
+        [
+            "admin.roles.deleteAny",
+            "Bulk Delete Roles"
+        ],
+        [
+            "admin.coupons.create",
+            "Create Coupons"
+        ],
+        [
+            "admin.coupons.update",
+            "Update Coupons"
+        ],
+        [
+            "admin.coupons.viewAny",
+            "View Coupons"
+        ],
+        [
+            "admin.coupons.delete",
+            "Delete Coupons"
+        ],
+        [
+            "admin.coupons.deleteAny",
+            "Bulk Delete Coupons"
+        ],
+        [
+            "admin.config_options.create",
+            "Create Config Options"
+        ],
+        [
+            "admin.config_options.update",
+            "Update Config Options"
+        ],
+        [
+            "admin.config_options.viewAny",
+            "View Config Options"
+        ],
+        [
+            "admin.config_options.delete",
+            "Delete Config Options"
+        ],
+        [
+            "admin.config_options.deleteAny",
+            "Bulk Delete Config Options"
+        ],
+        [
+            "admin.tax_rates.create",
+            "Create Tax Rates"
+        ],
+        [
+            "admin.tax_rates.update",
+            "Update Tax Rates"
+        ],
+        [
+            "admin.tax_rates.viewAny",
+            "View Tax Rates"
+        ],
+        [
+            "admin.tax_rates.delete",
+            "Delete Tax Rates"
+        ],
+        [
+            "admin.tax_rates.deleteAny",
+            "Bulk Delete Tax Rates"
+        ],
+        [
+            "admin.gateways.create",
+            "Create Gateways"
+        ],
+        [
+            "admin.gateways.update",
+            "Update Gateways"
+        ],
+        [
+            "admin.gateways.viewAny",
+            "View Gateways"
+        ],
+        [
+            "admin.gateways.delete",
+            "Delete Gateways"
+        ],
+        [
+            "admin.gateways.deleteAny",
+            "Bulk Delete Gateways"
+        ],
+        [
+            "admin.servers.create",
+            "Create Servers"
+        ],
+        [
+            "admin.servers.update",
+            "Update Servers"
+        ],
+        [
+            "admin.servers.viewAny",
+            "View Servers"
+        ],
+        [
+            "admin.servers.delete",
+            "Delete Servers"
+        ],
+        [
+            "admin.servers.deleteAny",
+            "Bulk Delete Servers"
+        ],
+        [
+            "admin.api_keys.create",
+            "Create API Keys"
+        ],
+        [
+            "admin.api_keys.update",
+            "Update API Keys"
+        ],
+        [
+            "admin.api_keys.viewAny",
+            "View API Keys"
+        ],
+        [
+            "admin.api_keys.delete",
+            "Delete API Keys"
+        ],
+        [
+            "admin.extensions.update",
+            "Update Extensions"
+        ],
+        [
+            "admin.extensions.viewAny",
+            "View Extensions"
+        ],
+        [
+            "admin.extensions.install",
+            "Install Extensions"
+        ],
+        [
+            "admin.extensions.delete",
+            "Delete Extensions"
+        ],
+        [
+            "admin.failed_jobs.viewAny",
+            "View Failed Jobs"
+        ],
+        [
+            "admin.email_logs.viewAny",
+            "View Email Logs"
+        ],
+        [
+            "admin.email_logs.view",
+            "View Email Log"
+        ],
+        [
+            "admin.email_templates.create",
+            "Create Email Templates"
+        ],
+        [
+            "admin.email_templates.update",
+            "Update Email Templates"
+        ],
+        [
+            "admin.email_templates.viewAny",
+            "View Email Templates"
+        ],
+        [
+            "admin.email_templates.delete",
+            "Delete Email Templates"
+        ],
+        [
+            "admin.email_templates.deleteAny",
+            "Bulk Delete Email Templates"
+        ],
+        [
+            "admin.oauth_clients.create",
+            "Create OAuth Clients"
+        ],
+        [
+            "admin.oauth_clients.update",
+            "Update OAuth Clients"
+        ],
+        [
+            "admin.oauth_clients.viewAny",
+            "View OAuth Clients"
+        ],
+        [
+            "admin.oauth_clients.delete",
+            "Delete OAuth Clients"
+        ],
+        [
+            "admin.oauth_clients.deleteAny",
+            "Bulk Delete OAuth Clients"
+        ],
+        [
+            "admin.widgets.revenue",
+            "View Revenue Widget"
+        ],
+        [
+            "admin.widgets.overview",
+            "View Overview Widget"
+        ],
+        [
+            "admin.widgets.support",
+            "View Tickets Widget"
+        ],
+        [
+            "admin.widgets.active_users",
+            "View Active Users Widget"
+        ],
+        [
+            "admin.updates.update",
+            "View and Update Application"
+        ]
+    ],
+    "extensions": {
+        "Affiliates": [
+            [
+                "admin.affiliates.view",
+                "View Affiliates"
+            ],
+            [
+                "admin.affiliates.create",
+                "Create Affiliates"
+            ],
+            [
+                "admin.affiliates.update",
+                "Update Affiliates"
+            ],
+            [
+                "admin.affiliates.delete",
+                "Delete Affiliates"
+            ]
+        ],
+        "Announcements": [
+            [
+                "admin.announcements.view",
+                "View Announcements"
+            ],
+            [
+                "admin.announcements.create",
+                "Create Announcements"
+            ],
+            [
+                "admin.announcements.update",
+                "Update Announcements"
+            ],
+            [
+                "admin.announcements.delete",
+                "Delete Announcements"
+            ]
+        ],
+        "Discord": [
+            [
+                "admin.discord.view",
+                "View Discord Links"
+            ],
+            [
+                "admin.discord.delete",
+                "Delete Discord Links"
+            ]
+        ],
+        "Knowledgebase": [
+            [
+                "admin.knowledgebase.categories.view",
+                "View Knowledgebase Categories"
+            ],
+            [
+                "admin.knowledgebase.categories.create",
+                "Create Knowledgebase Categories"
+            ],
+            [
+                "admin.knowledgebase.categories.update",
+                "Update Knowledgebase Categories"
+            ],
+            [
+                "admin.knowledgebase.categories.delete",
+                "Delete Knowledgebase Categories"
+            ],
+            [
+                "admin.knowledgebase.articles.view",
+                "View Knowledgebase Articles"
+            ],
+            [
+                "admin.knowledgebase.articles.create",
+                "Create Knowledgebase Articles"
+            ],
+            [
+                "admin.knowledgebase.articles.update",
+                "Update Knowledgebase Articles"
+            ],
+            [
+                "admin.knowledgebase.articles.delete",
+                "Delete Knowledgebase Articles"
+            ]
+        ]
+    },
+    "headlines": {
+        "settings": "Settings",
+        "users": "Users",
+        "credits": "Credits",
+        "billing_agreements": "Billing Agreements",
+        "invoices": "Invoices",
+        "invoice_transactions": "Invoice Transactions",
+        "products": "Products",
+        "categories": "Categories",
+        "tickets": "Tickets",
+        "ticket_messages": "Ticket Messages",
+        "orders": "Orders",
+        "services": "Services",
+        "service_cancellations": "Service Cancellations",
+        "custom_properties": "Custom Properties",
+        "currencies": "Currencies",
+        "audits": "Audits",
+        "cron_stats": "Cron Stats",
+        "looking_glass": "Looking Glass",
+        "debug_logs": "Debug Logs",
+        "roles": "Roles",
+        "coupons": "Coupons",
+        "config_options": "Config Options",
+        "tax_rates": "Tax Rates",
+        "gateways": "Gateways",
+        "servers": "Servers",
+        "api_keys": "Api Keys",
+        "extensions": "Extensions",
+        "failed_jobs": "Failed Jobs",
+        "email_logs": "Email Logs",
+        "email_templates": "Email Templates",
+        "oauth_clients": "Oauth Clients",
+        "widgets": "Widgets",
+        "updates": "Updates",
+        "affiliates": "Affiliates",
+        "announcements": "Announcements",
+        "discord": "Discord",
+        "knowledgebase": "Knowledgebase"
+    }
+}

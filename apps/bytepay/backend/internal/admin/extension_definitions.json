@@ -1,0 +1,1036 @@
+[
+    {
+        "type": "gateway",
+        "kind": "gateway",
+        "name": "Mollie",
+        "meta": null,
+        "hooks": [
+            "installed",
+            "uninstalled"
+        ],
+        "fields": [
+            {
+                "name": "api_key",
+                "type": "text",
+                "label": "API Key",
+                "required": true
+            }
+        ]
+    },
+    {
+        "type": "gateway",
+        "kind": "gateway",
+        "name": "PayPal",
+        "meta": {
+            "name": "PayPal Gateway",
+            "description": "Accept payments via PayPal.",
+            "version": "1.0.0",
+            "author": "Paymenter",
+            "url": "https://paymenter.org/docs/extensions/paypal",
+            "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSIjRjVGNkY4IiAvPgogICAgPHBhdGggZD0iTTMzNi4zOTcgMTgxLjQ4QzMzNi4zOTcgMjE1LjY2NyAzMDQuODQ3IDI1NiAyNTcuMTExIDI1NkgyMTEuMTI5TDIwOC44NzIgMjcwLjI0MkwxOTguMTQ1IDMzOC44SDE0MUwxNzUuMzc4IDExOEgyNjcuOTYxQzI5OS4xMzcgMTE4IDMyMy42NjQgMTM1LjM3NiAzMzIuNjk4IDE1OS41MjNDMzM1LjMwNCAxNjYuNTQzIDMzNi41NTkgMTczLjk5MyAzMzYuMzk3IDE4MS40OFoiIGZpbGw9IiMwMDI5OTEiIC8+CiAgICA8cGF0aCBkPSJNMzY5LjMzMSAyNDQuOTZDMzYzLjAzMSAyODMuMjM3IDMyOS44OTggMzExLjI5MyAyOTEuMTA2IDMxMS4ySDI1OS4xNzZMMjQ1Ljg4NSAzOTRIMTg5LjA0N0wxOTguMTQzIDMzOC44TDIwOC44NzYgMjcwLjI0MUwyMTEuMTI3IDI1NkgyNTcuMTA5QzMwNC43ODMgMjU2IDMzNi4zOTUgMjE1LjY2NyAzMzYuMzk1IDE4MS40NzlDMzU5Ljg1NSAxOTMuNTg3IDM3My41MzIgMjE4LjA1MyAzNjkuMzMxIDI0NC45NloiIGZpbGw9IiM2MENERkYiIC8+CiAgICA8cGF0aCBkPSJNMzM2LjM5NyAxODEuNDhDMzI2LjU1OSAxNzYuMzM0IDMxNC42MjkgMTczLjIgMzAxLjY0NSAxNzMuMkgyMjQuMTE5TDIxMS4xMjkgMjU2SDI1Ny4xMTFDMzA0Ljc4NSAyNTYgMzM2LjM5NyAyMTUuNjY3IDMzNi4zOTcgMTgxLjQ4WiIgZmlsbD0iIzAwOENGRiIgLz4KPC9zdmc+Cg=="
+        },
+        "hooks": [
+            "installed",
+            "uninstalled"
+        ],
+        "fields": [
+            {
+                "name": "client_id",
+                "type": "text",
+                "label": "Client ID",
+                "description": "Find your API keys at https://developer.paypal.com/developer/applications",
+                "required": true
+            },
+            {
+                "name": "client_secret",
+                "type": "text",
+                "label": "Client Secret",
+                "description": "Find your API keys at https://developer.paypal.com/developer/applications",
+                "required": true
+            },
+            {
+                "name": "webhook_id",
+                "type": "text",
+                "label": "Webhook ID",
+                "description": "Find your webhook ID at https://developer.paypal.com/developer/webhooks",
+                "required": true
+            },
+            {
+                "name": "test_mode",
+                "type": "checkbox",
+                "label": "Test Mode",
+                "description": "Enable test mode",
+                "required": false
+            },
+            {
+                "name": "paypal_support_billing_agreements",
+                "type": "checkbox",
+                "label": "Supports Billing Agreements",
+                "description": "Enable this option if your PayPal account supports billing agreements. <a href=\"https://paymenter.org/docs/extensions/paypal#billing-agreements\" target=\"_blank\" rel=\"noopener\">Learn more</a>",
+                "required": false
+            }
+        ]
+    },
+    {
+        "type": "gateway",
+        "kind": "gateway",
+        "name": "PayPal_IPN",
+        "meta": {
+            "name": "PayPal IPN",
+            "description": "Accept payments via PayPal. With only your email",
+            "version": "1.0.0",
+            "author": "Paymenter",
+            "url": "https://paymenter.org/docs/extensions/paypal",
+            "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSIjRjVGNkY4IiAvPgogICAgPHBhdGggZD0iTTMzNi4zOTcgMTgxLjQ4QzMzNi4zOTcgMjE1LjY2NyAzMDQuODQ3IDI1NiAyNTcuMTExIDI1NkgyMTEuMTI5TDIwOC44NzIgMjcwLjI0MkwxOTguMTQ1IDMzOC44SDE0MUwxNzUuMzc4IDExOEgyNjcuOTYxQzI5OS4xMzcgMTE4IDMyMy42NjQgMTM1LjM3NiAzMzIuNjk4IDE1OS41MjNDMzM1LjMwNCAxNjYuNTQzIDMzNi41NTkgMTczLjk5MyAzMzYuMzk3IDE4MS40OFoiIGZpbGw9IiMwMDI5OTEiIC8+CiAgICA8cGF0aCBkPSJNMzY5LjMzMSAyNDQuOTZDMzYzLjAzMSAyODMuMjM3IDMyOS44OTggMzExLjI5MyAyOTEuMTA2IDMxMS4ySDI1OS4xNzZMMjQ1Ljg4NSAzOTRIMTg5LjA0N0wxOTguMTQzIDMzOC44TDIwOC44NzYgMjcwLjI0MUwyMTEuMTI3IDI1NkgyNTcuMTA5QzMwNC43ODMgMjU2IDMzNi4zOTUgMjE1LjY2NyAzMzYuMzk1IDE4MS40NzlDMzU5Ljg1NSAxOTMuNTg3IDM3My41MzIgMjE4LjA1MyAzNjkuMzMxIDI0NC45NloiIGZpbGw9IiM2MENERkYiIC8+CiAgICA8cGF0aCBkPSJNMzM2LjM5NyAxODEuNDhDMzI2LjU1OSAxNzYuMzM0IDMxNC42MjkgMTczLjIgMzAxLjY0NSAxNzMuMkgyMjQuMTE5TDIxMS4xMjkgMjU2SDI1Ny4xMTFDMzA0Ljc4NSAyNTYgMzM2LjM5NyAyMTUuNjY3IDMzNi4zOTcgMTgxLjQ4WiIgZmlsbD0iIzAwOENGRiIgLz4KPC9zdmc+Cg=="
+        },
+        "hooks": [
+            "installed",
+            "uninstalled"
+        ],
+        "fields": [
+            {
+                "name": "email",
+                "type": "text",
+                "label": "PayPal Email",
+                "required": true
+            },
+            {
+                "name": "test_mode",
+                "type": "checkbox",
+                "label": "Test Mode",
+                "required": false
+            }
+        ]
+    },
+    {
+        "type": "gateway",
+        "kind": "gateway",
+        "name": "Stripe",
+        "meta": {
+            "name": "Stripe Gateway",
+            "description": "Accept payments via Stripe.",
+            "version": "1.0.1",
+            "author": "Paymenter",
+            "url": "https://paymenter.org/docs/extensions/stripe",
+            "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzUzM0FGRCIvPjxwYXRoIGQ9Ik0xMjAgMzkyTDM5MiAzMzRWMTEyTDEyMCAxNz hWMzk yWiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg=="
+        },
+        "hooks": [
+            "enabled",
+            "updated",
+            "installed",
+            "uninstalled"
+        ],
+        "fields": [
+            {
+                "name": "stripe_secret_key",
+                "type": "text",
+                "label": "Stripe Restricted key",
+                "description": "Find your API keys at https://dashboard.stripe.com/apikeys",
+                "placeholder": "Enter your Stripe Restricted API key",
+                "required": true
+            },
+            {
+                "name": "stripe_publishable_key",
+                "type": "text",
+                "label": "Stripe Publishable Key",
+                "description": "Find your API keys at https://dashboard.stripe.com/apikeys",
+                "placeholder": "Enter your Stripe Publishable API key",
+                "required": true
+            },
+            {
+                "name": "stripe_create_customers",
+                "type": "checkbox",
+                "label": "Create detailed Stripe customers",
+                "description": "Controls the level of detail for Stripe customers. When enabled, customers include full address, phone, and company details. When disabled, customers include only basic information (name, email, user ID). Applies to both one-time payments and billing agreements.",
+                "required": false
+            },
+            {
+                "name": "stripe_webhook_secret",
+                "type": "text",
+                "label": "Stripe webhook secret (auto generated)",
+                "description": "Stripe webhook secret",
+                "required": false
+            }
+        ]
+    },
+    {
+        "type": "server",
+        "kind": "server",
+        "name": "BytePanel",
+        "meta": null,
+        "hooks": [
+            "installed",
+            "uninstalled",
+            "testConfig"
+        ],
+        "fields": [
+            {
+                "name": "host",
+                "type": "text",
+                "label": "Panel URL",
+                "required": true,
+                "validation": "url"
+            },
+            {
+                "name": "apikey",
+                "type": "text",
+                "label": "Billing API key",
+                "encrypted": true,
+                "required": true
+            }
+        ]
+    },
+    {
+        "type": "server",
+        "kind": "server",
+        "name": "CPanel",
+        "meta": null,
+        "hooks": [
+            "installed",
+            "uninstalled",
+            "testConfig"
+        ],
+        "fields": [
+            {
+                "name": "host",
+                "type": "text",
+                "label": "Hostname",
+                "placeholder": "https://example.com:2087",
+                "required": true,
+                "validation": "url:http,https"
+            },
+            {
+                "name": "username",
+                "type": "text",
+                "label": "Username",
+                "placeholder": "johndoe",
+                "required": true
+            },
+            {
+                "name": "apikey",
+                "type": "text",
+                "label": "API key",
+                "placeholder": "1234567890abcdef",
+                "required": true
+            }
+        ]
+    },
+    {
+        "type": "server",
+        "kind": "server",
+        "name": "Convoy",
+        "meta": null,
+        "hooks": [
+            "installed",
+            "uninstalled",
+            "testConfig"
+        ],
+        "fields": [
+            {
+                "name": "host",
+                "type": "text",
+                "label": "Hostname",
+                "required": true,
+                "validation": "url:http,https"
+            },
+            {
+                "name": "api_key",
+                "type": "text",
+                "label": "API Key",
+                "required": true
+            }
+        ]
+    },
+    {
+        "type": "server",
+        "kind": "server",
+        "name": "DirectAdmin",
+        "meta": null,
+        "hooks": [
+            "installed",
+            "uninstalled",
+            "testConfig"
+        ],
+        "fields": [
+            {
+                "name": "host",
+                "type": "text",
+                "label": "DirectAdmin URL",
+                "required": true,
+                "validation": "url"
+            },
+            {
+                "name": "username",
+                "type": "text",
+                "label": "DirectAdmin User name",
+                "required": true
+            },
+            {
+                "name": "password",
+                "type": "password",
+                "label": "DirectAdmin Password",
+                "encrypted": true,
+                "required": true
+            }
+        ]
+    },
+    {
+        "type": "server",
+        "kind": "server",
+        "name": "Enhance",
+        "meta": null,
+        "hooks": [
+            "installed",
+            "uninstalled",
+            "testConfig"
+        ],
+        "fields": [
+            {
+                "name": "host",
+                "type": "text",
+                "label": "Hostname",
+                "placeholder": "https://domain.com",
+                "required": true,
+                "validation": "url:http,https"
+            },
+            {
+                "name": "apikey",
+                "type": "text",
+                "label": "API key",
+                "placeholder": "2cd0079b...",
+                "required": true
+            },
+            {
+                "name": "orgId",
+                "type": "text",
+                "label": "Organization ID",
+                "required": true
+            }
+        ]
+    },
+    {
+        "type": "server",
+        "kind": "server",
+        "name": "HetznerRobot",
+        "meta": null,
+        "hooks": [
+            "installed",
+            "uninstalled",
+            "testConfig"
+        ],
+        "fields": [
+            {
+                "name": "robot_username",
+                "type": "text",
+                "label": "API Username",
+                "description": "Robot panel API account username",
+                "encrypted": true,
+                "required": true
+            },
+            {
+                "name": "robot_password",
+                "type": "text",
+                "label": "API Password",
+                "description": "Robot panel API account password",
+                "encrypted": true,
+                "required": true
+            }
+        ]
+    },
+    {
+        "type": "server",
+        "kind": "server",
+        "name": "Hetzner",
+        "meta": null,
+        "hooks": [
+            "installed",
+            "uninstalled",
+            "testConfig"
+        ],
+        "fields": [
+            {
+                "name": "api_token",
+                "type": "text",
+                "label": "API Token",
+                "description": "Cloud API token with read/write permissions.",
+                "encrypted": true,
+                "required": true
+            }
+        ]
+    },
+    {
+        "type": "server",
+        "kind": "server",
+        "name": "Linode",
+        "meta": null,
+        "hooks": [
+            "installed",
+            "uninstalled",
+            "testConfig"
+        ],
+        "fields": [
+            {
+                "name": "api_token",
+                "type": "text",
+                "label": "API Token",
+                "description": "Linode Personal Access Token",
+                "encrypted": true,
+                "required": true
+            }
+        ]
+    },
+    {
+        "type": "server",
+        "kind": "server",
+        "name": "ObjectStorage",
+        "meta": null,
+        "hooks": [
+            "installed",
+            "uninstalled",
+            "testConfig"
+        ],
+        "fields": [
+            {
+                "name": "provider",
+                "type": "select",
+                "label": "Provider",
+                "description": "Which storage system this server talks to. Each server is its own instance, so you can run several.",
+                "live": true,
+                "required": true,
+                "default": "rustfs",
+                "options": {
+                    "sequential": false,
+                    "pairs": [
+                        [
+                            "rustfs",
+                            "RustFS / MinIO"
+                        ],
+                        [
+                            "alarik",
+                            "Alarik"
+                        ],
+                        [
+                            "s3",
+                            "Other S3-compatible (Wasabi, Hetzner, Backblaze, …)"
+                        ]
+                    ]
+                }
+            },
+            {
+                "name": "host",
+                "type": "text",
+                "label": "S3 endpoint",
+                "description": "Base URL of the S3 API, e.g. https://s3.eu-central-1.wasabisys.com",
+                "required": true,
+                "validation": "url"
+            },
+            {
+                "name": "api_url",
+                "type": "text",
+                "label": "Management API URL",
+                "description": "Alarik only: base URL of the internal API if it differs from the S3 endpoint.",
+                "required": false,
+                "validation": "nullable|url"
+            },
+            {
+                "name": "access_key",
+                "type": "text",
+                "label": "Access key",
+                "description": "Admin (or account) access key used to create buckets and users.",
+                "encrypted": true,
+                "required": true
+            },
+            {
+                "name": "secret_key",
+                "type": "text",
+                "label": "Secret key",
+                "encrypted": true,
+                "required": true
+            },
+            {
+                "name": "region",
+                "type": "text",
+                "label": "Region",
+                "description": "S3 region, e.g. us-east-1, eu-central-1 or fsn1.",
+                "required": false
+            }
+        ]
+    },
+    {
+        "type": "server",
+        "kind": "server",
+        "name": "Plesk",
+        "meta": null,
+        "hooks": [
+            "installed",
+            "uninstalled",
+            "testConfig"
+        ],
+        "fields": [
+            {
+                "name": "host",
+                "type": "text",
+                "label": "Host",
+                "description": "The IP address or domain name of the Plesk server (with http:// or https://)",
+                "required": true
+            },
+            {
+                "name": "username",
+                "type": "text",
+                "label": "Username",
+                "description": "The username of the Plesk server",
+                "required": true
+            },
+            {
+                "name": "password",
+                "type": "password",
+                "label": "Password",
+                "description": "The password of the Plesk server",
+                "required": true
+            }
+        ]
+    },
+    {
+        "type": "server",
+        "kind": "server",
+        "name": "Pterodactyl",
+        "meta": null,
+        "hooks": [
+            "installed",
+            "uninstalled",
+            "testConfig"
+        ],
+        "fields": [
+            {
+                "name": "host",
+                "type": "text",
+                "label": "Pterodactyl URL",
+                "description": "Pterodactyl URL",
+                "required": true,
+                "validation": "url"
+            },
+            {
+                "name": "api_key",
+                "type": "text",
+                "label": "Pterodactyl API Key",
+                "description": "Pterodactyl API Key",
+                "encrypted": true,
+                "required": true
+            },
+            {
+                "name": "client_api_key",
+                "type": "text",
+                "label": "Client API Key (optional)",
+                "description": "A Client API key (ptlc_…) of a root administrator. Enables live status, resource usage and power controls in the billing panel.",
+                "encrypted": true,
+                "required": false
+            }
+        ]
+    },
+    {
+        "type": "server",
+        "kind": "server",
+        "name": "Virtfusion",
+        "meta": null,
+        "hooks": [
+            "installed",
+            "uninstalled",
+            "testConfig"
+        ],
+        "fields": [
+            {
+                "name": "host",
+                "type": "text",
+                "label": "Hostname",
+                "required": true,
+                "validation": "url"
+            },
+            {
+                "name": "apikey",
+                "type": "text",
+                "label": "API key",
+                "encrypted": true,
+                "required": true
+            }
+        ]
+    },
+    {
+        "type": "server",
+        "kind": "server",
+        "name": "Virtualizor",
+        "meta": null,
+        "hooks": [
+            "installed",
+            "uninstalled",
+            "testConfig"
+        ],
+        "fields": [
+            {
+                "name": "key",
+                "type": "text",
+                "label": "API Key",
+                "required": true
+            },
+            {
+                "name": "password",
+                "type": "text",
+                "label": "API Password",
+                "required": true
+            },
+            {
+                "name": "ip",
+                "type": "text",
+                "label": "IP Address",
+                "required": true
+            },
+            {
+                "name": "port",
+                "type": "text",
+                "label": "Port",
+                "required": true,
+                "default": "4085"
+            },
+            {
+                "name": "client_port",
+                "type": "text",
+                "label": "Client Port (normally 4083)",
+                "required": true,
+                "default": "4083"
+            }
+        ]
+    },
+    {
+        "type": "other",
+        "kind": "other",
+        "name": "Affiliates",
+        "meta": null,
+        "hooks": [
+            "installed",
+            "uninstalled"
+        ],
+        "fields": [
+            {
+                "name": "default_reward",
+                "type": "number",
+                "label": "Default Affiliate Reward",
+                "description": "Percentage of the purchase amount the affiliated user would receive as a reward.",
+                "suffix": "%",
+                "required": true,
+                "validation": "integer|min:0|max:100"
+            },
+            {
+                "name": "cookie_max_age",
+                "type": "number",
+                "label": "Referral Cookie Max-Age",
+                "description": "Amount of days for which the referral cookie be valid. (Set 0 for infinite)",
+                "required": true,
+                "validation": "integer|min:0"
+            },
+            {
+                "name": "type",
+                "type": "select",
+                "label": "Affiliate Code Type",
+                "description": "How the affiliate would be assigned.",
+                "required": true,
+                "default": "random",
+                "options": {
+                    "sequential": false,
+                    "pairs": [
+                        [
+                            "random",
+                            "Random"
+                        ],
+                        [
+                            "custom",
+                            "Custom"
+                        ]
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "type": "other",
+        "kind": "other",
+        "name": "Announcements",
+        "meta": null,
+        "hooks": [
+            "installed",
+            "uninstalled"
+        ],
+        "fields": [
+            {
+                "name": "Notice",
+                "type": "placeholder",
+                "label": "You can use this extension to display announcements on the client area. To create a new announcement, go to <a class=\"text-primary-600\" href=\"http://localhost:3000/admin/announcements\">Announcements</a>."
+            }
+        ]
+    },
+    {
+        "type": "other",
+        "kind": "other",
+        "name": "CreditsPlus",
+        "meta": null,
+        "hooks": [
+            "enabled",
+            "disabled",
+            "updated",
+            "installed",
+            "uninstalled"
+        ],
+        "fields": []
+    },
+    {
+        "type": "other",
+        "kind": "other",
+        "name": "DiscordNotifications",
+        "meta": null,
+        "hooks": [
+            "installed",
+            "uninstalled"
+        ],
+        "fields": [
+            {
+                "name": "webhook_url",
+                "type": "text",
+                "label": "Webhook URL",
+                "required": true
+            },
+            {
+                "name": "ping_type",
+                "type": "select",
+                "label": "Ping Type",
+                "description": "The type of user/role to ping",
+                "required": false,
+                "options": {
+                    "sequential": true,
+                    "pairs": [
+                        [
+                            "0",
+                            {
+                                "label": "None",
+                                "value": "none"
+                            }
+                        ],
+                        [
+                            "1",
+                            {
+                                "label": "User",
+                                "value": "user"
+                            }
+                        ],
+                        [
+                            "2",
+                            {
+                                "label": "Role",
+                                "value": "role"
+                            }
+                        ]
+                    ]
+                }
+            },
+            {
+                "name": "ping_id",
+                "type": "text",
+                "label": "Ping ID",
+                "description": "The ID of the user/role to ping",
+                "required": false
+            },
+            {
+                "name": "events",
+                "type": "select",
+                "label": "Events",
+                "description": "The events to send notifications for",
+                "database_type": "array",
+                "multiple": true,
+                "required": true,
+                "options": {
+                    "sequential": true,
+                    "pairs": [
+                        [
+                            "0",
+                            "Order Created"
+                        ],
+                        [
+                            "1",
+                            "Order Updated"
+                        ],
+                        [
+                            "2",
+                            "User Created"
+                        ],
+                        [
+                            "3",
+                            "User Updated"
+                        ],
+                        [
+                            "4",
+                            "Invoice Created"
+                        ],
+                        [
+                            "5",
+                            "Invoice Updated"
+                        ],
+                        [
+                            "6",
+                            "Invoice Paid"
+                        ],
+                        [
+                            "7",
+                            "Ticket Created"
+                        ],
+                        [
+                            "8",
+                            "Ticket Updated"
+                        ],
+                        [
+                            "9",
+                            "Ticket Replied"
+                        ],
+                        [
+                            "10",
+                            "Service Created"
+                        ],
+                        [
+                            "11",
+                            "Service Updated"
+                        ]
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "type": "other",
+        "kind": "other",
+        "name": "Discord",
+        "meta": {
+            "name": "Discord Integration",
+            "description": "Full Discord bot integration: account linking via OAuth, service/invoice/ticket management via slash commands, auto role assignment, and admin credit management.",
+            "version": "1.6.0",
+            "author": "Buster4126",
+            "url": null,
+            "icon": null
+        },
+        "hooks": [
+            "updated",
+            "installed",
+            "uninstalled"
+        ],
+        "fields": [
+            {
+                "name": "bot_token",
+                "type": "password",
+                "label": "Bot Token",
+                "description": "Your Discord bot token from the Developer Portal.",
+                "required": true,
+                "validation": "required|string"
+            },
+            {
+                "name": "application_id",
+                "type": "text",
+                "label": "Application ID",
+                "description": "Your Discord application/client ID.",
+                "required": true,
+                "validation": "required|string"
+            },
+            {
+                "name": "public_key",
+                "type": "text",
+                "label": "Public Key",
+                "description": "Your Discord application public key (for interaction signature verification). Found in Developer Portal → General Information.",
+                "required": true,
+                "validation": "required|string"
+            },
+            {
+                "name": "client_secret",
+                "type": "password",
+                "label": "OAuth2 Client Secret",
+                "description": "Your Discord OAuth2 client secret. Found in Developer Portal → OAuth2.",
+                "required": true,
+                "validation": "required|string"
+            },
+            {
+                "name": "guild_id",
+                "type": "text",
+                "label": "Guild (Server) ID",
+                "description": "Your Discord server ID. Used for guild-scoped commands (instant registration) and role management.",
+                "required": false
+            },
+            {
+                "name": "linked_role_id",
+                "type": "text",
+                "label": "Linked Role ID",
+                "description": "Role ID to automatically assign when a user links their account, and remove when they unlink.",
+                "required": false
+            },
+            {
+                "name": "admin_role_id",
+                "type": "text",
+                "label": "Admin Role ID(s)",
+                "description": "Discord role ID(s) whose members can use all admin commands including /credit. Comma-separated for multiple roles (e.g. 123456,789012).",
+                "required": false
+            },
+            {
+                "name": "supporter_role_id",
+                "type": "text",
+                "label": "Supporter Role ID(s)",
+                "description": "Discord role ID(s) whose members can view services, invoices and tickets of other users, but cannot manage credits. Comma-separated for multiple roles.",
+                "required": false
+            },
+            {
+                "name": "currency_code",
+                "type": "text",
+                "label": "Credit Currency",
+                "description": "Currency code to use when adding/removing credits (e.g. USD, EUR).",
+                "required": false,
+                "default": "USD"
+            }
+        ]
+    },
+    {
+        "type": "other",
+        "kind": "other",
+        "name": "FraudLabsPro",
+        "meta": null,
+        "hooks": [
+            "installed",
+            "uninstalled"
+        ],
+        "fields": [
+            {
+                "name": "api_key",
+                "type": "password",
+                "label": "API key",
+                "description": "Your FraudLabs Pro API key, from the FraudLabs Pro merchant area.",
+                "required": true,
+                "validation": "required|string|max:255"
+            },
+            {
+                "name": "screen_existing_customers",
+                "type": "checkbox",
+                "label": "Screen existing customers",
+                "description": "Off: customers who have already paid an invoice skip screening, which saves credits.",
+                "required": false
+            },
+            {
+                "name": "screen_trials",
+                "type": "checkbox",
+                "label": "Screen free trials",
+                "description": "Screen free trial activations as well as checkouts.",
+                "required": false,
+                "default": true
+            },
+            {
+                "name": "device_validation",
+                "type": "checkbox",
+                "label": "Device validation",
+                "description": "Load the FraudLabs Pro device script at checkout and send its fingerprint. Needs Agent JavaScript on your FraudLabs Pro plan.",
+                "required": false
+            }
+        ]
+    },
+    {
+        "type": "other",
+        "kind": "other",
+        "name": "FreeTrial",
+        "meta": null,
+        "hooks": [
+            "installed",
+            "uninstalled"
+        ],
+        "fields": [
+            {
+                "name": "security_notice",
+                "type": "placeholder",
+                "label": "Security Settings",
+                "description": "Configure security requirements for free trial activation."
+            },
+            {
+                "name": "require_email_verification",
+                "type": "checkbox",
+                "label": "Require Email Verification",
+                "description": "Users must verify their email address before they can activate a free trial. Users with unverified emails will see a verification prompt.",
+                "database_type": "boolean",
+                "default": false
+            },
+            {
+                "name": "ip_limit_notice",
+                "type": "placeholder",
+                "label": "IP-Based Limits",
+                "description": "Prevent abuse by limiting trial activations per IP address. This helps stop users from creating multiple accounts to bypass trial limits."
+            },
+            {
+                "name": "enable_ip_limit",
+                "type": "checkbox",
+                "label": "Enable Per-IP Limit",
+                "description": "Limit the number of trial activations from the same IP address, regardless of user account.",
+                "database_type": "boolean",
+                "default": false
+            },
+            {
+                "name": "max_trials_per_ip",
+                "type": "number",
+                "label": "Maximum Trials Per IP",
+                "description": "Maximum number of trial services that can be activated from a single IP address. Recommended: 3-5 for shared networks. Set to 0 for unlimited.",
+                "database_type": "integer",
+                "default": 3
+            },
+            {
+                "name": "termination_notice",
+                "type": "placeholder",
+                "label": "Termination Settings",
+                "description": "Control how long suspended trial services remain before being terminated."
+            },
+            {
+                "name": "termination_hours",
+                "type": "number",
+                "label": "Termination Delay (Hours)",
+                "description": "How many hours after suspension before a trial service is terminated. Set to 0 to terminate immediately upon suspension. Default: 24 hours.",
+                "database_type": "integer",
+                "default": 24
+            },
+            {
+                "name": "widget_notice",
+                "type": "placeholder",
+                "label": "Widget Customization",
+                "description": "Customize the appearance of the free trial widget on the home page."
+            },
+            {
+                "name": "widget_background_image",
+                "type": "text",
+                "label": "Widget Background Image",
+                "description": "Enter the URL of an image to use as the widget background. The image will appear behind the gradient. Leave empty for no background image.",
+                "placeholder": "https://example.com/image.jpg",
+                "database_type": "string",
+                "default": ""
+            },
+            {
+                "name": "widget_hook",
+                "type": "text",
+                "label": "Widget Hook Position",
+                "description": "Controls where the widget appears on the home page. Available positions: home.hero (after hero, default), home.after-features, home.after-products, home.after-reasons, home.after-faqs, pages.home (bottom of default theme). Leave empty for home.hero.",
+                "placeholder": "e.g., home.hero, home.after-features, home.after-products",
+                "database_type": "string",
+                "default": ""
+            }
+        ]
+    },
+    {
+        "type": "other",
+        "kind": "other",
+        "name": "Knowledgebase",
+        "meta": null,
+        "hooks": [
+            "installed",
+            "uninstalled"
+        ],
+        "fields": [
+            {
+                "name": "Notice",
+                "type": "placeholder",
+                "label": "Use this extension to publish knowledge base articles. Manage them from <a class=\"text-primary-600\" href=\"http://localhost:3000/admin/knowledgebase/articles\">Knowledge Base</a>."
+            }
+        ]
+    }
+]

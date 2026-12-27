@@ -43,3 +43,53 @@ jobs:
 
       - name: Build the agent
         run: bun run build:agent
+
+      - name: Build the installer
+        run: bun run build:installer
+
+  bytepay-backend:
+    name: BytePay backend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/bytepay/backend
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: ci
+          MARIADB_DATABASE: bytepay_setup
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: apps/bytepay/backend/go.mod
+          cache-dependency-path: apps/bytepay/backend/go.sum
+      - run: go vet ./...
+      - run: go test ./...
+        env:
+          SETUP_TEST_DB: 127.0.0.1:3306:bytepay_setup:root:ci
+
+  bytepay-frontend:
+    name: BytePay frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/bytepay/frontend
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.13
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
+      - run: bun run typecheck

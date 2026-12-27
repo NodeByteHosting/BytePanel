@@ -1,0 +1,302 @@
+{
+    "gateway": {
+        "Mollie": {
+            "name": null,
+            "description": null,
+            "version": null,
+            "author": null,
+            "url": null,
+            "icon": null,
+            "methods": [
+                "supportsBillingAgreements",
+                "supportsRefunds",
+                "refund",
+                "pay"
+            ]
+        },
+        "PayPal": {
+            "name": "PayPal Gateway",
+            "description": "Accept payments via PayPal.",
+            "version": "1.0.0",
+            "author": "Paymenter",
+            "url": "https://paymenter.org/docs/extensions/paypal",
+            "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSIjRjVGNkY4IiAvPgogICAgPHBhdGggZD0iTTMzNi4zOTcgMTgxLjQ4QzMzNi4zOTcgMjE1LjY2NyAzMDQuODQ3IDI1NiAyNTcuMTExIDI1NkgyMTEuMTI5TDIwOC44NzIgMjcwLjI0MkwxOTguMTQ1IDMzOC44SDE0MUwxNzUuMzc4IDExOEgyNjcuOTYxQzI5OS4xMzcgMTE4IDMyMy42NjQgMTM1LjM3NiAzMzIuNjk4IDE1OS41MjNDMzM1LjMwNCAxNjYuNTQzIDMzNi41NTkgMTczLjk5MyAzMzYuMzk3IDE4MS40OFoiIGZpbGw9IiMwMDI5OTEiIC8+CiAgICA8cGF0aCBkPSJNMzY5LjMzMSAyNDQuOTZDMzYzLjAzMSAyODMuMjM3IDMyOS44OTggMzExLjI5MyAyOTEuMTA2IDMxMS4ySDI1OS4xNzZMMjQ1Ljg4NSAzOTRIMTg5LjA0N0wxOTguMTQzIDMzOC44TDIwOC44NzYgMjcwLjI0MUwyMTEuMTI3IDI1NkgyNTcuMTA5QzMwNC43ODMgMjU2IDMzNi4zOTUgMjE1LjY2NyAzMzYuMzk1IDE4MS40NzlDMzU5Ljg1NSAxOTMuNTg3IDM3My41MzIgMjE4LjA1MyAzNjkuMzMxIDI0NC45NloiIGZpbGw9IiM2MENERkYiIC8+CiAgICA8cGF0aCBkPSJNMzM2LjM5NyAxODEuNDhDMzI2LjU1OSAxNzYuMzM0IDMxNC42MjkgMTczLjIgMzAxLjY0NSAxNzMuMkgyMjQuMTE5TDIxMS4xMjkgMjU2SDI1Ny4xMTFDMzA0Ljc4NSAyNTYgMzM2LjM5NyAyMTUuNjY3IDMzNi4zOTcgMTgxLjQ4WiIgZmlsbD0iIzAwOENGRiIgLz4KPC9zdmc+Cg==",
+            "methods": [
+                "supportsBillingAgreements",
+                "supportsRefunds",
+                "refund",
+                "pay"
+            ]
+        },
+        "PayPal_IPN": {
+            "name": "PayPal IPN",
+            "description": "Accept payments via PayPal. With only your email",
+            "version": "1.0.0",
+            "author": "Paymenter",
+            "url": "https://paymenter.org/docs/extensions/paypal",
+            "icon": "data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSIjRjVGNkY4IiAvPgogICAgPHBhdGggZD0iTTMzNi4zOTcgMTgxLjQ4QzMzNi4zOTcgMjE1LjY2NyAzMDQuODQ3IDI1NiAyNTcuMTExIDI1NkgyMTEuMTI5TDIwOC44NzIgMjcwLjI0MkwxOTguMTQ1IDMzOC44SDE0MUwxNzUuMzc4IDExOEgyNjcuOTYxQzI5OS4xMzcgMTE4IDMyMy42NjQgMTM1LjM3NiAzMzIuNjk4IDE1OS41MjNDMzM1LjMwNCAxNjYuNTQzIDMzNi41NTkgMTczLjk5MyAzMzYuMzk3IDE4MS40OFoiIGZpbGw9IiMwMDI5OTEiIC8+CiAgICA8cGF0aCBkPSJNMzY5LjMzMSAyNDQuOTZDMzYzLjAzMSAyODMuMjM3IDMyOS44OTggMzExLjI5MyAyOTEuMTA2IDMxMS4ySDI1OS4xNzZMMjQ1Ljg4NSAzOTRIMTg5LjA0N0wxOTguMTQzIDMzOC44TDIwOC44NzYgMjcwLjI0MUwyMTEuMTI3IDI1NkgyNTcuMTA5QzMwNC43ODMgMjU2IDMzNi4zOTUgMjE1LjY2NyAzMzYuMzk1IDE4MS40NzlDMzU5Ljg1NSAxOTMuNTg3IDM3My41MzIgMjE4LjA1MyAzNjkuMzMxIDI0NC45NloiIGZpbGw9IiM2MENERkYiIC8+CiAgICA8cGF0aCBkPSJNMzM2LjM5NyAxODEuNDhDMzI2LjU1OSAxNzYuMzM0IDMxNC42MjkgMTczLjIgMzAxLjY0NSAxNzMuMkgyMjQuMTE5TDIxMS4xMjkgMjU2SDI1Ny4xMTFDMzA0Ljc4NSAyNTYgMzM2LjM5NyAyMTUuNjY3IDMzNi4zOTcgMTgxLjQ4WiIgZmlsbD0iIzAwOENGRiIgLz4KPC9zdmc+Cg==",
+            "methods": [
+                "supportsBillingAgreements",
+                "supportsRefunds",
+                "refund",
+                "pay"
+            ]
+        },
+        "Stripe": {
+            "name": "Stripe Gateway",
+            "description": "Accept payments via Stripe.",
+            "version": "1.0.1",
+            "author": "Paymenter",
+            "url": "https://paymenter.org/docs/extensions/stripe",
+            "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzUzM0FGRCIvPjxwYXRoIGQ9Ik0xMjAgMzkyTDM5MiAzMzRWMTEyTDEyMCAxNz hWMzk yWiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==",
+            "methods": [
+                "supportsBillingAgreements",
+                "supportsRefunds",
+                "refund",
+                "pay"
+            ]
+        }
+    },
+    "server": {
+        "BytePanel": {
+            "name": null,
+            "description": null,
+            "version": null,
+            "author": null,
+            "url": null,
+            "icon": null,
+            "methods": [
+                "getActions"
+            ]
+        },
+        "CPanel": {
+            "name": null,
+            "description": null,
+            "version": null,
+            "author": null,
+            "url": null,
+            "icon": null,
+            "methods": [
+                "supportsPanel",
+                "getActions",
+                "getPanel"
+            ]
+        },
+        "Convoy": {
+            "name": null,
+            "description": null,
+            "version": null,
+            "author": null,
+            "url": null,
+            "icon": null,
+            "methods": [
+                "supportsPanel",
+                "getActions",
+                "getPanel"
+            ]
+        },
+        "DirectAdmin": {
+            "name": null,
+            "description": null,
+            "version": null,
+            "author": null,
+            "url": null,
+            "icon": null,
+            "methods": [
+                "supportsPanel",
+                "getActions",
+                "getPanel"
+            ]
+        },
+        "Enhance": {
+            "name": null,
+            "description": null,
+            "version": null,
+            "author": null,
+            "url": null,
+            "icon": null,
+            "methods": [
+                "supportsPanel",
+                "getActions",
+                "getPanel"
+            ]
+        },
+        "Hetzner": {
+            "name": null,
+            "description": null,
+            "version": null,
+            "author": null,
+            "url": null,
+            "icon": null,
+            "methods": [
+                "supportsPanel",
+                "getActions",
+                "getPanel"
+            ]
+        },
+        "HetznerRobot": {
+            "name": null,
+            "description": null,
+            "version": null,
+            "author": null,
+            "url": null,
+            "icon": null,
+            "methods": [
+                "supportsPanel",
+                "getActions",
+                "getPanel"
+            ]
+        },
+        "Linode": {
+            "name": null,
+            "description": null,
+            "version": null,
+            "author": null,
+            "url": null,
+            "icon": null,
+            "methods": [
+                "supportsPanel",
+                "getActions",
+                "getPanel"
+            ]
+        },
+        "ObjectStorage": {
+            "name": null,
+            "description": null,
+            "version": null,
+            "author": null,
+            "url": null,
+            "icon": null,
+            "methods": [
+                "supportsPanel",
+                "getActions",
+                "getPanel"
+            ]
+        },
+        "Plesk": {
+            "name": null,
+            "description": null,
+            "version": null,
+            "author": null,
+            "url": null,
+            "icon": null,
+            "methods": [
+                "supportsPanel",
+                "getPanel"
+            ]
+        },
+        "Pterodactyl": {
+            "name": null,
+            "description": null,
+            "version": null,
+            "author": null,
+            "url": null,
+            "icon": null,
+            "methods": [
+                "supportsPanel",
+                "getActions",
+                "getPanel"
+            ]
+        },
+        "Virtfusion": {
+            "name": null,
+            "description": null,
+            "version": null,
+            "author": null,
+            "url": null,
+            "icon": null,
+            "methods": [
+                "supportsPanel",
+                "getActions",
+                "getPanel"
+            ]
+        },
+        "Virtualizor": {
+            "name": null,
+            "description": null,
+            "version": null,
+            "author": null,
+            "url": null,
+            "icon": null,
+            "methods": [
+                "supportsPanel",
+                "getActions",
+                "getPanel"
+            ]
+        }
+    },
+    "other": {
+        "Affiliates": {
+            "name": null,
+            "description": null,
+            "version": null,
+            "author": null,
+            "url": null,
+            "icon": null,
+            "methods": []
+        },
+        "Announcements": {
+            "name": null,
+            "description": null,
+            "version": null,
+            "author": null,
+            "url": null,
+            "icon": null,
+            "methods": []
+        },
+        "CreditsPlus": {
+            "name": null,
+            "description": null,
+            "version": null,
+            "author": null,
+            "url": null,
+            "icon": null,
+            "methods": []
+        },
+        "Discord": {
+            "name": "Discord Integration",
+            "description": "Full Discord bot integration: account linking via OAuth, service/invoice/ticket management via slash commands, auto role assignment, and admin credit management.",
+            "version": "1.6.0",
+            "author": "Buster4126",
+            "url": "",
+            "icon": "",
+            "methods": []
+        },
+        "DiscordNotifications": {
+            "name": null,
+            "description": null,
+            "version": null,
+            "author": null,
+            "url": null,
+            "icon": null,
+            "methods": []
+        },
+        "FraudLabsPro": {
+            "name": null,
+            "description": null,
+            "version": null,
+            "author": null,
+            "url": null,
+            "icon": null,
+            "methods": []
+        },
+        "FreeTrial": {
+            "name": null,
+            "description": null,
+            "version": null,
+            "author": null,
+            "url": null,
+            "icon": null,
+            "methods": []
+        },
+        "Knowledgebase": {
+            "name": null,
+            "description": null,
+            "version": null,
+            "author": null,
+            "url": null,
+            "icon": null,
+            "methods": []
+        }
+    }
+}

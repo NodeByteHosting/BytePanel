@@ -1,0 +1,274 @@
+[
+    {
+        "input": null,
+        "html": null
+    },
+    {
+        "input": "",
+        "html": null
+    },
+    {
+        "input": "   \n\t ",
+        "html": null
+    },
+    {
+        "input": "Plain text",
+        "html": "<p>Plain text</p>"
+    },
+    {
+        "input": "  Leading and trailing spaces  ",
+        "html": "<p>Leading and trailing spaces</p>"
+    },
+    {
+        "input": "<p>Already HTML</p>",
+        "html": "<p>Already HTML</p>"
+    },
+    {
+        "input": "  <div class=\"x\">\n**not markdown**\n</div>",
+        "html": "<div class=\"x\">\n**not markdown**\n</div>"
+    },
+    {
+        "input": "<!-- comment --> then text",
+        "html": "<!-- comment --> then text"
+    },
+    {
+        "input": "<br> starts with a void tag",
+        "html": "<br> starts with a void tag"
+    },
+    {
+        "input": "4 GB RAM · 2 vCores / 50 GB NVMe",
+        "html": "<p>4 GB RAM · 2 vCores / 50 GB NVMe</p>"
+    },
+    {
+        "input": "# Heading 1\n## Heading 2\n### Heading 3\n#### H4\n##### H5\n###### H6",
+        "html": "<h1>Heading 1</h1>\n<h2>Heading 2</h2>\n<h3>Heading 3</h3>\n<h4>H4</h4>\n<h5>H5</h5>\n<h6>H6</h6>"
+    },
+    {
+        "input": "Heading\n=======\n\nSub\n---",
+        "html": "<h1>Heading</h1>\n<h2>Sub</h2>"
+    },
+    {
+        "input": "**bold** and *italic* and ***both*** and __under__ and _em_",
+        "html": "<p><strong>bold</strong> and <em>italic</em> and <em><strong>both</strong></em> and <strong>under</strong> and <em>em</em></p>"
+    },
+    {
+        "input": "~~strike~~ and ~single~",
+        "html": "<p><del>strike</del> and <del>single</del></p>"
+    },
+    {
+        "input": "- 4 GB RAM\n- 50 GB SSD\n- 1 Gbps port",
+        "html": "<ul>\n<li>4 GB RAM</li>\n<li>50 GB SSD</li>\n<li>1 Gbps port</li>\n</ul>"
+    },
+    {
+        "input": "* star\n* list\n\n+ plus\n+ list",
+        "html": "<ul>\n<li>star</li>\n<li>list</li>\n</ul>\n<ul>\n<li>plus</li>\n<li>list</li>\n</ul>"
+    },
+    {
+        "input": "1. one\n2. two\n3. three",
+        "html": "<ol>\n<li>one</li>\n<li>two</li>\n<li>three</li>\n</ol>"
+    },
+    {
+        "input": "3. starts at three\n4. four",
+        "html": "<ol start=\"3\">\n<li>starts at three</li>\n<li>four</li>\n</ol>"
+    },
+    {
+        "input": "- parent\n  - child\n    - grandchild\n- second",
+        "html": "<ul>\n<li>parent\n<ul>\n<li>child\n<ul>\n<li>grandchild</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>second</li>\n</ul>"
+    },
+    {
+        "input": "- [ ] todo\n- [x] done\n- [X] upper",
+        "html": "<ul>\n<li><input disabled=\"\" type=\"checkbox\"> todo</li>\n<li><input checked=\"\" disabled=\"\" type=\"checkbox\"> done</li>\n<li><input checked=\"\" disabled=\"\" type=\"checkbox\"> upper</li>\n</ul>"
+    },
+    {
+        "input": "1. ordered\n   - mixed\n2. again",
+        "html": "<ol>\n<li>ordered\n<ul>\n<li>mixed</li>\n</ul>\n</li>\n<li>again</li>\n</ol>"
+    },
+    {
+        "input": "- loose\n\n- list",
+        "html": "<ul>\n<li>\n<p>loose</p>\n</li>\n<li>\n<p>list</p>\n</li>\n</ul>"
+    },
+    {
+        "input": "Line one\nLine two",
+        "html": "<p>Line one\nLine two</p>"
+    },
+    {
+        "input": "Hard break  \nnext line",
+        "html": "<p>Hard break<br />\nnext line</p>"
+    },
+    {
+        "input": "Backslash break\\\nnext",
+        "html": "<p>Backslash break<br />\nnext</p>"
+    },
+    {
+        "input": "Paragraph one\n\nParagraph two",
+        "html": "<p>Paragraph one</p>\n<p>Paragraph two</p>"
+    },
+    {
+        "input": "> quote\n> continues\n>\n> > nested",
+        "html": "<blockquote>\n<p>quote\ncontinues</p>\n<blockquote>\n<p>nested</p>\n</blockquote>\n</blockquote>"
+    },
+    {
+        "input": "`inline code` and ``double `tick` code``",
+        "html": "<p><code>inline code</code> and <code>double `tick` code</code></p>"
+    },
+    {
+        "input": "```\nfenced code\n<b>raw</b>\n```",
+        "html": "<pre><code>fenced code\n&lt;b&gt;raw&lt;/b&gt;\n</code></pre>"
+    },
+    {
+        "input": "```php\necho \"hi\";\n```",
+        "html": "<pre><code class=\"language-php\">echo &quot;hi&quot;;\n</code></pre>"
+    },
+    {
+        "input": "~~~js\nconst a = 1 < 2;\n~~~",
+        "html": "<pre><code class=\"language-js\">const a = 1 &lt; 2;\n</code></pre>"
+    },
+    {
+        "input": "    indented code\n    block",
+        "html": "<p>indented code\nblock</p>"
+    },
+    {
+        "input": "[link](https://nodebyte.host) and [rel](/store) and [title](https://a.example \"The title\")",
+        "html": "<p><a href=\"https://nodebyte.host\">link</a> and <a href=\"/store\">rel</a> and <a href=\"https://a.example\" title=\"The title\">title</a></p>"
+    },
+    {
+        "input": "[js](javascript:alert(1)) [vb](vbscript:x) [data](data:text/html,x) [file](file:///etc/passwd)",
+        "html": "<p><a>js</a> <a>vb</a> <a>data</a> <a>file</a></p>"
+    },
+    {
+        "input": "![image](https://cdn.example/a.png \"Pic\") and ![bad](javascript:alert(1))",
+        "html": "<p><img src=\"https://cdn.example/a.png\" alt=\"image\" title=\"Pic\" /> and <img src=\"\" alt=\"bad\" /></p>"
+    },
+    {
+        "input": "<https://autolink.example/path?a=1&b=2> and <mailto:hi@example.com> and <hi@example.com>",
+        "html": "<https://autolink.example/path?a=1&b=2> and <mailto:hi@example.com> and <hi@example.com>"
+    },
+    {
+        "input": "Bare www.nodebyte.host and https://nodebyte.host/path. and http://x.example/a_(b)",
+        "html": "<p>Bare <a href=\"http://www.nodebyte.host\">www.nodebyte.host</a> and <a href=\"https://nodebyte.host/path\">https://nodebyte.host/path</a>. and <a href=\"http://x.example/a_(b)\">http://x.example/a_(b)</a></p>"
+    },
+    {
+        "input": "Email me at support@nodebyte.host please",
+        "html": "<p>Email me at <a href=\"mailto:support@nodebyte.host\">support@nodebyte.host</a> please</p>"
+    },
+    {
+        "input": "[ref link][1]\n\n[1]: https://ref.example",
+        "html": "<p><a href=\"https://ref.example\">ref link</a></p>"
+    },
+    {
+        "input": "| Plan | RAM | Price |\n|:-----|:---:|------:|\n| Lite | 2 GB | £2.50 |\n| Plus | 8 GB | £15 |",
+        "html": "<table>\n<thead>\n<tr>\n<th align=\"left\">Plan</th>\n<th align=\"center\">RAM</th>\n<th align=\"right\">Price</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td align=\"left\">Lite</td>\n<td align=\"center\">2 GB</td>\n<td align=\"right\">£2.50</td>\n</tr>\n<tr>\n<td align=\"left\">Plus</td>\n<td align=\"center\">8 GB</td>\n<td align=\"right\">£15</td>\n</tr>\n</tbody>\n</table>"
+    },
+    {
+        "input": "| a | b |\n|---|---|\n| only one |",
+        "html": "<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>only one</td>\n<td></td>\n</tr>\n</tbody>\n</table>"
+    },
+    {
+        "input": "| escaped \\| pipe | b |\n| --- | --- |\n| `c|d` | e |",
+        "html": "<table>\n<thead>\n<tr>\n<th>escaped | pipe</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>`c</td>\n<td>d`</td>\n</tr>\n</tbody>\n</table>"
+    },
+    {
+        "input": "---\n\n***\n\n___",
+        "html": "<hr />\n<hr />\n<hr />"
+    },
+    {
+        "input": "Quotes \"double\" and 'single' & ampersand < less > greater",
+        "html": "<p>Quotes &quot;double&quot; and 'single' &amp; ampersand &lt; less &gt; greater</p>"
+    },
+    {
+        "input": "Entities &copy; &amp; &#169; &#x1F600; &nbsp; &bogus;",
+        "html": "<p>Entities © &amp; © 😀   &amp;bogus;</p>"
+    },
+    {
+        "input": "Unicode ✓ £ € 🚀 ünïcödé",
+        "html": "<p>Unicode ✓ £ € 🚀 ünïcödé</p>"
+    },
+    {
+        "input": "Escapes \\*not em\\* \\_ \\# \\[x\\]",
+        "html": "<p>Escapes *not em* _ # [x]</p>"
+    },
+    {
+        "input": "Inline <span class=\"tag\">html</span> and <b>bold</b>",
+        "html": "<p>Inline <span class=\"tag\">html</span> and <b>bold</b></p>"
+    },
+    {
+        "input": "Text\n\n<script>alert(1)</script>\n\nafter",
+        "html": "<p>Text</p>\n&lt;script>alert(1)&lt;/script>\n<p>after</p>"
+    },
+    {
+        "input": "Inline <script>x</script> and <iframe src=\"x\"></iframe> <title>t</title> <textarea>t</textarea> <style>s</style> <xmp>x</xmp> <noembed>n</noembed> <noframes>n</noframes> <plaintext>p",
+        "html": "<p>Inline &lt;script>x&lt;/script> and &lt;iframe src=\"x\">&lt;/iframe> &lt;title>t&lt;/title> &lt;textarea>t&lt;/textarea> &lt;style>s&lt;/style> &lt;xmp>x&lt;/xmp> &lt;noembed>n&lt;/noembed> &lt;noframes>n&lt;/noframes> &lt;plaintext>p</p>"
+    },
+    {
+        "input": "<div>\nblock html\n</div>\n\n*after*",
+        "html": "<div>\nblock html\n</div>\n\n*after*"
+    },
+    {
+        "input": "Footnote-ish[^1]\n\n[^1]: not supported",
+        "html": "<p>Footnote-ish[^1]</p>\n<p>[^1]: not supported</p>"
+    },
+    {
+        "input": "*unclosed emphasis and **mixed*",
+        "html": "<p>*unclosed emphasis and *<em>mixed</em></p>"
+    },
+    {
+        "input": "snake_case_word and 2*3*4",
+        "html": "<p>snake_case_word and 2<em>3</em>4</p>"
+    },
+    {
+        "input": "Trailing backslash \\",
+        "html": "<p>Trailing backslash \\</p>"
+    },
+    {
+        "input": "Tab\tseparated\tvalues",
+        "html": "<p>Tab\tseparated\tvalues</p>"
+    },
+    {
+        "input": "Line with <br> tag inside",
+        "html": "<p>Line with <br> tag inside</p>"
+    },
+    {
+        "input": "1) paren list\n2) second",
+        "html": "<ol>\n<li>paren list</li>\n<li>second</li>\n</ol>"
+    },
+    {
+        "input": "- item\n\n      code in list",
+        "html": "<ul>\n<li>\n<p>item</p>\n<pre><code>code in list\n</code></pre>\n</li>\n</ul>"
+    },
+    {
+        "input": "Setext after list\n- a\n- b\nText",
+        "html": "<p>Setext after list</p>\n<ul>\n<li>a</li>\n<li>b\nText</li>\n</ul>"
+    },
+    {
+        "input": "<p>HTML</p> start but **md** after",
+        "html": "<p>HTML</p> start but **md** after"
+    },
+    {
+        "input": "Some *emphasis*\n\n<!-- hidden -->\n\nmore",
+        "html": "<p>Some <em>emphasis</em></p>\n<!-- hidden -->\n<p>more</p>"
+    },
+    {
+        "input": "Hello world  ",
+        "html": "<p>Hello world</p>"
+    },
+    {
+        "input": "a  \n",
+        "html": "<p>a</p>"
+    },
+    {
+        "input": "Combined: **[bold link](https://x.example)** and *`code em`*",
+        "html": "<p>Combined: <strong><a href=\"https://x.example\">bold link</a></strong> and <em><code>code em</code></em></p>"
+    },
+    {
+        "input": "https://www.example.com/very/long/path?query=string&with=params#fragment",
+        "html": "<p><a href=\"https://www.example.com/very/long/path?query=string&amp;with=params#fragment\">https://www.example.com/very/long/path?query=string&amp;with=params#fragment</a></p>"
+    },
+    {
+        "input": "Ends with url https://example.com.",
+        "html": "<p>Ends with url <a href=\"https://example.com\">https://example.com</a>.</p>"
+    },
+    {
+        "input": "www.example.com/path) and (www.example.com)",
+        "html": "<p><a href=\"http://www.example.com/path\">www.example.com/path</a>) and (<a href=\"http://www.example.com\">www.example.com</a>)</p>"
+    }
+]

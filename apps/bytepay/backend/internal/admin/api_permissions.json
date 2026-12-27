@@ -1,0 +1,223 @@
+{
+    "config": [
+        [
+            "admin.users.create",
+            "Create Users"
+        ],
+        [
+            "admin.users.update",
+            "Update Users"
+        ],
+        [
+            "admin.users.view",
+            "View Users"
+        ],
+        [
+            "admin.users.delete",
+            "Delete Users"
+        ],
+        [
+            "admin.users.impersonate",
+            "Impersonate Users"
+        ],
+        [
+            "admin.invoices.create",
+            "Create Invoices"
+        ],
+        [
+            "admin.invoices.update",
+            "Update Invoices"
+        ],
+        [
+            "admin.invoices.view",
+            "View Invoices"
+        ],
+        [
+            "admin.invoices.delete",
+            "Delete Invoices"
+        ],
+        [
+            "admin.invoice_items.create",
+            "Create Invoice Items"
+        ],
+        [
+            "admin.invoice_items.update",
+            "Update Invoice Items"
+        ],
+        [
+            "admin.invoice_items.view",
+            "View Invoice Items"
+        ],
+        [
+            "admin.invoice_items.delete",
+            "Delete Invoice Items"
+        ],
+        [
+            "admin.tickets.create",
+            "Create Tickets"
+        ],
+        [
+            "admin.tickets.update",
+            "Update Tickets"
+        ],
+        [
+            "admin.tickets.view",
+            "View Tickets"
+        ],
+        [
+            "admin.tickets.delete",
+            "Delete Tickets"
+        ],
+        [
+            "admin.ticket_messages.create",
+            "Create Ticket Messages"
+        ],
+        [
+            "admin.ticket_messages.view",
+            "View Ticket Messages"
+        ],
+        [
+            "admin.ticket_messages.delete",
+            "Delete Ticket Messages"
+        ],
+        [
+            "admin.orders.create",
+            "Create Orders"
+        ],
+        [
+            "admin.orders.update",
+            "Update Orders"
+        ],
+        [
+            "admin.orders.view",
+            "View Orders"
+        ],
+        [
+            "admin.orders.delete",
+            "Delete Orders"
+        ],
+        [
+            "admin.services.create",
+            "Create Services"
+        ],
+        [
+            "admin.services.update",
+            "Update Services"
+        ],
+        [
+            "admin.services.view",
+            "View Services"
+        ],
+        [
+            "admin.services.delete",
+            "Delete Services"
+        ],
+        [
+            "admin.coupons.create",
+            "Create Coupons"
+        ],
+        [
+            "admin.coupons.update",
+            "Update Coupons"
+        ],
+        [
+            "admin.coupons.view",
+            "View Coupons"
+        ],
+        [
+            "admin.coupons.delete",
+            "Delete Coupons"
+        ],
+        [
+            "admin.credits.create",
+            "Create Credits"
+        ],
+        [
+            "admin.credits.update",
+            "Update Credits"
+        ],
+        [
+            "admin.credits.view",
+            "View Credits"
+        ],
+        [
+            "admin.credits.delete",
+            "Delete Credits"
+        ],
+        [
+            "admin.products.view",
+            "View Products"
+        ],
+        [
+            "admin.categories.view",
+            "View Categories"
+        ],
+        [
+            "admin.properties.view",
+            "View Custom Properties"
+        ],
+        [
+            "admin.roles.view",
+            "View Roles"
+        ],
+        [
+            "admin.roles.update",
+            "Update Roles"
+        ]
+    ],
+    "extensions": {
+        "Affiliates": [
+            [
+                "admin.affiliates.view",
+                "View Affiliates"
+            ],
+            [
+                "admin.affiliates.create",
+                "Create Affiliates"
+            ],
+            [
+                "admin.affiliates.update",
+                "Update Affiliates"
+            ],
+            [
+                "admin.affiliates.delete",
+                "Delete Affiliates"
+            ]
+        ],
+        "FreeTrial": [
+            [
+                "extensions.Others.FreeTrial.view",
+                "View Free Trials"
+            ],
+            [
+                "extensions.Others.FreeTrial.create",
+                "Create Free Trials"
+            ],
+            [
+                "extensions.Others.FreeTrial.update",
+                "Update Free Trials"
+            ],
+            [
+                "extensions.Others.FreeTrial.delete",
+                "Delete Free Trials"
+            ]
+        ]
+    },
+    "headlines": {
+        "users": "Users",
+        "invoices": "Invoices",
+        "invoice_items": "Invoice Items",
+        "tickets": "Tickets",
+        "ticket_messages": "Ticket Messages",
+        "orders": "Orders",
+        "services": "Services",
+        "coupons": "Coupons",
+        "credits": "Credits",
+        "products": "Products",
+        "categories": "Categories",
+        "properties": "Properties",
+        "roles": "Roles",
+        "affiliates": "Affiliates",
+        "FreeTrial": "Free Trial"
+    }
+}

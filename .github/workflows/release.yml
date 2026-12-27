@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       component:
-        description: What to release ("both" publishes the panel and agent in one GitHub release)
+        description: What to release ("panel" is the installer and every module; "both" adds the agent in one GitHub release)
         required: true
         type: choice
         options:
@@ -99,15 +99,19 @@ jobs:
             const { COMPONENTS, VERSION } = process.env;
             let lock = await Bun.file("bun.lock").text();
             for (const component of COMPONENTS.split(" ")) {
-              const dir = component === "panel" ? "apps/web" : "apps/agent";
-              const name = component === "panel" ? "@bytepanel/web" : "@bytepanel/agent";
-              const file = `${dir}/package.json`;
-              const pkg = await Bun.file(file).json();
-              pkg.version = VERSION;
-              await Bun.write(file, JSON.stringify(pkg, null, 2) + "\n");
-              const entry = new RegExp(String.raw`("name": "${name}",\s*"version": )"[^"]*"`);
-              if (!entry.test(lock)) throw new Error(`No bun.lock entry for ${name}`);
-              lock = lock.replace(entry, `$1"${VERSION}"`);
+              // The installer only installs modules of its own version.
+              const packages = component === "panel"
+                ? [["apps/web", "@bytepanel/web"], ["apps/installer", "@bytepanel/installer"]]
+                : [["apps/agent", "@bytepanel/agent"]];
+              for (const [dir, name] of packages) {
+                const file = `${dir}/package.json`;
+                const pkg = await Bun.file(file).json();
+                pkg.version = VERSION;
+                await Bun.write(file, JSON.stringify(pkg, null, 2) + "\n");
+                const entry = new RegExp(String.raw`("name": "${name}",\s*"version": )"[^"]*"`);
+                if (!entry.test(lock)) throw new Error(`No bun.lock entry for ${name}`);
+                lock = lock.replace(entry, `$1"${VERSION}"`);
+              }
             }
             await Bun.write("bun.lock", lock);
           '
@@ -143,13 +147,28 @@ jobs:
           bun run build
           mkdir -p release/panel
           git archive HEAD | tar -x -C release/panel
+          # This zip is for the older GamePanel-only install script.
+          rm -rf release/panel/apps/bytepay release/panel/apps/installer
           cp apps/web/package.json release/panel/apps/web/package.json
           cp bun.lock release/panel/bun.lock
           (cd release/panel && zip -r "../bytepanel-panel-v$VERSION.zip" .)
 
+      # The web installer downloads one archive per module, so a server only gets
+      # the files for what it installs. apps/installer/modules lists the paths.
+      - name: Package the modules and build the installer
+        if: inputs.component == 'panel' || inputs.component == 'both'
+        env:
+          BYTEPANEL_COMMIT_SHA: ${{ github.sha }}
+        run: |
+          bun run --cwd apps/installer pack ../../release "$VERSION"
+          bun run --cwd apps/installer build
+          cp apps/installer/dist/bytepanel-installer-linux-* release/
+
       - name: Checksums
         working-directory: release
-        run: sha256sum *.zip | tee SHA256SUMS
+        run: |
+          shopt -s nullglob
+          sha256sum *.zip *.tar.gz bytepanel-installer-linux-* | tee SHA256SUMS
 
       - name: Create GitHub release
         run: |
@@ -161,7 +180,8 @@ jobs:
           if [ "${{ inputs.prerelease }}" = "true" ]; then
             flags+=(--prerelease)
           fi
-          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" "${flags[@]}" release/*.zip release/SHA256SUMS
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" "${flags[@]}" \
+            $(find release -maxdepth 1 -type f)
 
       - name: Tag the agent
         if: inputs.component == 'both'

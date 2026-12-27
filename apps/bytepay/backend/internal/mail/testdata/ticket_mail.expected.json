@@ -1,0 +1,14 @@
+[
+    {
+        "subject_tpl": "[Ticket #{{ $ticketMessage->ticket_id }}] New reply",
+        "body": "# New ticket reply\n\n{{ $ticketMessage->user->name }} replied to your ticket.\n\n**Message**\n{!! Str::markdown($ticketMessage->message, [\n    'html_input' => 'strip',\n    'allow_unsafe_links' => false,\n]) !!}",
+        "subject": "[Ticket #7] New reply",
+        "html": "<h1>New ticket reply</h1>\n<p>Ada Lovelace replied to your ticket.</p>\n<p><strong>Message</strong></p>\n<p>Hello team,</p>\n<ul>\n<li>it is <strong>down</strong></li>\n<li>since <a>today</a></li>\n</ul>\n<p>Thanks</p>\n\n\n"
+    },
+    {
+        "subject_tpl": "[Ticket #{{ $ticketMessage->ticket_id }}] {{ $is_new ? \"New ticket\" : \"Customer reply\" }}: {{ $ticketMessage->ticket->subject }}",
+        "body": "# {{ $is_new ? 'New ticket' : 'New customer reply' }}\n\n{{ $ticketMessage->user->name }} ({{ $ticketMessage->user->email }}) {{ $is_new ? 'opened a ticket' : 'replied to a ticket' }}.\n\n- Ticket: #{{ $ticketMessage->ticket_id }} {{ $ticketMessage->ticket->subject }}\n- Priority: {{ ucfirst($ticketMessage->ticket->priority) }}\n@if($ticketMessage->ticket->department)\n- Department: {{ $ticketMessage->ticket->department }}\n@endif\n\n**Message**\n{!! Str::markdown($ticketMessage->message, [\n    'html_input' => 'strip',\n    'allow_unsafe_links' => false,\n]) !!}\n\n@if($url)\n<div class=\"action\">\n    <a class=\"button button-primary\" href=\"{{ $url }}\">View ticket</a>\n</div>\n@endif",
+        "subject": "[Ticket #7] Customer reply: Broken &lt;server&gt;",
+        "html": "<h1>New customer reply</h1>\n<p>Ada Lovelace (<a href=\"mailto:ada@example.com\">ada@example.com</a>) replied to a ticket.</p>\n<ul>\n<li>Ticket: #7 Broken &lt;server&gt;</li>\n<li>Priority: High</li>\n<li>Department: Support</li>\n</ul>\n<p><strong>Message</strong></p>\n<p>Hello team,</p>\n<ul>\n<li>it is <strong>down</strong></li>\n<li>since <a>today</a></li>\n</ul>\n<p>Thanks</p>\n<div class=\"action\">\n    <a class=\"button button-primary\" href=\"https://billing.example/admin/tickets/7\">View ticket</a>\n</div>\n\n\n"
+    }
+]

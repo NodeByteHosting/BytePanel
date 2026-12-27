@@ -1,0 +1,6 @@
+["# New login detected  \n            \nA new login was detected on your account.\n            \n- IP: 1.2.3.4  \n- Device: Chrome\n- Time: today",
+ "# Invoice created\n\nYour invoice **#12** is ready.\n\n<div class=\"action\">\n    <a class=\"button button-primary\" href=\"https://x.test/i/1\">View invoice</a>\n</div>\n\nThanks!",
+ "**Service details**\n- Name: Game Lite\n\n**Message**\n<p>Hello <b>there</b></p>\n",
+ "Text with a [link](https://example.com) and `code` and *em*.\n\n1. one\n2. two",
+ "\n    # Indented heading\n\n    Indented paragraph\n",
+ "Line one\nLine two\n\n> quote\n\n---\n\n| a | b |\n|---|---|\n| 1 | 2 |"]

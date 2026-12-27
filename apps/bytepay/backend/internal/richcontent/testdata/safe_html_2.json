@@ -1,0 +1,54 @@
+[
+    {
+        "src": "## Changelog\n\n### v2.1\n\n- Added **Alarik** storage\n  - nested item\n  - another\n- Fixed [bug #12](https://github.com/x/y/issues/12 \"Issue title\")\n\n---\n\n```php\necho '<b>';\n```",
+        "html": "<h2>Changelog</h2>\n<h3>v2.1</h3>\n<ul>\n<li>Added <strong>Alarik</strong> storage\n<ul>\n<li>nested item</li>\n<li>another</li>\n</ul>\n</li>\n<li>Fixed <a href=\"https://github.com/x/y/issues/12\" title=\"Issue title\" rel=\"noopener noreferrer\">bug #12</a></li>\n</ul>\n<hr />\n<pre><code>echo &#039;&lt;b&gt;&#039;;\n</code></pre>"
+    },
+    {
+        "src": "Hello  \nhard break and ~~strike~~ and https://auto.link/path?a=1&b=2 and <span style=\"color:red\">inline html</span>.",
+        "html": "<p>Hello<br />\nhard break and <del>strike</del> and <a href=\"https://auto.link/path?a&#61;1&amp;b&#61;2\" rel=\"noopener noreferrer\">https://auto.link/path?a&#61;1&amp;b&#61;2</a> and <span>inline html</span>.</p>"
+    },
+    {
+        "src": "> quote line one\n> quote **two**\n\n1) first\n2) second\n\n- [ ] task\n- [x] done",
+        "html": "<blockquote>\n<p>quote line one\nquote <strong>two</strong></p>\n</blockquote>\n<ol>\n<li>first</li>\n<li>second</li>\n</ol>\n<ul>\n<li> task</li>\n<li> done</li>\n</ul>"
+    },
+    {
+        "src": "<h2 id=\"top\">Title</h2>\n<p>Some <a href=\"#top\">anchor</a> and <a href=\"?page=2\">query</a> and <a href=\"mailto:a@b.c?subject=Hi there\">mail</a>.</p>",
+        "html": "<h2 id=\"top\">Title</h2>\n<p>Some <a href=\"#top\" rel=\"noopener noreferrer\">anchor</a> and <a href=\"?page&#61;2\" rel=\"noopener noreferrer\">query</a> and <a rel=\"noopener noreferrer\">mail</a>.</p>"
+    },
+    {
+        "src": "<p><img src=\"https://cdn.nodebyte.host/banner.png\" alt=\"Banner &quot;2026&quot;\" title=\"T\" loading=\"lazy\" class=\"w-full\"></p>",
+        "html": "<p><img src=\"https://cdn.nodebyte.host/banner.png\" alt=\"Banner &#34;2026&#34;\" title=\"T\" loading=\"lazy\" /></p>"
+    },
+    {
+        "src": "<ul>\n  <li>One</li>\n  <li>Two <code>x &lt; y</code></li>\n</ul>\n<p>&nbsp;Non-breaking &hellip; &euro;5 &#169; &#x263A;</p>",
+        "html": "<ul>\n  <li>One</li>\n  <li>Two <code>x &lt; y</code></li>\n</ul>\n<p> Non-breaking … €5 © ☺</p>"
+    },
+    {
+        "src": "Text with <br> line break and <u>underline</u> and <sub>2</sub><sup>3</sup> and <small>small</small>.",
+        "html": "<p>Text with <br /> line break and <u>underline</u> and <sub>2</sub><sup>3</sup> and <small>small</small>.</p>"
+    },
+    {
+        "src": "<blockquote cite=\"https://src.example/q\">Quoted</blockquote><q cite=\"javascript:x\">bad cite</q><del datetime=\"2026-01-01\">old</del><ins>new</ins>",
+        "html": "<blockquote cite=\"https://src.example/q\">Quoted</blockquote><q>bad cite</q><del datetime=\"2026-01-01\">old</del><ins>new</ins>"
+    },
+    {
+        "src": "<a href=\"https://user:pw@host.example:8443/p\">auth</a> <a href=\"https://[::1]:80/x\">v6</a> <a href=\"https://%61bc.example\">pct host</a> <a href=\"tel:+441234\">tel</a>",
+        "html": "<a href=\"https://user:pw&#64;host.example:8443/p\" rel=\"noopener noreferrer\">auth</a> <a href=\"https://[::1]:80/x\" rel=\"noopener noreferrer\">v6</a> <a rel=\"noopener noreferrer\">pct host</a> <a rel=\"noopener noreferrer\">tel</a>"
+    },
+    {
+        "src": "<p onmouseover=\"x\" ONCLICK='y' Title=\"Caps\">event attrs</p><div hidden aria-label=\"lbl\" role=\"note\">aria</div>",
+        "html": "<p title=\"Caps\">event attrs</p><div role=\"note\">aria</div>"
+    },
+    {
+        "src": "Unicode: £5, café, naïve, 日本語, emoji 😀, quotes “smart” ‘single’ — dash.",
+        "html": "<p>Unicode: £5, café, naïve, 日本語, emoji 😀, quotes “smart” ‘single’ — dash.</p>"
+    },
+    {
+        "src": "<table>\n<thead><tr><th>A</th></tr></thead>\n<tbody><tr><td>1</td></tr></tbody>\n</table>",
+        "html": "<table>\n<thead><tr><th>A</th></tr></thead>\n<tbody><tr><td>1</td></tr></tbody>\n</table>"
+    },
+    {
+        "src": "<p>a</p>\n\n<p>b</p>\n<!-- hidden --><p>c</p>",
+        "html": "<p>a</p>\n\n<p>b</p>\n<p>c</p>"
+    }
+]

@@ -1,0 +1,1183 @@
+{
+    "headline": [
+        {
+            "input": "new_invoice_created",
+            "output": "New Invoice Created"
+        },
+        {
+            "input": "invoice_paid",
+            "output": "Invoice Paid"
+        },
+        {
+            "input": "email_verification",
+            "output": "Email Verification"
+        },
+        {
+            "input": "viewAny",
+            "output": "View Any"
+        },
+        {
+            "input": "EmailNotificationSent",
+            "output": "Email Notification Sent"
+        },
+        {
+            "input": "tax_rates",
+            "output": "Tax Rates"
+        },
+        {
+            "input": "oauth_clients",
+            "output": "Oauth Clients"
+        },
+        {
+            "input": "billing-agreements",
+            "output": "Billing Agreements"
+        },
+        {
+            "input": "already Spaced words",
+            "output": "Already Spaced Words"
+        },
+        {
+            "input": "server_2fa_code",
+            "output": "Server 2Fa Code"
+        },
+        {
+            "input": "a.b_c",
+            "output": "A.b C"
+        },
+        {
+            "input": "it's_ok",
+            "output": "It's Ok"
+        },
+        {
+            "input": "HTTPRequest",
+            "output": "H T T P Request"
+        },
+        {
+            "input": "snake__double",
+            "output": "Snake Double"
+        },
+        {
+            "input": "x_0_y",
+            "output": "X Y"
+        },
+        {
+            "input": "",
+            "output": ""
+        },
+        {
+            "input": "émile_über",
+            "output": "Émile Über"
+        },
+        {
+            "input": "ßtrasse",
+            "output": "Sstrasse"
+        },
+        {
+            "input": "API_key",
+            "output": "A P I Key"
+        },
+        {
+            "input": "knowledgebase.categories",
+            "output": "Knowledgebase.categories"
+        },
+        {
+            "input": "with  two  spaces",
+            "output": "With Two Spaces"
+        },
+        {
+            "input": "mixed-dash_and space",
+            "output": "Mixed Dash And Space"
+        }
+    ],
+    "entities": {
+        "&quot;": "\"",
+        "&amp;": "&",
+        "&#039;": "'",
+        "&lt;": "<",
+        "&gt;": ">",
+        "&nbsp;": " ",
+        "&iexcl;": "¡",
+        "&cent;": "¢",
+        "&pound;": "£",
+        "&curren;": "¤",
+        "&yen;": "¥",
+        "&brvbar;": "¦",
+        "&sect;": "§",
+        "&uml;": "¨",
+        "&copy;": "©",
+        "&ordf;": "ª",
+        "&laquo;": "«",
+        "&not;": "¬",
+        "&shy;": "­",
+        "&reg;": "®",
+        "&macr;": "¯",
+        "&deg;": "°",
+        "&plusmn;": "±",
+        "&sup2;": "²",
+        "&sup3;": "³",
+        "&acute;": "´",
+        "&micro;": "µ",
+        "&para;": "¶",
+        "&middot;": "·",
+        "&cedil;": "¸",
+        "&sup1;": "¹",
+        "&ordm;": "º",
+        "&raquo;": "»",
+        "&frac14;": "¼",
+        "&frac12;": "½",
+        "&frac34;": "¾",
+        "&iquest;": "¿",
+        "&Agrave;": "À",
+        "&Aacute;": "Á",
+        "&Acirc;": "Â",
+        "&Atilde;": "Ã",
+        "&Auml;": "Ä",
+        "&Aring;": "Å",
+        "&AElig;": "Æ",
+        "&Ccedil;": "Ç",
+        "&Egrave;": "È",
+        "&Eacute;": "É",
+        "&Ecirc;": "Ê",
+        "&Euml;": "Ë",
+        "&Igrave;": "Ì",
+        "&Iacute;": "Í",
+        "&Icirc;": "Î",
+        "&Iuml;": "Ï",
+        "&ETH;": "Ð",
+        "&Ntilde;": "Ñ",
+        "&Ograve;": "Ò",
+        "&Oacute;": "Ó",
+        "&Ocirc;": "Ô",
+        "&Otilde;": "Õ",
+        "&Ouml;": "Ö",
+        "&times;": "×",
+        "&Oslash;": "Ø",
+        "&Ugrave;": "Ù",
+        "&Uacute;": "Ú",
+        "&Ucirc;": "Û",
+        "&Uuml;": "Ü",
+        "&Yacute;": "Ý",
+        "&THORN;": "Þ",
+        "&szlig;": "ß",
+        "&agrave;": "à",
+        "&aacute;": "á",
+        "&acirc;": "â",
+        "&atilde;": "ã",
+        "&auml;": "ä",
+        "&aring;": "å",
+        "&aelig;": "æ",
+        "&ccedil;": "ç",
+        "&egrave;": "è",
+        "&eacute;": "é",
+        "&ecirc;": "ê",
+        "&euml;": "ë",
+        "&igrave;": "ì",
+        "&iacute;": "í",
+        "&icirc;": "î",
+        "&iuml;": "ï",
+        "&eth;": "ð",
+        "&ntilde;": "ñ",
+        "&ograve;": "ò",
+        "&oacute;": "ó",
+        "&ocirc;": "ô",
+        "&otilde;": "õ",
+        "&ouml;": "ö",
+        "&divide;": "÷",
+        "&oslash;": "ø",
+        "&ugrave;": "ù",
+        "&uacute;": "ú",
+        "&ucirc;": "û",
+        "&uuml;": "ü",
+        "&yacute;": "ý",
+        "&thorn;": "þ",
+        "&yuml;": "ÿ",
+        "&OElig;": "Œ",
+        "&oelig;": "œ",
+        "&Scaron;": "Š",
+        "&scaron;": "š",
+        "&Yuml;": "Ÿ",
+        "&fnof;": "ƒ",
+        "&circ;": "ˆ",
+        "&tilde;": "˜",
+        "&Alpha;": "Α",
+        "&Beta;": "Β",
+        "&Gamma;": "Γ",
+        "&Delta;": "Δ",
+        "&Epsilon;": "Ε",
+        "&Zeta;": "Ζ",
+        "&Eta;": "Η",
+        "&Theta;": "Θ",
+        "&Iota;": "Ι",
+        "&Kappa;": "Κ",
+        "&Lambda;": "Λ",
+        "&Mu;": "Μ",
+        "&Nu;": "Ν",
+        "&Xi;": "Ξ",
+        "&Omicron;": "Ο",
+        "&Pi;": "Π",
+        "&Rho;": "Ρ",
+        "&Sigma;": "Σ",
+        "&Tau;": "Τ",
+        "&Upsilon;": "Υ",
+        "&Phi;": "Φ",
+        "&Chi;": "Χ",
+        "&Psi;": "Ψ",
+        "&Omega;": "Ω",
+        "&alpha;": "α",
+        "&beta;": "β",
+        "&gamma;": "γ",
+        "&delta;": "δ",
+        "&epsilon;": "ε",
+        "&zeta;": "ζ",
+        "&eta;": "η",
+        "&theta;": "θ",
+        "&iota;": "ι",
+        "&kappa;": "κ",
+        "&lambda;": "λ",
+        "&mu;": "μ",
+        "&nu;": "ν",
+        "&xi;": "ξ",
+        "&omicron;": "ο",
+        "&pi;": "π",
+        "&rho;": "ρ",
+        "&sigmaf;": "ς",
+        "&sigma;": "σ",
+        "&tau;": "τ",
+        "&upsilon;": "υ",
+        "&phi;": "φ",
+        "&chi;": "χ",
+        "&psi;": "ψ",
+        "&omega;": "ω",
+        "&thetasym;": "ϑ",
+        "&upsih;": "ϒ",
+        "&piv;": "ϖ",
+        "&ensp;": " ",
+        "&emsp;": " ",
+        "&thinsp;": " ",
+        "&zwnj;": "‌",
+        "&zwj;": "‍",
+        "&lrm;": "‎",
+        "&rlm;": "‏",
+        "&ndash;": "–",
+        "&mdash;": "—",
+        "&lsquo;": "‘",
+        "&rsquo;": "’",
+        "&sbquo;": "‚",
+        "&ldquo;": "“",
+        "&rdquo;": "”",
+        "&bdquo;": "„",
+        "&dagger;": "†",
+        "&Dagger;": "‡",
+        "&bull;": "•",
+        "&hellip;": "…",
+        "&permil;": "‰",
+        "&prime;": "′",
+        "&Prime;": "″",
+        "&lsaquo;": "‹",
+        "&rsaquo;": "›",
+        "&oline;": "‾",
+        "&frasl;": "⁄",
+        "&euro;": "€",
+        "&image;": "ℑ",
+        "&weierp;": "℘",
+        "&real;": "ℜ",
+        "&trade;": "™",
+        "&alefsym;": "ℵ",
+        "&larr;": "←",
+        "&uarr;": "↑",
+        "&rarr;": "→",
+        "&darr;": "↓",
+        "&harr;": "↔",
+        "&crarr;": "↵",
+        "&lArr;": "⇐",
+        "&uArr;": "⇑",
+        "&rArr;": "⇒",
+        "&dArr;": "⇓",
+        "&hArr;": "⇔",
+        "&forall;": "∀",
+        "&part;": "∂",
+        "&exist;": "∃",
+        "&empty;": "∅",
+        "&nabla;": "∇",
+        "&isin;": "∈",
+        "&notin;": "∉",
+        "&ni;": "∋",
+        "&prod;": "∏",
+        "&sum;": "∑",
+        "&minus;": "−",
+        "&lowast;": "∗",
+        "&radic;": "√",
+        "&prop;": "∝",
+        "&infin;": "∞",
+        "&ang;": "∠",
+        "&and;": "∧",
+        "&or;": "∨",
+        "&cap;": "∩",
+        "&cup;": "∪",
+        "&int;": "∫",
+        "&there4;": "∴",
+        "&sim;": "∼",
+        "&cong;": "≅",
+        "&asymp;": "≈",
+        "&ne;": "≠",
+        "&equiv;": "≡",
+        "&le;": "≤",
+        "&ge;": "≥",
+        "&sub;": "⊂",
+        "&sup;": "⊃",
+        "&nsub;": "⊄",
+        "&sube;": "⊆",
+        "&supe;": "⊇",
+        "&oplus;": "⊕",
+        "&otimes;": "⊗",
+        "&perp;": "⊥",
+        "&sdot;": "⋅",
+        "&lceil;": "⌈",
+        "&rceil;": "⌉",
+        "&lfloor;": "⌊",
+        "&rfloor;": "⌋",
+        "&lang;": "〈",
+        "&rang;": "〉",
+        "&loz;": "◊",
+        "&spades;": "♠",
+        "&clubs;": "♣",
+        "&hearts;": "♥",
+        "&diams;": "♦"
+    },
+    "strip_tags": [
+        {
+            "input": "",
+            "output": ""
+        },
+        {
+            "input": "plain",
+            "output": "plain"
+        },
+        {
+            "input": "<p>para</p>",
+            "output": "para"
+        },
+        {
+            "input": "<b>bold</b> & <i>it</i>",
+            "output": "bold & it"
+        },
+        {
+            "input": "a < b and c > d",
+            "output": "a < b and c > d"
+        },
+        {
+            "input": "a <b",
+            "output": "a "
+        },
+        {
+            "input": "x<y",
+            "output": "x"
+        },
+        {
+            "input": "1 <2",
+            "output": "1 "
+        },
+        {
+            "input": "<<b>>",
+            "output": ""
+        },
+        {
+            "input": "<a href=\"x>y\">link</a>",
+            "output": "link"
+        },
+        {
+            "input": "<a title='it\"s'>q</a>",
+            "output": "q"
+        },
+        {
+            "input": "<!-- comment --> after",
+            "output": " after"
+        },
+        {
+            "input": "<!-- a > b --> c",
+            "output": " c"
+        },
+        {
+            "input": "<!DOCTYPE html><p>d</p>",
+            "output": "d"
+        },
+        {
+            "input": "<?php echo 1; ?> after",
+            "output": " after"
+        },
+        {
+            "input": "<?xml version=\"1.0\"?><r>x</r>",
+            "output": "x"
+        },
+        {
+            "input": "<script>alert(\"<b>\")</script>",
+            "output": "alert(\"\")"
+        },
+        {
+            "input": "unclosed <div class=\"a",
+            "output": "unclosed "
+        },
+        {
+            "input": "text > more",
+            "output": "text > more"
+        },
+        {
+            "input": "<br/>line<br />",
+            "output": "line"
+        },
+        {
+            "input": "<p\nclass='x'>multi</p>",
+            "output": "multi"
+        },
+        {
+            "input": "<!---->x",
+            "output": "x"
+        },
+        {
+            "input": "<! weird > y",
+            "output": " y"
+        },
+        {
+            "input": "< p>not a tag</p>",
+            "output": "< p>not a tag"
+        },
+        {
+            "input": "tab<\tx>",
+            "output": "tab<\tx>"
+        },
+        {
+            "input": "a<!b>c",
+            "output": "ac"
+        },
+        {
+            "input": "<img src=\"a.png\" alt=\"<>\">",
+            "output": ""
+        },
+        {
+            "input": "nested <a <b>> text",
+            "output": "nested  text"
+        },
+        {
+            "input": "\"quoted\" <span>'single'</span>",
+            "output": "\"quoted\" 'single'"
+        }
+    ],
+    "decode": [
+        {
+            "input": "&amp; &lt; &gt; &quot; &#039; &apos;",
+            "output": "& < > \" ' &apos;"
+        },
+        {
+            "input": "&copy;&reg;&trade;&euro;&hellip;",
+            "output": "©®™€…"
+        },
+        {
+            "input": "&nbsp;x&nbsp;",
+            "output": " x "
+        },
+        {
+            "input": "&#65;&#x41;&#X41;&#0;&#1;&#127;&#128;&#160;",
+            "output": "AAA&#0;&#1;&#127;&#128; "
+        },
+        {
+            "input": "&#xD800;&#x10FFFF;&#x110000;&#xFFFE;&#xFDD0;",
+            "output": "&#xD800;􏿿&#x110000;￾﷐"
+        },
+        {
+            "input": "&amp",
+            "output": "&amp"
+        },
+        {
+            "input": "&amp;amp;",
+            "output": "&amp;"
+        },
+        {
+            "input": "&bogus; &Amp; &AMP;",
+            "output": "&bogus; &Amp; &AMP;"
+        },
+        {
+            "input": "&#;&#x;&#12a;",
+            "output": "&#;&#x;&#12a;"
+        },
+        {
+            "input": "&#9;&#10;&#13;",
+            "output": "\t\n\r"
+        },
+        {
+            "input": "&lang;&rang;&loz;&spades;",
+            "output": "〈〉◊♠"
+        },
+        {
+            "input": "&#65",
+            "output": "&#65"
+        },
+        {
+            "input": "&#x1F600;",
+            "output": "😀"
+        },
+        {
+            "input": "&szlig;&Uuml;&ouml;",
+            "output": "ßÜö"
+        },
+        {
+            "input": "no entities",
+            "output": "no entities"
+        }
+    ],
+    "squish": [
+        {
+            "input": "",
+            "output": ""
+        },
+        {
+            "input": "Short text",
+            "output": "Short text"
+        },
+        {
+            "input": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+            "output": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word"
+        },
+        {
+            "input": "# Title\n\nSome **bold** text with a [link](https://x.example) and more words to pad the summary out.",
+            "output": "# Title Some **bold** text with a [link](https://x.example) and more words to pad the summary out."
+        },
+        {
+            "input": "<p>HTML &amp; entities &nbsp; here</p>",
+            "output": "<p>HTML &amp; entities &nbsp; here</p>"
+        },
+        {
+            "input": "Lines\n\n\nwith   lots\t\tof    space",
+            "output": "Lines with lots of space"
+        },
+        {
+            "input": "長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長",
+            "output": "長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長"
+        },
+        {
+            "input": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+            "output": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+        },
+        {
+            "input": "🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀",
+            "output": "🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀"
+        },
+        {
+            "input": "Ends with space aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa    tail",
+            "output": "Ends with space aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa tail"
+        },
+        {
+            "input": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>",
+            "output": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>"
+        },
+        {
+            "input": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>",
+            "output": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>"
+        },
+        {
+            "input": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>",
+            "output": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>"
+        },
+        {
+            "input": "  padded　text﻿",
+            "output": "padded text"
+        },
+        {
+            "input": "Zero​width",
+            "output": "Zero​width"
+        },
+        {
+            "input": "a<b>b</b>c",
+            "output": "a<b>b</b>c"
+        },
+        {
+            "input": "<ul><li>one</li><li>two</li></ul>",
+            "output": "<ul><li>one</li><li>two</li></ul>"
+        },
+        {
+            "input": "Tom & Jerry &lt;3",
+            "output": "Tom & Jerry &lt;3"
+        },
+        {
+            "input": "Mixed 漢字 and ascii abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab",
+            "output": "Mixed 漢字 and ascii abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab"
+        },
+        {
+            "input": "  a ㅤ b ᅠ c  ",
+            "output": "a b c"
+        }
+    ],
+    "limit": [
+        {
+            "input": "",
+            "limit": 5,
+            "output": ""
+        },
+        {
+            "input": "",
+            "limit": 10,
+            "output": ""
+        },
+        {
+            "input": "",
+            "limit": 160,
+            "output": ""
+        },
+        {
+            "input": "Short text",
+            "limit": 5,
+            "output": "Short..."
+        },
+        {
+            "input": "Short text",
+            "limit": 10,
+            "output": "Short text"
+        },
+        {
+            "input": "Short text",
+            "limit": 160,
+            "output": "Short text"
+        },
+        {
+            "input": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+            "limit": 5,
+            "output": "word..."
+        },
+        {
+            "input": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+            "limit": 10,
+            "output": "word word..."
+        },
+        {
+            "input": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+            "limit": 160,
+            "output": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word..."
+        },
+        {
+            "input": "# Title\n\nSome **bold** text with a [link](https://x.example) and more words to pad the summary out.",
+            "limit": 5,
+            "output": "# Tit..."
+        },
+        {
+            "input": "# Title\n\nSome **bold** text with a [link](https://x.example) and more words to pad the summary out.",
+            "limit": 10,
+            "output": "# Title\n\nS..."
+        },
+        {
+            "input": "# Title\n\nSome **bold** text with a [link](https://x.example) and more words to pad the summary out.",
+            "limit": 160,
+            "output": "# Title\n\nSome **bold** text with a [link](https://x.example) and more words to pad the summary out."
+        },
+        {
+            "input": "<p>HTML &amp; entities &nbsp; here</p>",
+            "limit": 5,
+            "output": "<p>HT..."
+        },
+        {
+            "input": "<p>HTML &amp; entities &nbsp; here</p>",
+            "limit": 10,
+            "output": "<p>HTML &a..."
+        },
+        {
+            "input": "<p>HTML &amp; entities &nbsp; here</p>",
+            "limit": 160,
+            "output": "<p>HTML &amp; entities &nbsp; here</p>"
+        },
+        {
+            "input": "Lines\n\n\nwith   lots\t\tof    space",
+            "limit": 5,
+            "output": "Lines..."
+        },
+        {
+            "input": "Lines\n\n\nwith   lots\t\tof    space",
+            "limit": 10,
+            "output": "Lines\n\n\nwi..."
+        },
+        {
+            "input": "Lines\n\n\nwith   lots\t\tof    space",
+            "limit": 160,
+            "output": "Lines\n\n\nwith   lots\t\tof    space"
+        },
+        {
+            "input": "長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長",
+            "limit": 5,
+            "output": "長長..."
+        },
+        {
+            "input": "長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長",
+            "limit": 10,
+            "output": "長長長長長..."
+        },
+        {
+            "input": "長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長",
+            "limit": 160,
+            "output": "長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長..."
+        },
+        {
+            "input": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+            "limit": 5,
+            "output": "ééééé..."
+        },
+        {
+            "input": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+            "limit": 10,
+            "output": "éééééééééé..."
+        },
+        {
+            "input": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+            "limit": 160,
+            "output": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé..."
+        },
+        {
+            "input": "🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀",
+            "limit": 5,
+            "output": "🚀🚀..."
+        },
+        {
+            "input": "🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀",
+            "limit": 10,
+            "output": "🚀🚀🚀🚀🚀..."
+        },
+        {
+            "input": "🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀",
+            "limit": 160,
+            "output": "🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀..."
+        },
+        {
+            "input": "Ends with space aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa    tail",
+            "limit": 5,
+            "output": "Ends..."
+        },
+        {
+            "input": "Ends with space aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa    tail",
+            "limit": 10,
+            "output": "Ends with..."
+        },
+        {
+            "input": "Ends with space aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa    tail",
+            "limit": 160,
+            "output": "Ends with space aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..."
+        },
+        {
+            "input": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>",
+            "limit": 5,
+            "output": "<p>xx..."
+        },
+        {
+            "input": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>",
+            "limit": 10,
+            "output": "<p>xxxxxxx..."
+        },
+        {
+            "input": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>",
+            "limit": 160,
+            "output": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..."
+        },
+        {
+            "input": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>",
+            "limit": 5,
+            "output": "<p>xx..."
+        },
+        {
+            "input": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>",
+            "limit": 10,
+            "output": "<p>xxxxxxx..."
+        },
+        {
+            "input": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>",
+            "limit": 160,
+            "output": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..."
+        },
+        {
+            "input": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>",
+            "limit": 5,
+            "output": "<p>xx..."
+        },
+        {
+            "input": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>",
+            "limit": 10,
+            "output": "<p>xxxxxxx..."
+        },
+        {
+            "input": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>",
+            "limit": 160,
+            "output": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..."
+        },
+        {
+            "input": "  padded　text﻿",
+            "limit": 5,
+            "output": "  pad..."
+        },
+        {
+            "input": "  padded　text﻿",
+            "limit": 10,
+            "output": "  padded　..."
+        },
+        {
+            "input": "  padded　text﻿",
+            "limit": 160,
+            "output": "  padded　text﻿"
+        },
+        {
+            "input": "Zero​width",
+            "limit": 5,
+            "output": "Zero​..."
+        },
+        {
+            "input": "Zero​width",
+            "limit": 10,
+            "output": "Zero​width"
+        },
+        {
+            "input": "Zero​width",
+            "limit": 160,
+            "output": "Zero​width"
+        },
+        {
+            "input": "a<b>b</b>c",
+            "limit": 5,
+            "output": "a<b>b..."
+        },
+        {
+            "input": "a<b>b</b>c",
+            "limit": 10,
+            "output": "a<b>b</b>c"
+        },
+        {
+            "input": "a<b>b</b>c",
+            "limit": 160,
+            "output": "a<b>b</b>c"
+        },
+        {
+            "input": "<ul><li>one</li><li>two</li></ul>",
+            "limit": 5,
+            "output": "<ul><..."
+        },
+        {
+            "input": "<ul><li>one</li><li>two</li></ul>",
+            "limit": 10,
+            "output": "<ul><li>on..."
+        },
+        {
+            "input": "<ul><li>one</li><li>two</li></ul>",
+            "limit": 160,
+            "output": "<ul><li>one</li><li>two</li></ul>"
+        },
+        {
+            "input": "Tom & Jerry &lt;3",
+            "limit": 5,
+            "output": "Tom &..."
+        },
+        {
+            "input": "Tom & Jerry &lt;3",
+            "limit": 10,
+            "output": "Tom & Jerr..."
+        },
+        {
+            "input": "Tom & Jerry &lt;3",
+            "limit": 160,
+            "output": "Tom & Jerry &lt;3"
+        },
+        {
+            "input": "Mixed 漢字 and ascii abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab",
+            "limit": 5,
+            "output": "Mixed..."
+        },
+        {
+            "input": "Mixed 漢字 and ascii abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab",
+            "limit": 10,
+            "output": "Mixed 漢字..."
+        },
+        {
+            "input": "Mixed 漢字 and ascii abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab",
+            "limit": 160,
+            "output": "Mixed 漢字 and ascii abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababa..."
+        }
+    ],
+    "excerpt": [
+        {
+            "input": "",
+            "limit": 10,
+            "output": ""
+        },
+        {
+            "input": "",
+            "limit": 160,
+            "output": ""
+        },
+        {
+            "input": "",
+            "limit": 200,
+            "output": ""
+        },
+        {
+            "input": "Short text",
+            "limit": 10,
+            "output": "Short text"
+        },
+        {
+            "input": "Short text",
+            "limit": 160,
+            "output": "Short text"
+        },
+        {
+            "input": "Short text",
+            "limit": 200,
+            "output": "Short text"
+        },
+        {
+            "input": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+            "limit": 10,
+            "output": "word word..."
+        },
+        {
+            "input": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+            "limit": 160,
+            "output": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word..."
+        },
+        {
+            "input": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word ",
+            "limit": 200,
+            "output": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word..."
+        },
+        {
+            "input": "# Title\n\nSome **bold** text with a [link](https://x.example) and more words to pad the summary out.",
+            "limit": 10,
+            "output": "Title Some..."
+        },
+        {
+            "input": "# Title\n\nSome **bold** text with a [link](https://x.example) and more words to pad the summary out.",
+            "limit": 160,
+            "output": "Title Some bold text with a link and more words to pad the summary out."
+        },
+        {
+            "input": "# Title\n\nSome **bold** text with a [link](https://x.example) and more words to pad the summary out.",
+            "limit": 200,
+            "output": "Title Some bold text with a link and more words to pad the summary out."
+        },
+        {
+            "input": "<p>HTML &amp; entities &nbsp; here</p>",
+            "limit": 10,
+            "output": "HTML & ent..."
+        },
+        {
+            "input": "<p>HTML &amp; entities &nbsp; here</p>",
+            "limit": 160,
+            "output": "HTML & entities here"
+        },
+        {
+            "input": "<p>HTML &amp; entities &nbsp; here</p>",
+            "limit": 200,
+            "output": "HTML & entities here"
+        },
+        {
+            "input": "Lines\n\n\nwith   lots\t\tof    space",
+            "limit": 10,
+            "output": "Lines with..."
+        },
+        {
+            "input": "Lines\n\n\nwith   lots\t\tof    space",
+            "limit": 160,
+            "output": "Lines with lots of space"
+        },
+        {
+            "input": "Lines\n\n\nwith   lots\t\tof    space",
+            "limit": 200,
+            "output": "Lines with lots of space"
+        },
+        {
+            "input": "長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長",
+            "limit": 10,
+            "output": "長長長長長..."
+        },
+        {
+            "input": "長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長",
+            "limit": 160,
+            "output": "長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長..."
+        },
+        {
+            "input": "長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長",
+            "limit": 200,
+            "output": "長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長長"
+        },
+        {
+            "input": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+            "limit": 10,
+            "output": "éééééééééé..."
+        },
+        {
+            "input": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+            "limit": 160,
+            "output": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé..."
+        },
+        {
+            "input": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé",
+            "limit": 200,
+            "output": "éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"
+        },
+        {
+            "input": "🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀",
+            "limit": 10,
+            "output": "🚀🚀🚀🚀🚀..."
+        },
+        {
+            "input": "🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀",
+            "limit": 160,
+            "output": "🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀..."
+        },
+        {
+            "input": "🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀",
+            "limit": 200,
+            "output": "🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀🚀"
+        },
+        {
+            "input": "Ends with space aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa    tail",
+            "limit": 10,
+            "output": "Ends with..."
+        },
+        {
+            "input": "Ends with space aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa    tail",
+            "limit": 160,
+            "output": "Ends with space aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..."
+        },
+        {
+            "input": "Ends with space aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa    tail",
+            "limit": 200,
+            "output": "Ends with space aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa tail"
+        },
+        {
+            "input": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>",
+            "limit": 10,
+            "output": "xxxxxxxxxx..."
+        },
+        {
+            "input": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>",
+            "limit": 160,
+            "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+            "input": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>",
+            "limit": 200,
+            "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+            "input": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>",
+            "limit": 10,
+            "output": "xxxxxxxxxx..."
+        },
+        {
+            "input": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>",
+            "limit": 160,
+            "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+            "input": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>",
+            "limit": 200,
+            "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+            "input": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>",
+            "limit": 10,
+            "output": "xxxxxxxxxx..."
+        },
+        {
+            "input": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>",
+            "limit": 160,
+            "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx..."
+        },
+        {
+            "input": "<p>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</p>",
+            "limit": 200,
+            "output": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        },
+        {
+            "input": "  padded　text﻿",
+            "limit": 10,
+            "output": "padded tex..."
+        },
+        {
+            "input": "  padded　text﻿",
+            "limit": 160,
+            "output": "padded text"
+        },
+        {
+            "input": "  padded　text﻿",
+            "limit": 200,
+            "output": "padded text"
+        },
+        {
+            "input": "Zero​width",
+            "limit": 10,
+            "output": "Zero​width"
+        },
+        {
+            "input": "Zero​width",
+            "limit": 160,
+            "output": "Zero​width"
+        },
+        {
+            "input": "Zero​width",
+            "limit": 200,
+            "output": "Zero​width"
+        },
+        {
+            "input": "a<b>b</b>c",
+            "limit": 10,
+            "output": "a b c"
+        },
+        {
+            "input": "a<b>b</b>c",
+            "limit": 160,
+            "output": "a b c"
+        },
+        {
+            "input": "a<b>b</b>c",
+            "limit": 200,
+            "output": "a b c"
+        },
+        {
+            "input": "<ul><li>one</li><li>two</li></ul>",
+            "limit": 10,
+            "output": "one two"
+        },
+        {
+            "input": "<ul><li>one</li><li>two</li></ul>",
+            "limit": 160,
+            "output": "one two"
+        },
+        {
+            "input": "<ul><li>one</li><li>two</li></ul>",
+            "limit": 200,
+            "output": "one two"
+        },
+        {
+            "input": "Tom & Jerry &lt;3",
+            "limit": 10,
+            "output": "Tom & Jerr..."
+        },
+        {
+            "input": "Tom & Jerry &lt;3",
+            "limit": 160,
+            "output": "Tom & Jerry <3"
+        },
+        {
+            "input": "Tom & Jerry &lt;3",
+            "limit": 200,
+            "output": "Tom & Jerry <3"
+        },
+        {
+            "input": "Mixed 漢字 and ascii abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab",
+            "limit": 10,
+            "output": "Mixed 漢字..."
+        },
+        {
+            "input": "Mixed 漢字 and ascii abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab",
+            "limit": 160,
+            "output": "Mixed 漢字 and ascii abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababa..."
+        },
+        {
+            "input": "Mixed 漢字 and ascii abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab",
+            "limit": 200,
+            "output": "Mixed 漢字 and ascii abababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababababab"
+        }
+    ]
+}

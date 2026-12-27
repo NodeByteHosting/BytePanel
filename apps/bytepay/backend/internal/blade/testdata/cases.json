@@ -1,0 +1,18 @@
+[
+ {"tpl": "Hello {{ $user->name }}!", "vars": {"user": {"name": "Ada <Lovelace> & 'co'"}}},
+ {"tpl": "{!! $html !!} vs {{ $html }}", "vars": {"html": "<b>bold</b>"}},
+ {"tpl": "@if($n > 3)big@elseif($n == 3)three@else small@endif", "vars": {"n": 3}},
+ {"tpl": "@if($n > 3)big@elseif($n == 3)three@else small@endif", "vars": {"n": 1}},
+ {"tpl": "{{ $is_new ? 'New ticket' : 'Customer reply' }}", "vars": {"is_new": false}},
+ {"tpl": "{{ $missing ?? 'fallback' }}|{{ $user->nick ?? 'none' }}", "vars": {"user": {"name": "x"}}},
+ {"tpl": "@isset($reason)Reason: {{ $reason }}@endisset.", "vars": {"reason": null}},
+ {"tpl": "@isset($reason)Reason: {{ $reason }}@endisset.", "vars": {"reason": "too slow"}},
+ {"tpl": "@foreach($items as $item)- {{ $item->name }} x{{ $item->qty }}\n@endforeach", "vars": {"items": [{"name": "A", "qty": 2}, {"name": "B", "qty": 1}]}},
+ {"tpl": "@foreach($map as $k => $v){{ $k }}={{ $v }};@endforeach", "vars": {"map": {"a": 1, "b": "two"}}},
+ {"tpl": "{{ 1 + 2 }} {{ 7 / 2 }} {{ 'a' . 'b' . 3 }} {{ 0.1 + 0.2 }}", "vars": {}},
+ {"tpl": "{{-- hidden --}}@{{ raw }} and @@if", "vars": {}},
+ {"tpl": "@unless($ok)not ok@endunless{{ $ok ?: 'falsy' }}", "vars": {"ok": 0}},
+ {"tpl": "{{ $a == '1' ? 'eq' : 'ne' }} {{ $a === '1' ? 'same' : 'diff' }} {{ !$a ? 'no' : 'yes' }}", "vars": {"a": 1}},
+ {"tpl": "{{ $list[1] }} {{ $obj->inner->deep }}", "vars": {"list": ["x", "y"], "obj": {"inner": {"deep": "found"}}}},
+ {"tpl": "@empty($things)none@endempty@if(count($things) == 0)zero@endif", "vars": {"things": []}}
+]

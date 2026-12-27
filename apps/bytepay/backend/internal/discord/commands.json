@@ -1,0 +1,336 @@
+[
+    {
+        "name": "help",
+        "description": "Show all available commands",
+        "type": 1
+    },
+    {
+        "name": "staffhelp",
+        "description": "Show all staff commands (Supporter & Admin only)",
+        "type": 1
+    },
+    {
+        "name": "link",
+        "description": "Link your BytePay account to your Discord account",
+        "type": 1
+    },
+    {
+        "name": "unlink",
+        "description": "Unlink your BytePay account from Discord",
+        "type": 1
+    },
+    {
+        "name": "services",
+        "description": "View your BytePay services",
+        "type": 1,
+        "options": [
+            {
+                "type": 4,
+                "name": "page",
+                "description": "Page number",
+                "required": false,
+                "min_value": 1
+            }
+        ]
+    },
+    {
+        "name": "invoices",
+        "description": "View your pending invoices",
+        "type": 1
+    },
+    {
+        "name": "tickets",
+        "description": "View your open support tickets",
+        "type": 1
+    },
+    {
+        "name": "seeservices",
+        "description": "View active services of a linked user (admin only)",
+        "type": 1,
+        "default_member_permissions": "0",
+        "options": [
+            {
+                "type": 6,
+                "name": "user",
+                "description": "The Discord user",
+                "required": true
+            }
+        ]
+    },
+    {
+        "name": "seeinvoices",
+        "description": "View invoices of a linked user (admin only)",
+        "type": 1,
+        "default_member_permissions": "0",
+        "options": [
+            {
+                "type": 6,
+                "name": "user",
+                "description": "The Discord user",
+                "required": true
+            }
+        ]
+    },
+    {
+        "name": "seetickets",
+        "description": "View support tickets of a linked user (admin only)",
+        "type": 1,
+        "default_member_permissions": "0",
+        "options": [
+            {
+                "type": 6,
+                "name": "user",
+                "description": "The Discord user",
+                "required": true
+            }
+        ]
+    },
+    {
+        "name": "balance",
+        "description": "View your current credit balance",
+        "type": 1
+    },
+    {
+        "name": "profile",
+        "description": "View your BytePay account summary",
+        "type": 1
+    },
+    {
+        "name": "createticket",
+        "description": "Create a support ticket from Discord",
+        "type": 1,
+        "options": [
+            {
+                "type": 3,
+                "name": "subject",
+                "description": "Ticket subject",
+                "required": true
+            },
+            {
+                "type": 3,
+                "name": "message",
+                "description": "Initial message",
+                "required": true
+            },
+            {
+                "type": 3,
+                "name": "priority",
+                "description": "Priority level (default: normal)",
+                "required": false,
+                "choices": [
+                    {
+                        "name": "Low",
+                        "value": "low"
+                    },
+                    {
+                        "name": "Medium",
+                        "value": "medium"
+                    },
+                    {
+                        "name": "High",
+                        "value": "high"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "config",
+        "description": "Manage bot command configuration (Admin only)",
+        "type": 1,
+        "default_member_permissions": "0",
+        "options": [
+            {
+                "type": 1,
+                "name": "list",
+                "description": "Show all commands and their enabled/disabled status"
+            },
+            {
+                "type": 1,
+                "name": "enable",
+                "description": "Enable a command",
+                "options": [
+                    {
+                        "type": 3,
+                        "name": "command",
+                        "description": "The command to enable",
+                        "required": true,
+                        "choices": [
+                            {
+                                "name": "link",
+                                "value": "link"
+                            },
+                            {
+                                "name": "unlink",
+                                "value": "unlink"
+                            },
+                            {
+                                "name": "balance",
+                                "value": "balance"
+                            },
+                            {
+                                "name": "profile",
+                                "value": "profile"
+                            },
+                            {
+                                "name": "services",
+                                "value": "services"
+                            },
+                            {
+                                "name": "invoices",
+                                "value": "invoices"
+                            },
+                            {
+                                "name": "tickets",
+                                "value": "tickets"
+                            },
+                            {
+                                "name": "createticket",
+                                "value": "createticket"
+                            },
+                            {
+                                "name": "staffhelp",
+                                "value": "staffhelp"
+                            },
+                            {
+                                "name": "credit",
+                                "value": "credit"
+                            },
+                            {
+                                "name": "seeservices",
+                                "value": "seeservices"
+                            },
+                            {
+                                "name": "seeinvoices",
+                                "value": "seeinvoices"
+                            },
+                            {
+                                "name": "seetickets",
+                                "value": "seetickets"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "type": 1,
+                "name": "disable",
+                "description": "Disable a command",
+                "options": [
+                    {
+                        "type": 3,
+                        "name": "command",
+                        "description": "The command to disable",
+                        "required": true,
+                        "choices": [
+                            {
+                                "name": "link",
+                                "value": "link"
+                            },
+                            {
+                                "name": "unlink",
+                                "value": "unlink"
+                            },
+                            {
+                                "name": "balance",
+                                "value": "balance"
+                            },
+                            {
+                                "name": "profile",
+                                "value": "profile"
+                            },
+                            {
+                                "name": "services",
+                                "value": "services"
+                            },
+                            {
+                                "name": "invoices",
+                                "value": "invoices"
+                            },
+                            {
+                                "name": "tickets",
+                                "value": "tickets"
+                            },
+                            {
+                                "name": "createticket",
+                                "value": "createticket"
+                            },
+                            {
+                                "name": "staffhelp",
+                                "value": "staffhelp"
+                            },
+                            {
+                                "name": "credit",
+                                "value": "credit"
+                            },
+                            {
+                                "name": "seeservices",
+                                "value": "seeservices"
+                            },
+                            {
+                                "name": "seeinvoices",
+                                "value": "seeinvoices"
+                            },
+                            {
+                                "name": "seetickets",
+                                "value": "seetickets"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "credit",
+        "description": "Manage user credits (admin only)",
+        "type": 1,
+        "default_member_permissions": "0",
+        "options": [
+            {
+                "type": 1,
+                "name": "add",
+                "description": "Add credits to a user",
+                "options": [
+                    {
+                        "type": 6,
+                        "name": "user",
+                        "description": "The Discord user",
+                        "required": true
+                    },
+                    {
+                        "type": 10,
+                        "name": "amount",
+                        "description": "Amount to add",
+                        "required": true
+                    }
+                ]
+            },
+            {
+                "type": 1,
+                "name": "remove",
+                "description": "Remove credits from a user",
+                "options": [
+                    {
+                        "type": 6,
+                        "name": "user",
+                        "description": "The Discord user",
+                        "required": true
+                    },
+                    {
+                        "type": 10,
+                        "name": "amount",
+                        "description": "Amount to remove",
+                        "required": true
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "eventcreate",
+        "description": "Create and manage event embeds (admin only)",
+        "type": 1,
+        "default_member_permissions": "0"
+    }
+]
