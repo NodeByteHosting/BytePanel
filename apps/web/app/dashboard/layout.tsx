@@ -1,9 +1,9 @@
-import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { SessionWatcher } from "@/components/session-watcher";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { prisma } from "@/lib/db";
-import { getSession } from "@/lib/session";
+import { requireSession } from "@/lib/session";
 
 import { AppContainer } from "./components/app-container";
 import { AppSidebar } from "./components/app-sidebar";
@@ -33,10 +33,7 @@ const healthOf = (server: {
 };
 
 const DashboardLayout = async ({ children }: { children: ReactNode }) => {
-  const session = await getSession();
-  if (!session?.user) {
-    redirect("/sign-in");
-  }
+  const session = await requireSession();
   const { user } = session;
 
   const role = (user as { role?: string }).role ?? "user";
@@ -78,6 +75,7 @@ const DashboardLayout = async ({ children }: { children: ReactNode }) => {
 
   return (
     <SidebarProvider className="bg-sidebar h-svh">
+      <SessionWatcher />
       <AppSidebar
         servers={servers}
         user={{

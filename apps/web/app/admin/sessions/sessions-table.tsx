@@ -14,6 +14,7 @@ import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { apiFetch } from "@/lib/api-fetch";
 import { cn } from "@/lib/utils";
 
 interface AdminSession {
@@ -115,7 +116,7 @@ export const SessionsTable = () => {
     setLoading(true);
     try {
       const params = new URLSearchParams({ page: String(page) });
-      const res = await fetch(`/api/admin/sessions?${params}`);
+      const res = await apiFetch(`/api/admin/sessions?${params}`);
       if (!res.ok) {
         throw new Error("Failed to fetch");
       }
@@ -136,7 +137,7 @@ export const SessionsTable = () => {
   const handleRevoke = async (session: AdminSession) => {
     setRevoking(session.id);
     try {
-      const res = await fetch(`/api/admin/sessions/${session.id}`, {
+      const res = await apiFetch(`/api/admin/sessions/${session.id}`, {
         method: "DELETE",
       });
       const json = await res.json();

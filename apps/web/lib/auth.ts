@@ -12,6 +12,8 @@ import { hashPassword, verifyPassword } from "better-auth/crypto";
 import { nextCookies } from "better-auth/next-js";
 import { admin, genericOAuth, twoFactor } from "better-auth/plugins";
 
+import { BANNED_ERROR, BANNED_MESSAGE, isBanned } from "@/lib/bans";
+import type { BannableUser } from "@/lib/bans";
 import {
   DEMO_DISABLED_MESSAGE,
   DEMO_EMAIL,
@@ -62,6 +64,21 @@ const demoBlocked = (path: string) =>
 
 const demoForbidden = () =>
   new APIError("FORBIDDEN", { message: DEMO_DISABLED_MESSAGE });
+
+const refuseBanned = async (
+  ctx: Parameters<typeof getSessionFromCtx>[0] & { path: string }
+) => {
+  if (ctx.path === "/get-session" || ctx.path.startsWith("/sign-")) {
+    return;
+  }
+  const current = await getSessionFromCtx(ctx);
+  if (isBanned(current?.user as BannableUser | undefined)) {
+    throw new APIError("FORBIDDEN", {
+      code: BANNED_ERROR,
+      message: BANNED_MESSAGE,
+    });
+  }
+};
 
 const bytepayPlugins = () =>
   bytepayEnabled
@@ -123,6 +140,7 @@ export const auth = betterAuth({
       new URL(env.BETTER_AUTH_URL).host,
       ...(process.env.NODE_ENV === "development" ? ["localhost:*"] : []),
     ],
+    fallback: env.BETTER_AUTH_URL,
   },
   database: prismaAdapter(prisma, { provider: "postgresql" }),
   databaseHooks: {
@@ -165,7 +183,6 @@ export const auth = betterAuth({
   },
   emailAndPassword: {
     enabled: true,
-    // Accounts imported from Pterodactyl keep their bcrypt ($2y$) hashes.
     password: {
       hash: hashPassword,
       verify: ({ hash, password }) =>
@@ -180,6 +197,7 @@ export const auth = betterAuth({
   },
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
+      await refuseBanned(ctx);
       if (
         (ctx.path === "/request-password-reset" ||
           ctx.path === "/forget-password") &&
@@ -221,6 +239,7 @@ export const auth = betterAuth({
     twoFactor({ issuer: "BytePanel" }),
     loginLinks(),
     admin({
+      bannedUserMessage: BANNED_MESSAGE,
       defaultRole: "user",
     }),
     ...bytepayPlugins(),

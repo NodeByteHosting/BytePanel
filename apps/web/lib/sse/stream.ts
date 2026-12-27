@@ -4,6 +4,7 @@ import { setTimeout as delay } from "node:timers/promises";
 const KEEPALIVE_MS = 15_000;
 const MAX_DURATION_MS = 270_000;
 const DEFAULT_POLL_MS = 1000;
+const AUTHORIZE_MS = 5000;
 
 interface StreamEvent {
   seq: number;
@@ -11,6 +12,7 @@ interface StreamEvent {
 }
 
 export interface SseOpts {
+  authorize?: () => Promise<boolean>;
   eventName?: string;
   pollMs?: number;
   initialCursor: number;
@@ -55,9 +57,19 @@ export const createSseResponse = (opts: SseOpts): Response => {
       );
 
       const deadline = Date.now() + MAX_DURATION_MS;
+      let nextAuthorize = 0;
+      let reason = "max_duration";
 
       try {
         while (!abort.signal.aborted && Date.now() < deadline) {
+          if (opts.authorize && Date.now() >= nextAuthorize) {
+            // oxlint-disable-next-line no-await-in-loop
+            if (!(await opts.authorize())) {
+              reason = "unauthorized";
+              break;
+            }
+            nextAuthorize = Date.now() + AUTHORIZE_MS;
+          }
           // oxlint-disable-next-line no-await-in-loop
           const items = await opts.fetchSince(cursor);
           for (const item of items) {
@@ -83,7 +95,7 @@ export const createSseResponse = (opts: SseOpts): Response => {
         }
 
         if (!abort.signal.aborted) {
-          writeEvent("close", { cursor, reason: "max_duration" });
+          writeEvent("close", { cursor, reason });
         }
       } catch (error) {
         writeEvent("error", {

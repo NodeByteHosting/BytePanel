@@ -16,6 +16,8 @@ import {
 } from "react";
 import type { ReactNode } from "react";
 
+import { apiFetch } from "@/lib/api-fetch";
+
 import { DemoSocket } from "./demo-socket";
 
 export interface ConsoleLine {
@@ -182,7 +184,7 @@ export const DaemonSocketProvider = ({
     let retryTimer: ReturnType<typeof setTimeout> | undefined;
 
     const fetchToken = async () => {
-      const res = await fetch(`/api/servers/${serverId}/websocket`, {
+      const res = await apiFetch(`/api/servers/${serverId}/websocket`, {
         cache: "no-store",
       });
       if (!res.ok) {

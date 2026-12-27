@@ -2,6 +2,7 @@ import { parseArgs } from "node:util";
 
 import { CONFIG_PATH, ensureDirectories, loadConfig, saveConfig, VERSION } from "./config";
 import { Docker } from "./docker";
+import { UserAccess } from "./http/access";
 import { createFetchHandler } from "./http/router";
 import type { SocketData } from "./http/websocket";
 import { websocketHandlers } from "./http/websocket";
@@ -72,8 +73,9 @@ const run = async (args: string[]) => {
     : null;
   await sftp?.listen();
 
+  const access = new UserAccess();
   const server = Bun.serve<SocketData>({
-    fetch: createFetchHandler({ backups, config, docker, manager, sftp }),
+    fetch: createFetchHandler({ access, backups, config, docker, manager, sftp }),
     hostname: config.api.host,
     idleTimeout: 120,
     maxRequestBodySize: config.api.uploadLimitMb * 1024 * 1024 + 1024 * 1024,
@@ -81,7 +83,7 @@ const run = async (args: string[]) => {
     tls: config.api.ssl.enabled
       ? { cert: Bun.file(config.api.ssl.cert), key: Bun.file(config.api.ssl.key) }
       : undefined,
-    websocket: websocketHandlers(config, activity),
+    websocket: websocketHandlers(config, activity, access),
   });
   log.info(`listening on ${config.api.ssl.enabled ? "https" : "http"}://${server.hostname}:${server.port}`);
 

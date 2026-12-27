@@ -5,7 +5,7 @@ import { prisma } from "@/lib/db";
 import { getServerRole, isAdmin } from "@/lib/rbac";
 import type { ServerRole } from "@/lib/server-roles";
 import { meetsMinServerRole } from "@/lib/server-roles";
-import { getSession } from "@/lib/session";
+import { requireUser } from "@/lib/session";
 
 export interface ServerAccess {
   user: { id: string; email: string; name: string };
@@ -18,11 +18,7 @@ export const getServerAccess = async (
   serverId: string,
   minRole: ServerRole = "viewer"
 ): Promise<ServerAccess | null> => {
-  const session = await getSession();
-  if (!session?.user) {
-    return null;
-  }
-  const { user } = session;
+  const user = await requireUser();
   const systemRole = (user as { role?: string }).role ?? "user";
   const superAdmin = (user as { superAdmin?: boolean }).superAdmin ?? false;
   const role = await getServerRole(user.id, serverId, systemRole, superAdmin);

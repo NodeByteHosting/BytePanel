@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
+import { apiFetch } from "@/lib/api-fetch";
 import { cn } from "@/lib/utils";
 
 const TestEmailTab = () => {
@@ -41,7 +42,7 @@ const TestEmailTab = () => {
     }
     setSending(true);
     try {
-      const res = await fetch("/api/admin/email/test", {
+      const res = await apiFetch("/api/admin/email/test", {
         body: JSON.stringify({ body, subject, to }),
         headers: { "Content-Type": "application/json" },
         method: "POST",
@@ -125,7 +126,7 @@ const BroadcastTab = () => {
     }
     setSending(true);
     try {
-      const res = await fetch("/api/admin/email/broadcast", {
+      const res = await apiFetch("/api/admin/email/broadcast", {
         body: JSON.stringify({ audience, body, subject }),
         headers: { "Content-Type": "application/json" },
         method: "POST",
@@ -242,7 +243,7 @@ const EmailLogsTab = () => {
         page: String(page),
         pageSize: "25",
       });
-      const res = await fetch(`/api/admin/audit?${params}`);
+      const res = await apiFetch(`/api/admin/audit?${params}`);
       if (!res.ok) {
         throw new Error("Failed to fetch");
       }

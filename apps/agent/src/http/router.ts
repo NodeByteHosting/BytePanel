@@ -10,6 +10,7 @@ import {
   backupRestoreRequestSchema,
   commandsRequestSchema,
   createServerRequestSchema,
+  deauthorizeUserRequestSchema,
   fileTransferClaimsSchema,
   filesCompressRequestSchema,
   filesCreateDirectoryRequestSchema,
@@ -30,6 +31,7 @@ import type { ServerManager } from "../server/manager";
 import type { Server } from "../server/server";
 import { ServerError } from "../server/server";
 import type { SftpServer } from "../sftp";
+import type { UserAccess } from "./access";
 import { checkBearer, TokenError, verifyPanelJwt } from "./auth";
 import type { SocketData } from "./websocket";
 
@@ -66,6 +68,7 @@ const parseBody = async <T extends z.ZodType>(req: Request, schema: T): Promise<
 };
 
 interface Deps {
+  access: UserAccess;
   config: Config;
   docker: Docker;
   manager: ServerManager;
@@ -81,7 +84,7 @@ const details = async (server: Server): Promise<DaemonServerDetails> => ({
 });
 
 export const createFetchHandler = (deps: Deps) => {
-  const { config, docker, manager, backups, sftp } = deps;
+  const { access, config, docker, manager, backups, sftp } = deps;
   const panelOrigin = new URL(config.remote).origin;
   const allowedOrigins = new Set([panelOrigin, ...config.allowedOrigins]);
 
@@ -113,6 +116,7 @@ export const createFetchHandler = (deps: Deps) => {
       throw new HttpError(401, "missing token");
     }
     const claims = await verifyPanelJwt(token, config, fileTransferClaimsSchema);
+    access.assertActive(claims);
     const server = requireServer(claims.serverUuid);
 
     if (req.method === "GET" && url.pathname === "/download/file" && claims.kind === "download") {
@@ -336,6 +340,12 @@ export const createFetchHandler = (deps: Deps) => {
           version: VERSION,
         };
         return json(info);
+      }
+      if (url.pathname === "/api/deauthorize-user" && req.method === "POST") {
+        const { issuedBefore, userUuid } = await parseBody(req, deauthorizeUserRequestSchema);
+        access.revoke(userUuid, issuedBefore);
+        sftp?.disconnectUser(userUuid);
+        return noContent();
       }
       if (url.pathname === "/api/servers" && req.method === "GET") {
         return json({ data: await Promise.all(manager.all().map(details)) });

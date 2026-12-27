@@ -1,20 +1,35 @@
 "use client";
-import { FingerprintIcon, FlaskConicalIcon } from "lucide-react";
+import { BanIcon, FingerprintIcon, FlaskConicalIcon } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient, signIn } from "@/lib/auth-client";
+import { BANNED_ERROR, BANNED_MESSAGE } from "@/lib/bans";
 import { DEMO_EMAIL, DEMO_PASSWORD } from "@/lib/demo/constants";
 import { useBranding } from "@/providers/branding";
 
 const nextPath = () => {
   const next = new URLSearchParams(window.location.search).get("next");
   return next?.startsWith("/") && !/^\/[/\\]/u.test(next) ? next : "/dashboard";
+};
+
+const BannedNotice = () => {
+  if (useSearchParams().get("error") !== BANNED_ERROR) {
+    return null;
+  }
+  return (
+    <Alert variant="destructive">
+      <BanIcon />
+      <AlertTitle>Account banned</AlertTitle>
+      <AlertDescription>{BANNED_MESSAGE}</AlertDescription>
+    </Alert>
+  );
 };
 
 const SignInPage = () => {
@@ -31,7 +46,7 @@ const SignInPage = () => {
       toast.error(
         "This account can't use BytePay sign-in. Staff should use Staff sign-in."
       );
-    } else if (error) {
+    } else if (error && error !== BANNED_ERROR) {
       toast.error("Could not sign in with BytePay. Please try again.");
     }
   }, []);
@@ -190,6 +205,9 @@ const SignInPage = () => {
           Sign in to manage your {panelName} servers.
         </p>
       </div>
+      <Suspense fallback={null}>
+        <BannedNotice />
+      </Suspense>
       {demoMode && (
         <div className="border-border/60 bg-muted/40 flex flex-col gap-3 rounded-xl border p-4 text-sm">
           <span className="flex items-center gap-2 font-medium">

@@ -44,6 +44,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { apiFetch } from "@/lib/api-fetch";
 import { formatBytes } from "@/lib/format";
 
 interface BackupView {
@@ -59,7 +60,7 @@ interface BackupView {
 }
 
 const request = async <T,>(url: string, init?: RequestInit): Promise<T> => {
-  const res = await fetch(url, {
+  const res = await apiFetch(url, {
     ...init,
     headers: init?.body ? { "content-type": "application/json" } : undefined,
   });

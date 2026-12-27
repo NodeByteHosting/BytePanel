@@ -34,6 +34,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { apiFetch } from "@/lib/api-fetch";
 
 const COLORS = [
   "#3b82f6",
@@ -276,7 +277,9 @@ const AnalyticsDashboard = () => {
     const fetchAnalytics = async () => {
       setIsLoading(true);
       try {
-        const response = await fetch(`/api/admin/analytics?range=${dateRange}`);
+        const response = await apiFetch(
+          `/api/admin/analytics?range=${dateRange}`
+        );
         const analyticsData = await response.json();
         setData(analyticsData);
       } catch (error) {

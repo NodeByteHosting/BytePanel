@@ -15,6 +15,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { apiFetch } from "@/lib/api-fetch";
 import { SERVER_ROLE_LABELS } from "@/lib/server-roles";
 
 type InviteState = "pending" | "invalid" | "expired" | "mismatch";
@@ -50,7 +51,7 @@ export const InviteAcceptCard = ({ state, message, invite }: Props) => {
     }
     setAccepting(true);
     try {
-      const res = await fetch(`/api/invites/${invite.token}`, {
+      const res = await apiFetch(`/api/invites/${invite.token}`, {
         method: "POST",
       });
       const data = await res.json().catch(() => ({}));

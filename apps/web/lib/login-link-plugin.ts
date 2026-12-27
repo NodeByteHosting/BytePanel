@@ -4,6 +4,7 @@ import { createAuthEndpoint } from "better-auth/api";
 import { setSessionCookie } from "better-auth/cookies";
 import { z } from "zod";
 
+import { BANNED_SIGN_IN_PATH, isBanned } from "@/lib/bans";
 import { API_URL } from "@/lib/env";
 import { takeLoginLink } from "@/lib/login-links";
 import { redis } from "@/lib/redis";
@@ -26,17 +27,16 @@ export const loginLinks = () =>
           const user = (await ctx.context.internalAdapter.findUserById(
             link.userId
           )) as {
+            banExpires?: Date | null;
             banned?: boolean | null;
             id: string;
             role?: string | null;
             superAdmin?: boolean | null;
           } | null;
-          if (
-            !user ||
-            user.banned ||
-            user.role === "admin" ||
-            user.superAdmin
-          ) {
+          if (isBanned(user)) {
+            throw ctx.redirect(`${API_URL}${BANNED_SIGN_IN_PATH}`);
+          }
+          if (!user || user.role === "admin" || user.superAdmin) {
             throw ctx.redirect(refused);
           }
           const session = await ctx.context.internalAdapter.createSession(

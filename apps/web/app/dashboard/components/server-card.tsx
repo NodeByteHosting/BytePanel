@@ -25,6 +25,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Spinner } from "@/components/ui/spinner";
+import { apiFetch } from "@/lib/api-fetch";
 import { cn } from "@/lib/utils";
 
 import { sendPowerAction } from "../[id]/actions/power";
@@ -92,7 +93,7 @@ const fetchResources = async (
   serverId: string
 ): Promise<ResourceUsage | null> => {
   try {
-    const response = await fetch(`/api/servers/${serverId}/resources`, {
+    const response = await apiFetch(`/api/servers/${serverId}/resources`, {
       cache: "no-store",
     });
     if (!response.ok) {

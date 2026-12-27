@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import { apiFetch } from "@/lib/api-fetch";
 import { cn } from "@/lib/utils";
 
 interface AuditEntry {
@@ -98,7 +99,7 @@ export const AuditLogTable = () => {
       if (search) {
         params.set("q", search);
       }
-      const res = await fetch(`/api/admin/audit?${params}`);
+      const res = await apiFetch(`/api/admin/audit?${params}`);
       if (!res.ok) {
         throw new Error("Failed to fetch");
       }

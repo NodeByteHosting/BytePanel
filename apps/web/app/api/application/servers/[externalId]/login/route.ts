@@ -7,6 +7,7 @@ import {
   serverNotFound,
 } from "@/lib/application/handler";
 import { logEvent } from "@/lib/audit";
+import { isBanned } from "@/lib/bans";
 import { prisma } from "@/lib/db";
 import { createLoginLink, LOGIN_LINK_SECONDS } from "@/lib/login-links";
 import { redis } from "@/lib/redis";
@@ -20,10 +21,15 @@ export const POST = applicationHandler<{ externalId: string }>(
       return serverNotFound();
     }
     const owner = await prisma.user.findUnique({
-      select: { banned: true, role: true, superAdmin: true },
+      select: { banExpires: true, banned: true, role: true, superAdmin: true },
       where: { id: server.userId },
     });
-    if (!owner || owner.banned || owner.role === "admin" || owner.superAdmin) {
+    if (
+      !owner ||
+      isBanned(owner) ||
+      owner.role === "admin" ||
+      owner.superAdmin
+    ) {
       return NextResponse.json(
         { error: "This account must sign in with its password" },
         { status: 403 }

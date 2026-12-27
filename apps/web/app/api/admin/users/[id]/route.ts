@@ -1,8 +1,10 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { z } from "zod";
 
 import { getRequestIp, logEvent } from "@/lib/audit";
+import { isBanned } from "@/lib/bans";
 import { prisma } from "@/lib/db";
+import { disconnectFromNodes, revokeSessions } from "@/lib/revoke-access";
 import { requireAdmin, requireSuperAdmin } from "@/lib/session";
 
 const patchSchema = z.union([
@@ -105,6 +107,21 @@ export const PATCH = async (
     }
 
     case "ban": {
+      if (id === actorId) {
+        return NextResponse.json(
+          { error: "You can't ban yourself" },
+          { status: 400 }
+        );
+      }
+      if (
+        target.superAdmin &&
+        !(actor as { superAdmin?: boolean }).superAdmin
+      ) {
+        return NextResponse.json(
+          { error: "Only a super-admin can ban a super-admin" },
+          { status: 403 }
+        );
+      }
       updated = await prisma.user.update({
         data: {
           banExpires: data.banExpiresAt ? new Date(data.banExpiresAt) : null,
@@ -121,6 +138,12 @@ export const PATCH = async (
         },
         where: { id },
       });
+      if (isBanned(updated)) {
+        // After the ban is saved, so no new session can slip in between.
+        const issuedBefore = Math.floor(Date.now() / 1000);
+        await revokeSessions(id);
+        after(() => disconnectFromNodes(id, issuedBefore));
+      }
       await logEvent({
         action: "admin.user.ban",
         actorEmail,
