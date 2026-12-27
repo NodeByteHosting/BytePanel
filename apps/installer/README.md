@@ -73,5 +73,6 @@ bun run dev      # http://127.0.0.1:8090, using this checkout and apps/installer
 bun run types
 bun test
 bun run build    # Linux binaries in dist/
+bun run smoke    # Opens the built x64 binary in Chrome and checks the page draws
 bun run pack out 1.2.0
 ```

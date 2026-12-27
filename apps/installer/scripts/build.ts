@@ -22,11 +22,12 @@ for (const name of targets.length > 0 ? targets : Object.keys(TARGETS)) {
       "build",
       "--compile",
       "--minify",
+      // Not a NODE_ENV define: Bun 1.3 then pairs development JSX with
+      // production React, and the page crashes before it draws anything.
+      "--production",
       `--target=${target}`,
       "--define",
       `__COMMIT__=${JSON.stringify(commit)}`,
-      "--define",
-      'process.env.NODE_ENV="production"',
       "./src/index.ts",
       "--outfile",
       `dist/bytepanel-installer-linux-${name}`,

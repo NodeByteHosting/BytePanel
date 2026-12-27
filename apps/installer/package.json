@@ -9,6 +9,7 @@
     "dev": "bun run src/index.ts --source ../.. --dir .dev --local",
     "build": "bun run scripts/build.ts",
     "pack": "bun run scripts/pack.ts",
+    "smoke": "bun run scripts/smoke.ts",
     "types": "tsc --noEmit",
     "test": "bun test"
   },

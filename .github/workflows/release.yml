@@ -162,6 +162,7 @@ jobs:
         run: |
           bun run --cwd apps/installer pack ../../release "$VERSION"
           bun run --cwd apps/installer build
+          bun run --cwd apps/installer smoke
           cp apps/installer/dist/bytepanel-installer-linux-* release/
 
       - name: Checksums
