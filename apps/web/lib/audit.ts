@@ -21,6 +21,7 @@ export type AuditAction =
   | "server.member_invited"
   | "server.member_removed"
   | "server.member_role_changed"
+  | "admin.user.create"
   | "admin.user.ban"
   | "admin.user.unban"
   | "admin.user.set_role"

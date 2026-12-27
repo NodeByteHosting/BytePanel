@@ -33,6 +33,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+import { apiFetch } from "@/lib/api-fetch";
 import { cn } from "@/lib/utils";
 
 import { adminDeleteServer } from "../actions/servers";
@@ -122,7 +123,7 @@ export const ServersTable = () => {
       if (status && status !== "all") {
         params.set("status", status);
       }
-      const res = await fetch(`/api/admin/servers?${params}`);
+      const res = await apiFetch(`/api/admin/servers?${params}`);
       if (!res.ok) {
         throw new Error("Failed to fetch");
       }

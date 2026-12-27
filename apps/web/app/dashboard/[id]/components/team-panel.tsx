@@ -32,6 +32,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { apiFetch } from "@/lib/api-fetch";
 import { SERVER_ROLE_LABELS } from "@/lib/server-roles";
 
 type MemberRole = "viewer" | "member" | "admin";
@@ -116,7 +117,7 @@ export const TeamPanel = ({
     }
     setInviting(true);
     try {
-      const res = await fetch(`/api/servers/${serverId}/members`, {
+      const res = await apiFetch(`/api/servers/${serverId}/members`, {
         body: JSON.stringify({ email: inviteEmail, role: inviteRole }),
         headers: { "Content-Type": "application/json" },
         method: "POST",
@@ -141,7 +142,7 @@ export const TeamPanel = ({
   };
 
   const handleChangeRole = async (memberId: string, role: MemberRole) => {
-    const res = await fetch(`/api/servers/${serverId}/members/${memberId}`, {
+    const res = await apiFetch(`/api/servers/${serverId}/members/${memberId}`, {
       body: JSON.stringify({ role }),
       headers: { "Content-Type": "application/json" },
       method: "PATCH",
@@ -158,7 +159,7 @@ export const TeamPanel = ({
   };
 
   const handleRemove = async (memberId: string) => {
-    const res = await fetch(`/api/servers/${serverId}/members/${memberId}`, {
+    const res = await apiFetch(`/api/servers/${serverId}/members/${memberId}`, {
       method: "DELETE",
     });
     if (!res.ok) {
@@ -170,7 +171,7 @@ export const TeamPanel = ({
   };
 
   const handleRevokeInvite = async (inviteId: string) => {
-    const res = await fetch(`/api/servers/${serverId}/invites/${inviteId}`, {
+    const res = await apiFetch(`/api/servers/${serverId}/invites/${inviteId}`, {
       method: "DELETE",
     });
     if (!res.ok) {

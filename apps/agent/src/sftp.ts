@@ -440,6 +440,7 @@ class SftpSession {
 export class SftpServer {
   private ssh: InstanceType<typeof ssh2.Server>;
   private connections = new Map<string, Set<Connection>>();
+  private users = new Map<Connection, string>();
 
   constructor(
     private readonly config: Config,
@@ -469,6 +470,14 @@ export class SftpServer {
       client.end();
     }
     this.connections.delete(serverUuid);
+  }
+
+  disconnectUser(userUuid: string): void {
+    for (const [client, uuid] of this.users) {
+      if (uuid === userUuid) {
+        client.end();
+      }
+    }
   }
 
   close(): void {
@@ -519,7 +528,11 @@ export class SftpServer {
       const set = this.connections.get(server.uuid) ?? new Set();
       set.add(client);
       this.connections.set(server.uuid, set);
-      client.on("close", () => set.delete(client));
+      this.users.set(client, userUuid);
+      client.on("close", () => {
+        set.delete(client);
+        this.users.delete(client);
+      });
 
       client.on("session", (acceptSession) => {
         acceptSession().on("sftp", (acceptSftp) => {

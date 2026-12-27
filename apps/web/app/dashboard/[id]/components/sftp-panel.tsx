@@ -4,6 +4,7 @@ import { toast } from "sonner";
 
 import { Panel, PanelCard } from "@/components/panel";
 import { Button } from "@/components/ui/button";
+import { apiFetch } from "@/lib/api-fetch";
 
 import { Copyable } from "./connect-panel";
 import type { ServerView } from "./server-context";
@@ -19,7 +20,9 @@ export const SftpPanel = ({
   const generate = async () => {
     setPending(true);
     try {
-      const res = await fetch("/api/account/sftp-password", { method: "POST" });
+      const res = await apiFetch("/api/account/sftp-password", {
+        method: "POST",
+      });
       if (!res.ok) {
         throw new Error("request failed");
       }

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { isBanned } from "@/lib/bans";
 import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/session";
 import { createSseResponse } from "@/lib/sse/stream";
@@ -27,6 +28,13 @@ export const GET = async (
   const initialCursor = Number(url.searchParams.get("cursor") ?? 0);
 
   return createSseResponse({
+    authorize: async () =>
+      !isBanned(
+        await prisma.user.findUnique({
+          select: { banExpires: true, banned: true },
+          where: { id: user.id },
+        })
+      ),
     eventName: "activity",
     fetchSince: async (cursor) => {
       const events = await prisma.activityEvent.findMany({

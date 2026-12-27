@@ -8,6 +8,7 @@ import { errorMessage, logger } from "../log";
 const log = logger("websocket");
 import type { ActivityBuffer } from "../panel";
 import type { Server } from "../server/server";
+import type { UserAccess } from "./access";
 import { TokenError, verifyPanelJwt } from "./auth";
 
 export interface SocketData {
@@ -49,13 +50,16 @@ const authenticate = async (
   ws: ServerWebSocket<SocketData>,
   token: string,
   config: Config,
+  access: UserAccess,
 ) => {
   const claims = await verifyPanelJwt(token, config, websocketClaimsSchema);
+  access.assertActive(claims);
   if (claims.serverUuid !== ws.data.server.uuid || !claims.permissions.includes("websocket.connect")) {
     throw new TokenError("token is not valid for this server");
   }
   const firstAuth = ws.data.unsubscribe === null;
   ws.data.claims = claims;
+  access.track(ws, claims.userUuid);
   clearExpiry(ws);
   const msLeft = claims.exp * 1000 - Date.now();
   ws.data.expiryTimers.push(
@@ -83,8 +87,9 @@ const authenticate = async (
   send(ws, WS_EVENTS.STATS, JSON.stringify(await ws.data.server.resourceUsage()));
 };
 
-export const websocketHandlers = (config: Config, activity: ActivityBuffer) => ({
+export const websocketHandlers = (config: Config, activity: ActivityBuffer, access: UserAccess) => ({
   close: (ws: ServerWebSocket<SocketData>) => {
+    access.untrack(ws);
     clearExpiry(ws);
     ws.data.unsubscribe?.();
   },
@@ -108,7 +113,7 @@ export const websocketHandlers = (config: Config, activity: ActivityBuffer) => (
 
     try {
       if (event === WS_EVENTS.AUTH) {
-        await authenticate(ws, args[0] ?? "", config);
+        await authenticate(ws, args[0] ?? "", config, access);
         return;
       }
       if (!ws.data.claims) {

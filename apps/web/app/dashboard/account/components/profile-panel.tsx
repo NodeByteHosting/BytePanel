@@ -7,6 +7,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { apiFetch } from "@/lib/api-fetch";
 import { authClient } from "@/lib/auth-client";
 
 interface Props {
@@ -61,7 +62,10 @@ export const ProfilePanel = ({ user }: Props) => {
     try {
       const body = new FormData();
       body.append("file", file);
-      const res = await fetch("/api/account/avatar", { body, method: "POST" });
+      const res = await apiFetch("/api/account/avatar", {
+        body,
+        method: "POST",
+      });
       if (!res.ok) {
         const err = (await res.json().catch(() => ({}))) as { error?: string };
         throw new Error(err.error ?? "Upload failed");
@@ -80,7 +84,7 @@ export const ProfilePanel = ({ user }: Props) => {
   const handleImageRemove = async () => {
     setImagePending(true);
     try {
-      const res = await fetch("/api/account/avatar", { method: "DELETE" });
+      const res = await apiFetch("/api/account/avatar", { method: "DELETE" });
       if (!res.ok) {
         const err = (await res.json().catch(() => ({}))) as { error?: string };
         throw new Error(err.error ?? "Could not remove photo");

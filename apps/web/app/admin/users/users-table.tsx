@@ -39,7 +39,10 @@ import {
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
+import { apiFetch } from "@/lib/api-fetch";
 import { cn } from "@/lib/utils";
+
+import { AddUserDialog } from "./add-user-dialog";
 
 interface AdminUser {
   id: string;
@@ -126,7 +129,7 @@ export const UsersTable = () => {
       if (search) {
         params.set("q", search);
       }
-      const res = await fetch(`/api/admin/users?${params}`);
+      const res = await apiFetch(`/api/admin/users?${params}`);
       if (!res.ok) {
         throw new Error("Failed to fetch");
       }
@@ -144,7 +147,7 @@ export const UsersTable = () => {
   }, [fetchUsers]);
 
   const patch = async (id: string, body: Record<string, unknown>) => {
-    const res = await fetch(`/api/admin/users/${id}`, {
+    const res = await apiFetch(`/api/admin/users/${id}`, {
       body: JSON.stringify(body),
       headers: { "Content-Type": "application/json" },
       method: "PATCH",
@@ -213,7 +216,7 @@ export const UsersTable = () => {
   };
 
   const handleImpersonate = async (user: AdminUser) => {
-    const res = await fetch(`/api/admin/users/${user.id}/impersonate`, {
+    const res = await apiFetch(`/api/admin/users/${user.id}/impersonate`, {
       method: "POST",
     });
     const json = await res.json();
@@ -253,6 +256,7 @@ export const UsersTable = () => {
         >
           Search
         </Button>
+        <AddUserDialog onCreated={fetchUsers} />
       </div>
 
       <div className="border-border/60 bg-card overflow-hidden rounded-xl border">

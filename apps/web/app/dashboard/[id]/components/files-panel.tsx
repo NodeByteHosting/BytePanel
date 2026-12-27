@@ -57,6 +57,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { apiFetch } from "@/lib/api-fetch";
 import { formatBytes } from "@/lib/format";
 
 const MonacoEditor = dynamic(() => import("@monaco-editor/react"), {
@@ -94,7 +95,7 @@ const formatDate = (iso: string) =>
   new Date(iso).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
 
 const api = async <T,>(input: string, init?: RequestInit): Promise<T> => {
-  const res = await fetch(input, {
+  const res = await apiFetch(input, {
     ...init,
     headers: init?.body ? { "content-type": "application/json" } : undefined,
   });

@@ -36,6 +36,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { apiFetch } from "@/lib/api-fetch";
 
 const useRequest = () => {
   const router = useRouter();
@@ -48,7 +49,7 @@ const useRequest = () => {
   ): Promise<boolean> => {
     setPending(true);
     try {
-      const res = await fetch(url, init);
+      const res = await apiFetch(url, init);
       const json = await res.json().catch(() => ({}));
       if (!res.ok) {
         toast.error(json.error ?? "Action failed.");
@@ -143,7 +144,7 @@ export const UserAdminActions = ({
   };
 
   const handleImpersonate = async () => {
-    const res = await fetch(`/api/admin/users/${userId}/impersonate`, {
+    const res = await apiFetch(`/api/admin/users/${userId}/impersonate`, {
       method: "POST",
     });
     const json = await res.json().catch(() => ({}));
@@ -158,7 +159,7 @@ export const UserAdminActions = ({
   const handleRevokeAll = async () => {
     const results = await Promise.all(
       sessionIds.map((id) =>
-        fetch(`/api/admin/sessions/${id}`, { method: "DELETE" })
+        apiFetch(`/api/admin/sessions/${id}`, { method: "DELETE" })
       )
     );
     const failed = results.filter((r) => !r.ok).length;

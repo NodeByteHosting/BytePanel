@@ -147,6 +147,15 @@ export const commandsRequestSchema = z.object({
 });
 export type CommandsRequest = z.infer<typeof commandsRequestSchema>;
 
+export const deauthorizeUserRequestSchema = z.object({
+  // Tokens the panel issued up to this moment (Unix seconds) stop working.
+  issuedBefore: z.number().int().nonnegative(),
+  userUuid: z.string().min(1),
+});
+export type DeauthorizeUserRequest = z.infer<
+  typeof deauthorizeUserRequestSchema
+>;
+
 export const filesDeleteRequestSchema = z.object({
   files: z.array(z.string().min(1)).min(1),
   root: z.string(),

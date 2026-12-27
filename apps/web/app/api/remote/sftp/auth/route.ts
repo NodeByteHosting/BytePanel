@@ -4,6 +4,7 @@ import type { Node } from "@prisma/client";
 import { hashPassword, verifyPassword } from "better-auth/crypto";
 import { NextResponse } from "next/server";
 
+import { isBanned } from "@/lib/bans";
 import { prisma } from "@/lib/db";
 import { emitActivity } from "@/lib/events/emit";
 import { redis } from "@/lib/redis";
@@ -105,7 +106,7 @@ const login = async (
   if (!(await checkPassword(user.id, password))) {
     return denied();
   }
-  if (user.banned && (!user.banExpires || user.banExpires > new Date())) {
+  if (isBanned(user)) {
     return denied("Account is banned");
   }
   const servers = await manageableServers(node, user, candidate.serverId);

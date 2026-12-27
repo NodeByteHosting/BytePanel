@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { ReactNode } from "react";
 
+import { SessionWatcher } from "@/components/session-watcher";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { requireAdmin } from "@/lib/session";
 
@@ -14,6 +15,7 @@ const AdminLayout = async ({ children }: { children: ReactNode }) => {
 
   return (
     <SidebarProvider className="bg-sidebar h-svh">
+      <SessionWatcher />
       <AdminSidebarEnhanced
         user={{
           email: user.email,

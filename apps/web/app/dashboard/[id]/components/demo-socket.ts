@@ -1,6 +1,8 @@
 import { WS_EVENTS } from "@bytepanel/protocol";
 import type { PowerState, ResourceUsage } from "@bytepanel/protocol";
 
+import { apiFetch } from "@/lib/api-fetch";
+
 // Behaves like the daemon websocket for servers on the demo node, backed by
 // polling /api/servers/:id/demo. Only the parts of the WebSocket API that
 // DaemonSocketProvider uses are implemented.
@@ -85,7 +87,7 @@ export class DemoSocket extends EventTarget {
 
   private async post(event: string, args: string[]) {
     try {
-      const res = await fetch(this.endpoint, {
+      const res = await apiFetch(this.endpoint, {
         body: JSON.stringify({ args, event }),
         headers: { "content-type": "application/json" },
         method: "POST",
@@ -109,7 +111,7 @@ export class DemoSocket extends EventTarget {
     this.polling = true;
     try {
       const query = this.cursor === null ? "" : `?after=${this.cursor}`;
-      const res = await fetch(`${this.endpoint}${query}`, {
+      const res = await apiFetch(`${this.endpoint}${query}`, {
         cache: "no-store",
       });
       if (!res.ok) {

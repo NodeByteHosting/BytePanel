@@ -84,6 +84,14 @@ export class DaemonClient {
     return systemInfoSchema.parse(await res.json());
   }
 
+  /** Drops the user's connections and refuses tokens issued before then. */
+  async deauthorizeUser(userUuid: string, issuedBefore: number): Promise<void> {
+    await this.request("POST", "/api/deauthorize-user", {
+      json: { issuedBefore, userUuid },
+      timeoutMs: 5000,
+    });
+  }
+
   async createServer(uuid: string, startOnCompletion: boolean): Promise<void> {
     await this.request("POST", "/api/servers", {
       json: { startOnCompletion, uuid },
@@ -271,7 +279,10 @@ export class DaemonClient {
 }
 
 /** The public surface of a node daemon, real or simulated. */
-export type Daemon = Pick<DaemonClient, keyof DaemonClient>;
+export type Daemon = Omit<
+  Pick<DaemonClient, keyof DaemonClient>,
+  "deauthorizeUser"
+>;
 
 export const daemonFor = (node: Node): Daemon =>
   isDemoNode(node) ? demoDaemon : new DaemonClient(node);

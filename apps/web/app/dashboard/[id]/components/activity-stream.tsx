@@ -35,8 +35,16 @@ export const ActivityStream = ({ serverId }: { serverId: string }) => {
           prev.some((e) => e.seq === data.seq) ? prev : [...prev, data]
         );
       });
-      es.addEventListener("close", () => {
+      es.addEventListener("close", (event) => {
         es?.close();
+        const { reason } = JSON.parse((event as MessageEvent).data) as {
+          reason?: string;
+        };
+        if (reason === "unauthorized") {
+          // The server sends the reloaded page to sign-in.
+          window.location.reload();
+          return;
+        }
         reconnectTimer = setTimeout(connect, 250);
       });
       es.addEventListener("error", () => {
