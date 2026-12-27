@@ -12,6 +12,9 @@ import page from "./ui/index.html";
 
 declare const __COMMIT__: string;
 const commit = typeof __COMMIT__ === "undefined" ? "" : __COMMIT__;
+/** The branch this installer was built from, if it isn't from a release. */
+declare const __BRANCH__: string;
+const builtFrom = typeof __BRANCH__ === "undefined" ? "" : __BRANCH__;
 
 const IDLE_LIMIT = 60 * 60_000;
 
@@ -44,6 +47,8 @@ const { values } = parseArgs({
   },
 });
 
+const branch = values.branch ?? (values.source ? "" : builtFrom);
+
 const chooseSource = async (): Promise<{
   commit: string;
   source: Source;
@@ -59,8 +64,8 @@ const chooseSource = async (): Promise<{
       version,
     };
   }
-  if (values.branch) {
-    const found = await branchSource(values.branch);
+  if (branch) {
+    const found = await branchSource(branch);
     return { ...found, commit: found.source.commit };
   }
   return { commit, source: releaseSource(version), version };
@@ -193,7 +198,7 @@ between you and this server. Use --https, or --local with an SSH tunnel, to avoi
 this page. Its SHA-256 fingerprint is:\n\n  ${tls.fingerprint}`
     );
   }
-  if (values.branch) {
+  if (branch) {
     console.log(
       `\nDevelopment mode: modules will be installed from ${chosen.version}, not a release.`
     );

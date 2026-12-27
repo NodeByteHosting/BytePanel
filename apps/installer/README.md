@@ -31,14 +31,12 @@ This only affects the installer page. The modules still get HTTPS.
 For development, `--branch` installs the latest commit of a branch instead of a release:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/NodeByteHosting/BytePanel/main/install-scripts/install.sh) --beta --branch my-branch
-# or, once installed:
-bytepanel --branch my-branch
+bash <(curl -fsSL https://raw.githubusercontent.com/NodeByteHosting/BytePanel/main/install-scripts/install.sh) --branch my-branch
 ```
 
-Run it again to pick up newer commits, or run `bytepanel` without it to go back to the release. Going back doesn't undo database migrations, so don't use it with data you care about.
+This doesn't need a release: the installer is built from the branch too, in a temporary container. Afterwards `bytepanel` stays on that branch and offers its latest commit. Run the command above again when the installer or its module definitions changed, or run the install script without `--branch` to go back to releases. Going back doesn't undo database migrations, so don't use it with data you care about.
 
-Branches aren't prebuilt, so the server needs about 4 GB of memory and swap together. The installer itself, with its module definitions and page, still comes from the release you installed; to try changes to those, use a checkout (see [Develop](#develop)).
+Branches aren't prebuilt, so the server needs about 4 GB of memory and swap together.
 
 ## Change your mind later
 

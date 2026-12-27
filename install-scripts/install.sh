@@ -4,8 +4,8 @@
 #   sudo bash <(curl -fsSL https://raw.githubusercontent.com/NodeByteHosting/BytePanel/main/install-scripts/install.sh)
 #
 # Options: --beta includes pre-releases, --version 1.2.0 picks a release.
-# For development, --branch name installs the modules from that branch's latest
-# commit. The installer itself still comes from a release.
+# For development, --branch name builds the installer from that branch's latest
+# commit and installs the modules from it. This doesn't need a release.
 # Anything after "--" is passed to the installer, for example: -- --https
 #
 # This installs the web products. The agent for game nodes is installed separately.
@@ -13,6 +13,7 @@
 set -euo pipefail
 
 REPO="NodeByteHosting/BytePanel"
+BUN_IMAGE="oven/bun:1.3.13"
 BIN="/usr/local/bin/bytepanel"
 BETA=false
 VERSION=""
@@ -44,6 +45,7 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
+[ -z "$BRANCH" ] || [ -z "$VERSION" ] || fail "Use either --branch or --version, not both."
 
 [ "$(id -u)" -eq 0 ] || fail "Run this as root, for example with sudo."
 [ "$(uname -s)" = "Linux" ] || fail "BytePanel's installer only runs on Linux."
@@ -74,17 +76,42 @@ if ! docker compose version > /dev/null 2>&1; then
 fi
 docker info > /dev/null 2>&1 || fail "Docker is installed but not running. Start it, then run this again."
 
-# Prints the newest matching version. GitHub lists each release's tag before its
-# prerelease flag, newest release first.
+NAME="bytepanel-installer-linux-$ARCH"
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+
+# Compiles the installer in a temporary container, so the server needs no Bun.
+if [ -n "$BRANCH" ]; then
+  echo "Downloading the latest commit of $BRANCH"
+  curl -fsSL -o "$work/source.tar.gz" "https://codeload.github.com/$REPO/tar.gz/refs/heads/$BRANCH" \
+    || fail "Could not download the branch \"$BRANCH\" from $REPO."
+  mkdir "$work/source"
+  tar -xzf "$work/source.tar.gz" -C "$work/source" --strip-components=1
+  [ -f "$work/source/apps/installer/scripts/build.ts" ] \
+    || fail "The branch \"$BRANCH\" doesn't have the web installer."
+  echo "Building the installer from $BRANCH"
+  docker run --rm -v "$work/source:/source" -w /source \
+    -e BYTEPANEL_BRANCH="$BRANCH" -e BYTEPANEL_COMMIT_SHA=branch "$BUN_IMAGE" \
+    sh -c 'bun install --frozen-lockfile --ignore-scripts --filter @bytepanel/installer && bun run --cwd apps/installer build "$1"' sh "$ARCH" \
+    || fail "Could not build the installer from $BRANCH."
+  install -m 755 "$work/source/apps/installer/dist/$NAME" "$BIN"
+  rm -rf "$work"
+  trap - EXIT
+  exec "$BIN" --branch "$BRANCH" "$@"
+fi
+
+# Prints the newest matching version that includes the web installer. GitHub
+# lists newest releases first, each with its tag, prerelease flag, then files.
 latest_version() {
-  tr ',' '\n' | awk -v beta="$1" '
+  tr ',' '\n' | awk -v beta="$1" -v file="$NAME" '
     /^[ {]*"tag_name": *"/ { tag = $0; sub(/^[^:]*: *"/, "", tag); sub(/".*/, "", tag) }
-    /^ *"prerelease": *(true|false)/ {
-      if (!found && tag ~ /^panel-v/ && (beta == "true" || $0 ~ /false/)) {
+    /^ *"prerelease": *(true|false)/ { if (beta != "true" && $0 ~ /true/) tag = "" }
+    /^ *"name": *"/ {
+      name = $0; sub(/^[^:]*: *"/, "", name); sub(/".*/, "", name)
+      if (!found && name == file && tag ~ /^panel-v/) {
         found = 1
         print substr(tag, 8)
       }
-      tag = ""
     }'
 }
 
@@ -92,15 +119,12 @@ if [ -z "$VERSION" ]; then
   releases="$(curl -fsSL "https://api.github.com/repos/$REPO/releases?per_page=100")"
   VERSION="$(printf '%s\n' "$releases" | latest_version "$BETA")"
   if [ -z "$VERSION" ]; then
-    [ "$BETA" = true ] || fail "There is no stable release yet. Add --beta to use a pre-release."
-    fail "Could not find a release on $REPO."
+    [ "$BETA" = true ] || fail "No stable release has the web installer yet. Add --beta to use a pre-release."
+    fail "No release has the web installer yet. For development, use --branch name."
   fi
 fi
 
-NAME="bytepanel-installer-linux-$ARCH"
 URL="https://github.com/$REPO/releases/download/panel-v$VERSION"
-work="$(mktemp -d)"
-trap 'rm -rf "$work"' EXIT
 
 echo "Downloading the BytePanel installer $VERSION"
 curl -fL --progress-bar -o "$work/$NAME" "$URL/$NAME" \
@@ -112,5 +136,4 @@ install -m 755 "$work/$NAME" "$BIN"
 rm -rf "$work"
 trap - EXIT
 
-[ -z "$BRANCH" ] || set -- --branch "$BRANCH" "$@"
 exec "$BIN" "$@"

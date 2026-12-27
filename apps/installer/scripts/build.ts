@@ -3,6 +3,9 @@ const commit =
   process.env.BYTEPANEL_COMMIT_SHA ??
   Bun.spawnSync(["git", "rev-parse", "HEAD"]).stdout.toString().trim();
 
+// Set by install.sh --branch, so running `bytepanel` later stays on the branch.
+const branch = process.env.BYTEPANEL_BRANCH ?? "";
+
 const targets = process.argv.slice(2);
 
 // "baseline" also runs on older x64 processors, which cheap servers often have.
@@ -28,6 +31,8 @@ for (const name of targets.length > 0 ? targets : Object.keys(TARGETS)) {
       `--target=${target}`,
       "--define",
       `__COMMIT__=${JSON.stringify(commit)}`,
+      "--define",
+      `__BRANCH__=${JSON.stringify(branch)}`,
       "./src/index.ts",
       "--outfile",
       `dist/bytepanel-installer-linux-${name}`,
