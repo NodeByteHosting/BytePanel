@@ -41,7 +41,7 @@ A module's database choice is fixed once it holds data, because the installer do
 
 Each module can use:
 
-- **Its own server**, which the installer runs.
+- **Its own server**, which the installer runs. You can choose the database name, username and password. Only the password can change later.
 - **The same server as another module**, with a separate database and login. Both modules need the same database system, so GamePanel and BytePay can't share one.
 - **A database you already have**. For one on the same machine, use the host `host.docker.internal`.
 

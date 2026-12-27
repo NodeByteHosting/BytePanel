@@ -145,6 +145,13 @@ legend {
   gap: 1rem;
   align-items: start;
 }
+.nested {
+  margin-left: 1.875rem;
+}
+.field input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 .field label {
   display: block;
   margin-bottom: 0.25rem;

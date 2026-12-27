@@ -51,6 +51,42 @@ const DatabaseSettings = ({
       >
         The installer runs a {engine} server just for {module.name}.
       </Choice>
+      {database.mode === "own" && (
+        <div className="grid nested">
+          {(["name", "user", "password"] as const).map((key) => (
+            <Field
+              disabled={locked && key !== "password"}
+              error={errorFor(`database.${key}`)}
+              help={
+                key === "password" && !locked
+                  ? "Leave empty to generate a strong one."
+                  : undefined
+              }
+              key={key}
+              label={
+                { name: "Database name", password: "Password", user: "Username" }[
+                  key
+                ]
+              }
+              onChange={(value) =>
+                onChange({
+                  ...values,
+                  ownDatabase: { ...values.ownDatabase, [key]: value },
+                })
+              }
+              placeholder={
+                key === "password"
+                  ? locked
+                    ? "Saved. Leave empty to keep it."
+                    : undefined
+                  : module.id
+              }
+              type={key === "password" ? "password" : "text"}
+              value={values.ownDatabase[key]}
+            />
+          ))}
+        </div>
+      )}
       {partners.map((partner) => (
         <Choice
           checked={database.mode === "shared" && database.with === partner.id}
@@ -94,8 +130,8 @@ const DatabaseSettings = ({
       )}
       {locked && (
         <p className="note">
-          {module.name} already has data here, so this choice is fixed. Remove
-          the module with its data to choose again.
+          {module.name} already has data here, so where it lives is fixed.
+          Remove the module with its data to choose again.
         </p>
       )}
       {database.mode === "external" && (

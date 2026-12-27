@@ -12,6 +12,7 @@ import {
 import type { Source } from "./files";
 import {
   activeDatabases,
+  connection,
   contextFor,
   databaseOwner,
   databaseService,
@@ -181,7 +182,7 @@ export const applyPlan = async (plan: Plan, options: ApplyOptions) => {
         // oxlint-disable-next-line no-await-in-loop
         await compose(
           ["exec", "-T", databaseService(owner), ...sqlClient(engine)],
-          { input: createDatabaseSql(engine, id, module.databasePassword) }
+          { input: createDatabaseSql(engine, connection(id, module)) }
         );
       }
     }
@@ -264,7 +265,7 @@ export const applyPlan = async (plan: Plan, options: ApplyOptions) => {
       );
     if (owner && stillUsed) {
       const { engine } = findModule(id).database;
-      const input = dropDatabaseSql(engine, id);
+      const input = dropDatabaseSql(engine, connection(id, module));
       if (activeDatabases(state).includes(owner)) {
         // oxlint-disable-next-line no-await-in-loop
         await compose(

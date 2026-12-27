@@ -3,6 +3,7 @@ import { useId } from "react";
 
 export const Field = ({
   children,
+  disabled,
   error,
   help,
   label,
@@ -12,6 +13,7 @@ export const Field = ({
   value,
 }: {
   children?: ReactNode;
+  disabled?: boolean;
   error?: string;
   help?: string;
   label: string;
@@ -29,6 +31,7 @@ export const Field = ({
           aria-describedby={error || help ? `${id}-note` : undefined}
           aria-invalid={error ? true : undefined}
           autoComplete={type === "password" ? "new-password" : "off"}
+          disabled={disabled}
           id={id}
           inputMode={type === "number" ? "numeric" : undefined}
           onChange={(event) => onChange(event.target.value)}

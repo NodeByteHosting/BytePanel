@@ -134,6 +134,47 @@ describe("planning", () => {
     expect(problems.map((p) => p.path)).toEqual(["gamepanel.database"]);
   });
 
+  test("its own database can have a chosen name, user and password", () => {
+    const own = (change: { name?: string; password?: string; user?: string }) =>
+      gamepanelRequest({ database: { mode: "own", ...change } });
+    const chosen = { name: "my_panel", password: "p@ss/w:rd#$?\\x", user: "pat" };
+    const before = installed({ gamepanel: own(chosen) });
+    const url = new URL(envFiles(before, "").gamepanel?.DATABASE_URL ?? "");
+    expect(url.pathname).toBe("/my_panel");
+    expect(url.username).toBe("pat");
+    expect(decodeURIComponent(url.password)).toBe(chosen.password);
+
+    const problems = (change: Parameters<typeof own>[0], state?: State) =>
+      plan({ gamepanel: own(change) }, state).problems.map((p) => p.path);
+    expect(problems({ name: "My-Panel" })).toEqual(["gamepanel.database.name"]);
+    expect(problems({ user: "postgres" })).toEqual(["gamepanel.database.user"]);
+    for (const password of ["short", "it's-long-enough", "long\nenough-pw"]) {
+      expect(problems({ password })).toEqual(["gamepanel.database.password"]);
+    }
+    // With data in place the names are fixed, and an empty password keeps it.
+    expect(problems({ ...chosen, name: "other" }, before)).toEqual([
+      "gamepanel.database.name",
+    ]);
+    const same = { ...chosen, password: "" };
+    expect(plan({ gamepanel: own(same) }, before).actions).toEqual([]);
+    const changed = plan(
+      { gamepanel: own({ ...chosen, password: "a new password" }) },
+      before
+    );
+    expect(changed.actions.map((x) => x.kind)).toEqual(["configure"]);
+    expect(changed.state.modules.gamepanel?.databasePassword).toBe(
+      "a new password"
+    );
+  });
+
+  test("installs from before database names could be chosen are unchanged", () => {
+    const state = installed({ gamepanel: gamepanelRequest() });
+    Object.assign(state.modules.gamepanel ?? {}, { database: { mode: "own" } });
+    const next = plan({ gamepanel: gamepanelRequest() }, state);
+    expect(next.actions).toEqual([]);
+    expect(new URL(envFiles(state, "").gamepanel?.DATABASE_URL ?? "").pathname).toBe("/gamepanel");
+  });
+
   test("keeps saved passwords on null and clears them on an empty string", () => {
     const state = installed({
       gamepanel: gamepanelRequest({ inputs: { smtpPass: "hunter2" } }),

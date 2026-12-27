@@ -4,8 +4,8 @@ import path from "node:path";
 import type { Engine } from "../modules/types";
 
 export type DatabaseChoice =
-  /** A database server the installer runs for this module. */
-  | { mode: "own" }
+  /** A database server the installer runs for this module. Names default to its ID. */
+  | { mode: "own"; name?: string; user?: string }
   /** A separate database on the server the installer runs for another module. */
   | { mode: "shared"; with: string }
   | {

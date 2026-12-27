@@ -7,7 +7,13 @@ import type { ModuleDefinition } from "../modules/types";
 import type { DatabaseChoice, ModuleState, State } from "./state";
 
 const databaseSchema = z.discriminatedUnion("mode", [
-  z.object({ mode: z.literal("own") }),
+  z.object({
+    mode: z.literal("own"),
+    name: z.string().trim().optional(),
+    /** Empty or null keeps the current password, or generates the first one. */
+    password: z.string().nullish(),
+    user: z.string().trim().optional(),
+  }),
   z.object({ mode: z.literal("shared"), with: z.string() }),
   z.object({
     host: z.string().trim(),
@@ -98,6 +104,73 @@ const BAD_PORT = "Enter a port between 1 and 65535.";
 const unsafeValue = (value: string) => /['\r\n\0]/u.test(value);
 const UNSAFE = "Can't contain a single quote (') or a line break.";
 
+// Also keeps names safe to use in SQL, and within both systems' length limits.
+const DATABASE_NAME = /^[a-z][a-z0-9_]{0,31}$/u;
+const RESERVED_NAMES = new Set([
+  "information_schema",
+  "mariadb",
+  "mysql",
+  "none",
+  "performance_schema",
+  "postgres",
+  "public",
+  "root",
+  "sys",
+  "template0",
+  "template1",
+]);
+
+const checkOwnDatabase = (
+  def: ModuleDefinition,
+  choice: Extract<ModuleRequest["database"], { mode: "own" }>,
+  previous: ModuleState | undefined,
+  request: InstallRequest,
+  problem: (path: string, message: string) => void
+): DatabaseChoice => {
+  const names = { name: choice.name || def.id, user: choice.user || def.id };
+  const before = previous?.database;
+  for (const key of ["name", "user"] as const) {
+    const value = names[key];
+    if (
+      previous?.setupDone &&
+      before?.mode === "own" &&
+      value !== (before[key] ?? def.id)
+    ) {
+      problem(`database.${key}`, "This can't change once the module has data.");
+    } else if (!DATABASE_NAME.test(value)) {
+      problem(
+        `database.${key}`,
+        "Use up to 32 lowercase letters, numbers and underscores, starting with a letter."
+      );
+    } else if (RESERVED_NAMES.has(value) || value.startsWith("pg_")) {
+      problem(`database.${key}`, "The database system uses this name itself.");
+    } else if (
+      Object.entries(request.modules).some(
+        ([id, other]) =>
+          id === value &&
+          other.database.mode === "shared" &&
+          other.database.with === def.id
+      )
+    ) {
+      problem(
+        `database.${key}`,
+        "A module that shares this server already uses this name."
+      );
+    }
+  }
+  if (choice.password) {
+    if (!/^[\x20-\x7E]{12,128}$/u.test(choice.password)) {
+      problem(
+        "database.password",
+        "Use 12 to 128 letters, numbers and common symbols."
+      );
+    } else if (unsafeValue(choice.password)) {
+      problem("database.password", UNSAFE);
+    }
+  }
+  return { mode: "own", ...names };
+};
+
 const checkDatabase = (
   def: ModuleDefinition,
   req: ModuleRequest,
@@ -123,7 +196,7 @@ const checkDatabase = (
     return before;
   }
   if (choice.mode === "own") {
-    return choice;
+    return checkOwnDatabase(def, choice, previous, request, problem);
   }
   if (choice.mode === "shared") {
     const other = MODULES.find((m) => m.id === choice.with);
@@ -252,7 +325,8 @@ const checkModule = (
     addresses,
     database: checkDatabase(def, req, previous, request, report),
     databasePassword:
-      previous?.databasePassword ?? randomBytes(24).toString("hex"),
+      (req.database.mode === "own" && req.database.password) ||
+      (previous?.databasePassword ?? randomBytes(24).toString("hex")),
     inputs,
     ports,
     secrets,
@@ -283,8 +357,18 @@ const reportDuplicates = (
   }
 };
 
-const comparable = ({ status: _, version: __, ...rest }: ModuleState) =>
-  JSON.stringify(rest);
+const comparable = (
+  id: string,
+  { database, status: _, version: __, ...rest }: ModuleState
+) =>
+  JSON.stringify({
+    ...rest,
+    // Installs from before these names could be chosen don't have them saved.
+    database:
+      database.mode === "own"
+        ? [database.name ?? id, database.user ?? id]
+        : database,
+  });
 
 const describe = (
   def: ModuleDefinition,
@@ -312,7 +396,7 @@ const describe = (
   if (previous.status === "pending") {
     return action("configure", `Finish the last change to ${def.name}`);
   }
-  return comparable(previous) === comparable(next)
+  return comparable(def.id, previous) === comparable(def.id, next)
     ? undefined
     : action("configure", `Change the settings of ${def.name}`);
 };

@@ -62,18 +62,19 @@ export const activeDatabases = (state: State): string[] => [
   ),
 ];
 
-const connection = (id: string, module: ModuleState): DatabaseConnection => {
+export const connection = (id: string, module: ModuleState): DatabaseConnection => {
   if (module.database.mode === "external") {
     const { host, name, password, port, tls, user } = module.database;
     return { host, name, password, port, tls, user };
   }
+  const own = module.database.mode === "own" ? module.database : undefined;
   return {
     host: databaseService(databaseOwner(id, module) ?? id),
-    name: id,
+    name: own?.name ?? id,
     password: module.databasePassword,
     port: ENGINES[findModule(id).database.engine].port,
     tls: false,
-    user: id,
+    user: own?.user ?? id,
   };
 };
 

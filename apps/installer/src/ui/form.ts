@@ -17,6 +17,8 @@ export interface ModuleForm {
     user: string;
     with: string;
   };
+  /** For a database the installer runs. The module ID and a random password by default. */
+  ownDatabase: { name: string; password: string; user: string };
   deleteData: boolean;
   enabled: boolean;
   inputs: Record<string, string>;
@@ -54,6 +56,11 @@ const moduleForm = (module: ModuleView): ModuleForm => {
       user: external?.user ?? "",
       with: database?.mode === "shared" ? database.with : "",
     },
+    ownDatabase: {
+      name: (database?.mode === "own" && database.name) || module.id,
+      password: "",
+      user: (database?.mode === "own" && database.user) || module.id,
+    },
     deleteData: false,
     enabled: saved ? saved.status !== "removed" : false,
     inputs: { ...saved?.inputs },
@@ -82,7 +89,7 @@ const databaseRequest = (
 ): InstallRequest["modules"][string]["database"] => {
   const { database } = form;
   if (database.mode === "own") {
-    return { mode: "own" };
+    return { mode: "own", ...form.ownDatabase };
   }
   if (database.mode === "shared") {
     return { mode: "shared", with: database.with };
