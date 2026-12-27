@@ -17,8 +17,9 @@ export const REPO = "NodeByteHosting/BytePanel";
 export const archiveName = (id: string, version: string) =>
   `bytepanel-module-${id}-v${version}.tar.gz`;
 
-/** Where module files come from: a published release, or a local checkout. */
+/** Where module files come from: a release, a branch's commit, or a checkout. */
 export type Source =
+  | { commit: string; kind: "commit"; url: string }
   | { kind: "checkout"; path: string }
   | { kind: "release"; url: string; version: string };
 
@@ -27,6 +28,43 @@ export const releaseSource = (version: string): Source => ({
   url: `https://github.com/${REPO}/releases/download/panel-v${version}`,
   version,
 });
+
+/** Finds a branch's latest commit. For trying out changes before a release. */
+export const branchSource = async (
+  branch: string,
+  api = "https://api.github.com",
+  downloads = "https://codeload.github.com"
+): Promise<{ source: Extract<Source, { kind: "commit" }>; version: string }> => {
+  if (!/^[\w][\w./-]*$/u.test(branch)) {
+    throw new Error(`"${branch}" isn't a valid branch name`);
+  }
+  const res = await fetch(
+    `${api}/repos/${REPO}/branches/${encodeURIComponent(branch)}`,
+    {
+      headers: { Accept: "application/vnd.github+json" },
+      signal: AbortSignal.timeout(30_000),
+    }
+  );
+  if (res.status === 404) {
+    throw new Error(`${REPO} has no branch called "${branch}"`);
+  }
+  if (!res.ok) {
+    throw new Error(`Could not look up the branch (HTTP ${res.status})`);
+  }
+  const { commit } = (await res.json()) as { commit?: { sha?: string } };
+  const sha = commit?.sha ?? "";
+  if (!/^[0-9a-f]{40}$/u.test(sha)) {
+    throw new Error("GitHub didn't say which commit the branch is on");
+  }
+  return {
+    source: {
+      commit: sha,
+      kind: "commit",
+      url: `${downloads}/${REPO}/tar.gz/${sha}`,
+    },
+    version: `${branch}@${sha.slice(0, 7)}`,
+  };
+};
 
 /** The module's files in a checkout, leaving out everything git ignores. */
 export const listModuleFiles = (
@@ -80,6 +118,34 @@ const stagingPath = (dir: string, id: string) =>
   path.join(dir, "modules", `.${id}.new`);
 const modulePath = (dir: string, id: string) => path.join(dir, "modules", id);
 
+const extract = async (
+  dir: string,
+  id: string,
+  archive: Buffer,
+  args: string[],
+  run: Run,
+  log: Log
+) => {
+  const file = path.join(dir, "modules", `.${id}.tar.gz`);
+  await writeFile(file, archive);
+  try {
+    await run(
+      [
+        "tar",
+        "-xzf",
+        path.basename(file),
+        "-C",
+        path.basename(stagingPath(dir, id)),
+        ...args,
+      ],
+      log,
+      { cwd: path.dirname(file) }
+    );
+  } finally {
+    await rm(file, { force: true });
+  }
+};
+
 /** Puts a module's files next to the live ones, without touching those yet. */
 export const stageModule = async (
   dir: string,
@@ -104,6 +170,22 @@ export const stageModule = async (
     return;
   }
 
+  if (source.kind === "commit") {
+    log(`Downloading ${def.name} from commit ${source.commit}`);
+    // The archive holds the whole repository in one folder. Only the module's
+    // own paths are taken out of it.
+    const top = `${REPO.split("/")[1]}-${source.commit}`;
+    await extract(
+      dir,
+      def.id,
+      await download(source.url),
+      ["--strip-components=1", ...def.files.map((file) => `${top}/${file}`)],
+      run,
+      log
+    );
+    return;
+  }
+
   const name = archiveName(def.id, source.version);
   log(`Downloading ${name}`);
   const [sums, archive] = await Promise.all([
@@ -114,17 +196,7 @@ export const stageModule = async (
   if (actual !== checksumFor(sums.toString(), name)) {
     throw new Error(`${name} doesn't match its checksum, so it wasn't used`);
   }
-  const file = path.join(dir, "modules", `.${def.id}.tar.gz`);
-  await writeFile(file, archive);
-  try {
-    await run(
-      ["tar", "-xzf", path.basename(file), "-C", path.basename(staging)],
-      log,
-      { cwd: path.dirname(file) }
-    );
-  } finally {
-    await rm(file, { force: true });
-  }
+  await extract(dir, def.id, archive, [], run, log);
 };
 
 /** Swaps staged files in. Env files and data live elsewhere and aren't touched. */

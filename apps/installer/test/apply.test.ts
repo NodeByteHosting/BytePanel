@@ -1,17 +1,18 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "bun:test";
 import { existsSync } from "node:fs";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-import { MODULES } from "../modules";
+import { findModule, MODULES } from "../modules";
 import { createApi } from "../src/api";
 import type { PlanView } from "../src/api";
 import { applyPlan } from "../src/apply";
-import { checksumFor } from "../src/files";
+import { branchSource, checksumFor, stageModule } from "../src/files";
 import type { JobView } from "../src/job";
 import { planChanges } from "../src/request";
 import type { InstallRequest } from "../src/request";
+import { run as realRun } from "../src/run";
 import type { Run } from "../src/run";
 import { loadState } from "../src/state";
 import {
@@ -255,6 +256,46 @@ describe("api", () => {
     expect(res.status).toBe(422);
     expect(((await res.json()) as PlanView).problems).toHaveLength(1);
     expect(calls).toEqual([]);
+  });
+});
+
+describe("branches", () => {
+  const sha = "0123456789abcdef0123456789abcdef01234567";
+  test("installs only a module's files from the branch's latest commit", async () => {
+    const name = `BytePanel-${sha}`;
+    const work = await mkdtemp(path.join(tmpdir(), "bytepanel-branch-"));
+    await cp(root, path.join(work, name), { recursive: true });
+    Bun.spawnSync(["tar", "-czf", "a.tar.gz", name], { cwd: work });
+    const server = Bun.serve({
+      fetch: ({ url }) => {
+        if (url.endsWith("/branches/feat%2Fx")) {
+          return Response.json({ commit: { sha } });
+        }
+        return url.endsWith(`/tar.gz/${sha}`)
+          ? new Response(Bun.file(path.join(work, "a.tar.gz")))
+          : new Response("", { status: 404 });
+      },
+      port: 0,
+    });
+    const base = `http://localhost:${server.port}`;
+    try {
+      const { source, version } = await branchSource("feat/x", base, base);
+      expect(version).toBe("feat/x@0123456");
+      await mkdir(path.join(dir, "modules"));
+      await stageModule(dir, findModule("bytepay"), source, realRun, () => {});
+      const staged = file("modules/.bytepay.new");
+      expect(existsSync(path.join(staged, "apps/bytepay/package.json"))).toBe(
+        true
+      );
+      expect(existsSync(path.join(staged, "apps/web"))).toBe(false);
+      await expect(branchSource("nope", base, base)).rejects.toThrow(
+        "no branch"
+      );
+      await expect(branchSource("../x", base, base)).rejects.toThrow("valid");
+    } finally {
+      server.stop(true);
+      await rm(work, { force: true, recursive: true });
+    }
   });
 });
 

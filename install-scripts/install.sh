@@ -4,6 +4,8 @@
 #   sudo bash <(curl -fsSL https://raw.githubusercontent.com/NodeByteHosting/BytePanel/main/install-scripts/install.sh)
 #
 # Options: --beta includes pre-releases, --version 1.2.0 picks a release.
+# For development, --branch name installs the modules from that branch's latest
+# commit. The installer itself still comes from a release.
 # Anything after "--" is passed to the installer, for example: -- --https
 #
 # This installs the web products. The agent for game nodes is installed separately.
@@ -14,6 +16,7 @@ REPO="NodeByteHosting/BytePanel"
 BIN="/usr/local/bin/bytepanel"
 BETA=false
 VERSION=""
+BRANCH=""
 
 fail() {
   echo "$1" >&2
@@ -26,6 +29,11 @@ while [ $# -gt 0 ]; do
     --version)
       [ $# -ge 2 ] || fail "--version needs a value"
       VERSION="${2#v}"
+      shift
+      ;;
+    --branch)
+      [ $# -ge 2 ] || fail "--branch needs a value"
+      BRANCH="$2"
       shift
       ;;
     --)
@@ -104,4 +112,5 @@ install -m 755 "$work/$NAME" "$BIN"
 rm -rf "$work"
 trap - EXIT
 
+[ -z "$BRANCH" ] || set -- --branch "$BRANCH" "$@"
 exec "$BIN" "$@"

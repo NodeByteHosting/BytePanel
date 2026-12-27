@@ -97,6 +97,21 @@ const checkPorts = async (dir: string, state: State, run: Run, log: Log) => {
   log("The ports are free");
 };
 
+const SOURCE_BUILD_MEMORY = 3.7 * 1024 ** 2;
+
+/** Only releases come already built. Anything else is compiled on this server. */
+const warnAboutMemory = async (log: Log) => {
+  const info = await readIfExists("/proc/meminfo");
+  const kilobytes = (key: string) =>
+    Number(new RegExp(`^${key}:\\s+(\\d+)`, "mu").exec(info)?.[1] ?? 0);
+  const total = kilobytes("MemTotal") + kilobytes("SwapTotal");
+  if (total > 0 && total < SOURCE_BUILD_MEMORY) {
+    log(
+      `Warning: this builds from source, which needs about 4 GB of memory and swap together. This server has ${(total / 1024 ** 2).toFixed(1)} GB, so the build may fail. Add swap, or install a release instead.`
+    );
+  }
+};
+
 /** Names of the volumes, services and env files a module has of its own. */
 const ownResources = (state: State, id: string, commit: string) => {
   const ctx = contextFor(state, id, commit);
@@ -188,6 +203,9 @@ export const applyPlan = async (plan: Plan, options: ApplyOptions) => {
     }
 
     step("Building modules (this can take several minutes)");
+    if (source.kind !== "release") {
+      await warnAboutMemory(log);
+    }
     // One at a time: two builds at once can run a small server out of memory.
     for (const [id] of active) {
       const services = findModule(id).services(contextFor(state, id, commit));

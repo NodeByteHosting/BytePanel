@@ -83,6 +83,7 @@ export const bytepay: ModuleDefinition = {
     },
   ],
   name: "BytePay",
+  nextApps: [{ path: "apps/bytepay/frontend", standalone: true }],
   nextSteps: (ctx) => [
     `Sign in at ${ctx.url("web")} with the admin account you entered.`,
     "Set up email and a payment gateway in the admin area. Email is off until you do.",

@@ -26,6 +26,20 @@ The page is served over plain HTTP on port 8090, so passwords you enter aren't e
 
 This only affects the installer page. The modules still get HTTPS.
 
+### From a branch
+
+For development, `--branch` installs the latest commit of a branch instead of a release:
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/NodeByteHosting/BytePanel/main/install-scripts/install.sh) --beta --branch my-branch
+# or, once installed:
+bytepanel --branch my-branch
+```
+
+Run it again to pick up newer commits, or run `bytepanel` without it to go back to the release. Going back doesn't undo database migrations, so don't use it with data you care about.
+
+Branches aren't prebuilt, so the server needs about 4 GB of memory and swap together. The installer itself, with its module definitions and page, still comes from the release you installed; to try changes to those, use a checkout (see [Develop](#develop)).
+
 ## Change your mind later
 
 Run `bytepanel` on the server. You can:
@@ -62,7 +76,8 @@ Data is in Docker volumes named `bytepanel_*`.
 
 1. Put the product in this repository, with a `Dockerfile` for each service.
 2. Copy a definition in [`modules/`](modules) and describe its files, addresses, settings, env files and services. [`types.ts`](modules/types.ts) explains each field.
-3. Add it to the list in [`modules/index.ts`](modules/index.ts).
+3. If it has a Next.js app, list it in `nextApps` and let its `Dockerfile` use the `prebuilt` folder, as the others do. Releases ship these apps already built, because building them needs more memory than many servers have.
+4. Add it to the list in [`modules/index.ts`](modules/index.ts).
 
 The page, env files, release archives and tests pick it up from there. To connect it to another module, use `ctx.module("<id>")`, as GamePanel and BytePay do.
 
@@ -74,5 +89,5 @@ bun run types
 bun test
 bun run build    # Linux binaries in dist/
 bun run smoke    # Opens the built x64 binary in Chrome and checks the page draws
-bun run pack out 1.2.0
+bun run pack out 1.2.0   # Build apps/web and apps/bytepay/frontend first
 ```

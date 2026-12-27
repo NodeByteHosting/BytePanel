@@ -55,6 +55,13 @@ export interface ServiceDefinition {
   volumes?: string[];
 }
 
+/** A Next.js app that releases ship already built. */
+export interface NextApp {
+  path: string;
+  /** Whether it uses `output: "standalone"`. */
+  standalone: boolean;
+}
+
 export interface ModuleDefinition {
   /** Ask for the first admin's details, passed to `setup` on first install. */
   admin?: (admin: { email: string; name: string; password: string }) => Record<string, string>;
@@ -71,6 +78,11 @@ export interface ModuleDefinition {
   id: string;
   inputs: InputDefinition[];
   name: string;
+  /**
+   * Built in the release workflow and packed as `<path>/prebuilt`. The app's
+   * Dockerfile uses that folder when it is there, and builds from source if not.
+   */
+  nextApps: NextApp[];
   /** Shown once the module is running. */
   nextSteps: (ctx: ModuleContext) => string[];
   /** Generated once, then kept for as long as the module's data is. */

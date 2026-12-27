@@ -149,6 +149,7 @@ export const gamepanel: ModuleDefinition = {
     },
   ],
   name: "GamePanel",
+  nextApps: [{ path: "apps/web", standalone: false }],
   nextSteps: (ctx) => [
     `Open ${ctx.url("web")} and sign up now. The first account becomes the super admin.`,
     ...(ctx.module("bytepay")

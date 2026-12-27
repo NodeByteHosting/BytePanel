@@ -160,6 +160,7 @@ jobs:
         env:
           BYTEPANEL_COMMIT_SHA: ${{ github.sha }}
         run: |
+          (cd apps/bytepay/frontend && bun install --frozen-lockfile && bun run build)
           bun run --cwd apps/installer pack ../../release "$VERSION"
           bun run --cwd apps/installer build
           bun run --cwd apps/installer smoke

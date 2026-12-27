@@ -5,6 +5,10 @@ const withNextIntl = createNextIntlPlugin('./packages/i18n/request.ts')
 const nextConfig = {
   reactCompiler: true,
   output: 'standalone',
+  // This app has its own dependencies. Without these, Next.js takes the monorepo
+  // around it as the root and nests the standalone output inside it.
+  outputFileTracingRoot: import.meta.dirname,
+  turbopack: { root: import.meta.dirname },
   images: {
     unoptimized: true,
   },
