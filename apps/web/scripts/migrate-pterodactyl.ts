@@ -13,6 +13,9 @@ import { ulid } from "ulid";
 import { prisma } from "@/lib/db";
 import { parsePtdlEgg } from "@/lib/eggs/ptdl";
 import { parseMysqlDump } from "@/lib/import/mysql-dump";
+import { isValidTimezone, nextRun, validateCron } from "@/lib/schedules/cron";
+import { scheduleTaskSchema } from "@/lib/schedules/tasks";
+import type { ScheduleTask } from "@/lib/schedules/tasks";
 
 type Tx = Prisma.TransactionClient;
 type Flag = number | boolean;
@@ -146,6 +149,29 @@ interface PtSubuser {
   server_id: number;
   permissions: unknown;
 }
+interface PtSchedule {
+  id: number;
+  server_id: number;
+  name: string;
+  cron_day_of_week: string;
+  cron_month: string;
+  cron_day_of_month: string;
+  cron_hour: string;
+  cron_minute: string;
+  is_active: Flag;
+  only_when_online: Flag;
+  last_run_at: Date | null;
+  created_at: Date | null;
+}
+interface PtTask {
+  id: number;
+  schedule_id: number;
+  sequence_id: number;
+  action: string;
+  payload: string | null;
+  time_offset: number;
+  continue_on_failure: Flag;
+}
 
 // Tables with no BytePanel equivalent, or whose data can't carry over.
 const SKIPPED: Record<string, string> = {
@@ -155,11 +181,11 @@ const SKIPPED: Record<string, string> = {
   "database_hosts, databases": "BytePanel has no managed databases",
   "mounts, egg_mount, mount_node, mount_server":
     "re-create as egg extraMounts by hand",
-  "schedules, tasks, tasks_log": "BytePanel has no schedules",
   "server_transfers, auto_allocations, auto_allocation_additional":
     "transient Pterodactyl state",
   "sessions, password_resets, jobs, failed_jobs, notifications, migrations, settings":
     "panel runtime state",
+  tasks_log: "history only",
   "users.totp_secret": "2FA is not enabled in BytePanel; users re-enrol",
 };
 
@@ -186,6 +212,7 @@ const { values: args } = parseArgs({
     "dry-run": { default: false, type: "boolean" },
     prefix: { default: "", type: "string" },
     source: { type: "string" },
+    timezone: { default: "UTC", type: "string" },
   },
 });
 
@@ -198,6 +225,10 @@ if (!sourceUrl) {
 }
 if (!authSecret) {
   throw new Error("BETTER_AUTH_SECRET must be set (it encrypts node tokens)");
+}
+
+if (!isValidTimezone(args.timezone)) {
+  throw new Error(`Unknown --timezone "${args.timezone}"`);
 }
 
 const randomString = (length: number): string => {
@@ -276,9 +307,11 @@ const TABLES = [
   "locations",
   "nests",
   "nodes",
+  "schedules",
   "server_variables",
   "servers",
   "subusers",
+  "tasks",
   "users",
 ];
 
@@ -338,9 +371,11 @@ const pt = {
   locations: await table<PtLocation>("locations"),
   nests: await table<PtNest>("nests"),
   nodes: await table<PtNode>("nodes"),
+  schedules: await table<PtSchedule>("schedules"),
   serverVariables: await table<PtServerVariable>("server_variables"),
   servers: await table<PtServer>("servers"),
   subusers: await table<PtSubuser>("subusers"),
+  tasks: await table<PtTask>("tasks"),
   users: await table<PtUser>("users"),
 };
 await source.close();
@@ -740,6 +775,100 @@ const migrateSubusers = async (
   }
 };
 
+const CRON_MONTHS = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(
+  " "
+);
+const CRON_WEEKDAYS = "SUN MON TUE WED THU FRI SAT".split(" ");
+
+const cronField = (value: string, names: string[] = [], first = 0): string => {
+  const field = String(value).replaceAll(/\s+/gu, "");
+  return field === "?"
+    ? "*"
+    : field.replaceAll(/[a-z]+/giu, (word) => {
+        const index = names.indexOf(word.toUpperCase());
+        return index === -1 ? word : String(index + first);
+      });
+};
+
+const cronExpression = (row: PtSchedule): string =>
+  [
+    cronField(row.cron_minute),
+    cronField(row.cron_hour),
+    cronField(row.cron_day_of_month),
+    cronField(row.cron_month, CRON_MONTHS, 1),
+    cronField(row.cron_day_of_week, CRON_WEEKDAYS),
+  ].join(" ");
+
+const convertTask = (row: PtTask): ScheduleTask | null => {
+  const payload = row.payload ?? "";
+  const parsed = scheduleTaskSchema.safeParse({
+    delaySeconds: row.time_offset,
+    type: row.action,
+    ...(row.action === "power" && { action: payload }),
+    ...(row.action === "command" && { command: payload }),
+    ...(row.action === "backup" && { ignored: payload, rotate: true }),
+  });
+  return parsed.success ? parsed.data : null;
+};
+
+const migrateSchedules = async (tx: Tx, serverIds: Map<number, string>) => {
+  const serverNames = new Map(pt.servers.map((s) => [s.id, s.name]));
+  const now = new Date();
+  for (const row of pt.schedules) {
+    const serverId = need(serverIds, row.server_id, "server");
+    const label = `Schedule "${row.name}" on "${serverNames.get(row.server_id)}"`;
+    const cron = cronExpression(row);
+    const cronError = validateCron(cron);
+    if (cronError) {
+      warnings.push(`${label}: skipped, cron "${cron}": ${cronError}`);
+      bump("schedules skipped");
+      continue;
+    }
+
+    const sources = pt.tasks
+      .filter((task) => task.schedule_id === row.id)
+      .toSorted((a, b) => a.sequence_id - b.sequence_id);
+    const tasks = sources.flatMap((task) => convertTask(task) ?? []);
+    const complete = tasks.length > 0 && tasks.length === sources.length;
+    if (!complete) {
+      warnings.push(
+        sources.length === 0
+          ? `${label}: has no tasks, imported as inactive`
+          : `${label}: ${sources.length - tasks.length} of ${sources.length} tasks couldn't be converted, imported as inactive`
+      );
+    }
+    if (sources.slice(0, -1).some((task) => task.continue_on_failure)) {
+      warnings.push(
+        `${label}: "continue on failure" isn't supported, a failed task will stop the run`
+      );
+    }
+
+    const isActive = Boolean(row.is_active) && complete;
+    const data = {
+      cron,
+      isActive,
+      name: row.name.trim().slice(0, 100) || "Schedule",
+      nextRunAt: isActive ? nextRun(cron, now, args.timezone) : null,
+      onlyWhenOnline: Boolean(row.only_when_online),
+      serverId,
+      tasks: json(tasks),
+      timezone: args.timezone,
+    };
+    const id = `ptero-${serverId}-${row.id}`;
+    await tx.schedule.upsert({
+      create: {
+        ...data,
+        createdAt: row.created_at ?? undefined,
+        id,
+        lastRunAt: row.last_run_at,
+      },
+      update: data,
+      where: { id },
+    });
+    bump("schedules");
+  }
+};
+
 try {
   await prisma.$transaction(
     async (tx) => {
@@ -758,6 +887,7 @@ try {
       await migrateServerVariables(tx, servers, variableIds);
       await migrateBackups(tx, servers);
       await migrateSubusers(tx, servers, users);
+      await migrateSchedules(tx, servers);
       if (args["dry-run"]) {
         throw new DryRunRollbackError();
       }
