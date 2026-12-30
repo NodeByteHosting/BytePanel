@@ -53,6 +53,7 @@ export const gamepanel: ModuleDefinition = {
       },
     };
   },
+  
   // The agent is deliberately not here: it runs on game nodes, not with the
   // web products, and has its own install.
   files: [

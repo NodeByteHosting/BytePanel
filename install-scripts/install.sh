@@ -1,19 +1,9 @@
 #!/bin/bash
-# Downloads the BytePanel web installer and starts it. Run it again to update.
-#
-#   sudo bash <(curl -fsSL https://raw.githubusercontent.com/NodeByteHosting/BytePanel/main/install-scripts/install.sh)
-#
-# Options: --beta includes pre-releases, --version 1.2.0 picks a release.
-# For development, --branch name builds the installer from that branch's latest
-# commit and installs the modules from it. This doesn't need a release.
-# Anything after "--" is passed to the installer, for example: -- --https
-#
-# This installs the web products. The agent for game nodes is installed separately.
 
 set -euo pipefail
 
 REPO="NodeByteHosting/BytePanel"
-BUN_IMAGE="oven/bun:1.3.13"
+BUN_IMAGE="oven/bun:1.4.4"
 BIN="/usr/local/bin/bytepanel"
 BETA=false
 VERSION=""
@@ -60,6 +50,7 @@ for tool in curl sha256sum tar; do
   command -v "$tool" > /dev/null || fail "Install '$tool' first, then run this again."
 done
 
+# Checks if docker is installed - If not, offer to install it.
 if ! docker compose version > /dev/null 2>&1; then
   echo "BytePanel runs in Docker, which isn't installed here (or has no Compose plugin)."
   answer=""

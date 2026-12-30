@@ -43,7 +43,7 @@ const ChooseScreen = ({
   overview: Overview;
 }) => {
   const [confirmations, setConfirmations] = useState<Record<string, string>>(
-    {}
+    {},
   );
   const allOn = overview.modules.every((m) => form.modules[m.id]?.enabled);
   const unconfirmed = overview.modules.some((m) => {
@@ -56,7 +56,7 @@ const ChooseScreen = ({
     );
   });
   const nothing = overview.modules.every(
-    (m) => !form.modules[m.id]?.enabled && !m.saved
+    (m) => !form.modules[m.id]?.enabled && !m.saved,
   );
   return (
     <>
@@ -223,11 +223,13 @@ const FinishedScreen = ({
 }) => {
   const [closed, setClosed] = useState(false);
   const installed = overview.modules.filter(
-    (m) => m.saved?.status === "installed"
+    (m) => m.saved?.status === "installed",
   );
   return (
     <>
-      <h1>{installed.length > 0 ? "What to do next" : "Nothing is installed"}</h1>
+      <h1>
+        {installed.length > 0 ? "What to do next" : "Nothing is installed"}
+      </h1>
       {installed.map((module) => (
         <section className="card" key={module.id}>
           <h2>{module.name}</h2>
@@ -239,7 +241,9 @@ const FinishedScreen = ({
         </section>
       ))}
       {closed ? (
-        <p className="lead">The installer has closed. You can leave this page.</p>
+        <p className="lead">
+          The installer has closed. You can leave this page.
+        </p>
       ) : (
         <div className="actions">
           <button className="secondary" onClick={onChangeMore} type="button">
@@ -394,7 +398,9 @@ const App = () => {
         <ChooseScreen
           form={form}
           onChange={changeModule}
-          onNext={() => (enabled.length > 0 ? setScreen("configure") : review())}
+          onNext={() =>
+            enabled.length > 0 ? setScreen("configure") : review()
+          }
           overview={overview}
         />
       )}
@@ -562,6 +568,6 @@ if (root) {
       <main>
         <App />
       </main>
-    </>
+    </>,
   );
 }
