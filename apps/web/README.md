@@ -1,4 +1,4 @@
-# BytePanel
+# BytePanel Test
 
 > [!WARNING]
 > BytePanel is currently in beta with all releases coming out as pre-release. We highly recommend you use BytePanel in a non production environment.
