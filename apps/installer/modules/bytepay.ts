@@ -88,13 +88,17 @@ export const bytepay: ModuleDefinition = {
     `Sign in at ${ctx.url("web")} with the admin account you entered.`,
     "Set up email and a payment gateway in the admin area. Email is off until you do.",
   ],
+  releaseTag: "bytepay",
   secrets: {
     appKey: () => `base64:${randomBytes(32).toString("base64")}`,
     panelKey: () => randomBytes(32).toString("hex"),
   },
-  services: () => ({
+  services: (ctx) => ({
     "bytepay-backend": {
-      build: { context: "apps/bytepay/backend" },
+      build: {
+        args: { VERSION: ctx.version },
+        context: "apps/bytepay/backend",
+      },
       env: "bytepay-backend",
       healthcheck: ["CMD", "/billing", "-env", "", "-health"],
       volumes: ["bytepay-storage:/storage"],

@@ -160,6 +160,7 @@ export const gamepanel: ModuleDefinition = {
       : []),
     "Install the agent on each machine that will run game servers. It is separate from this installer.",
   ],
+  releaseTag: "panel",
   secrets: {
     auth: () => randomBytes(32).toString("hex"),
     bytepayClientId: () => randomUUID(),

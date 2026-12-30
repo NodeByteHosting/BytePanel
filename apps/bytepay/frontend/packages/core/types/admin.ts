@@ -867,6 +867,9 @@ export interface AdminDedicatedImport {
 export interface AdminSystem {
   version: string
   commit: string | null
+  latest_version: string | null
+  latest_url: string | null
+  upstream_ahead: boolean
   environment: {
     go?: string
     database: string

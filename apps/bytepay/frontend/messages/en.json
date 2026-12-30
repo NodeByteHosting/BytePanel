@@ -1668,6 +1668,8 @@
       "subtitle": "The version and environment BytePay is running in.",
       "versions": "Versions",
       "running": "Running",
+      "latest": "Latest release",
+      "updateAvailable": "BytePay {version} is available. Back up first, then run the BytePanel install script again to update.",
       "commit": "Commit",
       "environment": "Environment",
       "database": "Database",

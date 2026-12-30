@@ -43,6 +43,7 @@ export interface ModuleContext {
   secret: (key: string) => string;
   /** Public origin of an address, without a trailing slash. */
   url: (key: string) => string;
+  version: string;
 }
 
 export interface ServiceDefinition {
@@ -78,6 +79,7 @@ export interface ModuleDefinition {
   id: string;
   inputs: InputDefinition[];
   name: string;
+  releaseTag: string;
   /**
    * Built in the release workflow and packed as `<path>/prebuilt`. The app's
    * Dockerfile uses that folder when it is there, and builds from source if not.

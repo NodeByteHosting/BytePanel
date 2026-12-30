@@ -1,3 +1,4 @@
+import type { ProductRelease } from "@bytepanel/protocol";
 import { formatDistanceToNow } from "date-fns";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -5,8 +6,7 @@ import type { ReactNode } from "react";
 import { Panel, PanelCard } from "@/components/panel";
 import { Badge } from "@/components/ui/badge";
 import { requireAdmin } from "@/lib/session";
-import { commitUrl, PANEL_BUILD, REPOS, shortSha } from "@/lib/version";
-import type { Component, LatestRelease } from "@/lib/version";
+import { commitUrl, PANEL_BUILD, shortSha } from "@/lib/version";
 
 import { PageBody, PageHeader } from "../../dashboard/components/page-header";
 import { BetaToggle } from "./beta-toggle";
@@ -14,17 +14,11 @@ import { CheckForUpdatesButton } from "./check-button";
 import { getUpdateOverview } from "./overview";
 import { StatusBadge } from "./status-badge";
 
-const Commit = ({
-  component,
-  sha,
-}: {
-  component: Component;
-  sha: string | null | undefined;
-}) =>
+const Commit = ({ sha }: { sha: string | null | undefined }) =>
   sha ? (
     <Link
       className="font-mono hover:underline"
-      href={commitUrl(component, sha)}
+      href={commitUrl(sha)}
       rel="noreferrer"
       target="_blank"
     >
@@ -41,13 +35,7 @@ const Row = ({ label, children }: { label: string; children: ReactNode }) => (
   </div>
 );
 
-const LatestRows = ({
-  component,
-  latest,
-}: {
-  component: Component;
-  latest: LatestRelease;
-}) => (
+const LatestRows = ({ latest }: { latest: ProductRelease }) => (
   <>
     <Row label="Latest release">
       <Link
@@ -78,7 +66,7 @@ const LatestRows = ({
     </Row>
     <Row label="Latest version">v{latest.version}</Row>
     <Row label="Release commit">
-      <Commit component={component} sha={latest.commit.sha} />{" "}
+      <Commit sha={latest.commit.sha} />{" "}
       <span className="text-muted-foreground">{latest.commit.message}</span>
     </Row>
   </>
@@ -107,13 +95,13 @@ const AdminUpdatesPage = async () => {
             <PanelCard className="flex flex-col gap-2">
               <Row label="Installed version">v{PANEL_BUILD.version}</Row>
               <Row label="Installed commit">
-                <Commit component="panel" sha={PANEL_BUILD.commit} />
+                <Commit sha={PANEL_BUILD.commit} />
               </Row>
               {panelLatest.ok ? (
-                <LatestRows component="panel" latest={panelLatest.data} />
+                <LatestRows latest={panelLatest.data} />
               ) : (
                 <p className="text-muted-foreground text-sm">
-                  Couldn&apos;t check {REPOS.panel}: {panelLatest.error}
+                  Couldn&apos;t check for updates: {panelLatest.error}
                 </p>
               )}
             </PanelCard>
@@ -122,10 +110,10 @@ const AdminUpdatesPage = async () => {
           <Panel title="Agent">
             <PanelCard className="flex flex-col gap-2">
               {agentLatest.ok ? (
-                <LatestRows component="agent" latest={agentLatest.data} />
+                <LatestRows latest={agentLatest.data} />
               ) : (
                 <p className="text-muted-foreground text-sm">
-                  Couldn&apos;t check {REPOS.agent}: {agentLatest.error}
+                  Couldn&apos;t check for updates: {agentLatest.error}
                 </p>
               )}
             </PanelCard>

@@ -1,4 +1,4 @@
-// Packs each module's files for a release: bun run pack <output folder> <version>
+// Packs a module's files for a release: bun run pack <module> <output folder> <version>
 // Modules with Next.js apps must be built first. Their output is packed too,
 // because building needs about 4 GB of memory and many servers have less.
 import {
@@ -12,14 +12,15 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-import { MODULES } from "../modules";
+import { findModule } from "../modules";
 import type { NextApp } from "../modules/types";
 import { archiveName, listModuleFiles } from "../src/files";
 
-const [output, version] = process.argv.slice(2);
-if (!output || !version) {
-  throw new Error("Usage: bun run pack <output folder> <version>");
+const [id, output, version] = process.argv.slice(2);
+if (!id || !output || !version) {
+  throw new Error("Usage: bun run pack <module> <output folder> <version>");
 }
+const def = findModule(id);
 const checkout = path.resolve(import.meta.dir, "../../..");
 const target = path.resolve(output);
 mkdirSync(target, { recursive: true });
@@ -60,28 +61,26 @@ const addPrebuilt = (staging: string, app: NextApp) => {
   );
 };
 
-for (const def of MODULES) {
-  const staging = mkdtempSync(path.join(tmpdir(), `bytepanel-pack-${def.id}-`));
-  try {
-    for (const file of listModuleFiles(checkout, def)) {
-      const copy = path.join(staging, file);
-      mkdirSync(path.dirname(copy), { recursive: true });
-      copyFileSync(path.join(checkout, file), copy);
-    }
-    for (const app of def.nextApps) {
-      addPrebuilt(staging, app);
-    }
-    const name = archiveName(def.id, version);
-    const tar = Bun.spawnSync(["tar", "-czf", name, "-C", staging, "."], {
-      cwd: target,
-      stderr: "inherit",
-    });
-    if (tar.exitCode !== 0) {
-      throw new Error(`Could not create ${name}`);
-    }
-    const size = Bun.file(path.join(target, name)).size / 1024 ** 2;
-    console.log(`${name}: ${size.toFixed(1)} MB`);
-  } finally {
-    rmSync(staging, { force: true, recursive: true });
+const staging = mkdtempSync(path.join(tmpdir(), `bytepanel-pack-${def.id}-`));
+try {
+  for (const file of listModuleFiles(checkout, def)) {
+    const copy = path.join(staging, file);
+    mkdirSync(path.dirname(copy), { recursive: true });
+    copyFileSync(path.join(checkout, file), copy);
   }
+  for (const app of def.nextApps) {
+    addPrebuilt(staging, app);
+  }
+  const name = archiveName(def.id, version);
+  const tar = Bun.spawnSync(["tar", "-czf", name, "-C", staging, "."], {
+    cwd: target,
+    stderr: "inherit",
+  });
+  if (tar.exitCode !== 0) {
+    throw new Error(`Could not create ${name}`);
+  }
+  const size = Bun.file(path.join(target, name)).size / 1024 ** 2;
+  console.log(`${name}: ${size.toFixed(1)} MB`);
+} finally {
+  rmSync(staging, { force: true, recursive: true });
 }

@@ -15,10 +15,10 @@ type Screen = "choose" | "configure" | "finished" | "progress" | "review";
 const message = (error: unknown) =>
   error instanceof Error ? error.message : String(error);
 
-const statusText = (module: ModuleView, version: string) => {
-  const { saved } = module;
+const statusText = (module: ModuleView) => {
+  const { saved, version } = module;
   if (!saved) {
-    return "Not installed";
+    return `Not installed, ${version} available`;
   }
   if (saved.status === "removed") {
     return "Removed, data kept";
@@ -91,7 +91,7 @@ const ChooseScreen = ({
                 <span>
                   <strong>{module.name}</strong>
                   <span className="status">
-                    {statusText(module, overview.version)}
+                    {statusText(module)}
                   </span>
                   <span className="note">{module.description}</span>
                 </span>

@@ -5,9 +5,11 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 
 import { version } from "../package.json";
+import { MODULES } from "../modules";
 import { createApi } from "./api";
-import { branchSource, releaseSource } from "./files";
+import { branchSource, RELEASES } from "./files";
 import type { Source } from "./files";
+import type { Versions } from "./request";
 import page from "./ui/index.html";
 
 declare const __COMMIT__: string;
@@ -16,9 +18,19 @@ const commit = typeof __COMMIT__ === "undefined" ? "" : __COMMIT__;
 declare const __BRANCH__: string;
 const builtFrom = typeof __BRANCH__ === "undefined" ? "" : __BRANCH__;
 
+declare const __VERSIONS__: Versions | null;
+const released = typeof __VERSIONS__ === "undefined" ? null : __VERSIONS__;
+
+const allAt = (at: string): Versions =>
+  Object.fromEntries(MODULES.map((def) => [def.id, at]));
+
+const label = released
+  ? MODULES.map((def) => `${def.name} ${released[def.id]}`).join(", ")
+  : version;
+
 const IDLE_LIMIT = 60 * 60_000;
 
-const HELP = `BytePanel installer ${version}
+const HELP = `BytePanel installer (${label})
 
 Usage: bytepanel [options]
 
@@ -30,7 +42,7 @@ Opens a web page to install, change, update or remove BytePanel modules.
   --https          Encrypt the page with a self-signed certificate (browsers will warn)
   --local          Only listen on this machine. Use an SSH tunnel to reach it.
   --source <path>  Use module files from a local checkout instead of a release
-  --version        Print the version
+  --version        Print the module versions it installs
   --help           Print this help
 `;
 
@@ -52,7 +64,7 @@ const branch = values.branch ?? (values.source ? "" : builtFrom);
 const chooseSource = async (): Promise<{
   commit: string;
   source: Source;
-  version: string;
+  versions: Versions;
 }> => {
   if (values.branch && values.source) {
     throw new Error("Use either --branch or --source, not both");
@@ -61,14 +73,23 @@ const chooseSource = async (): Promise<{
     return {
       commit,
       source: { kind: "checkout", path: path.resolve(values.source) },
-      version,
+      versions: allAt(version),
     };
   }
   if (branch) {
     const found = await branchSource(branch);
-    return { ...found, commit: found.source.commit };
+    return {
+      commit: found.source.commit,
+      source: found.source,
+      versions: allAt(found.version),
+    };
   }
-  return { commit, source: releaseSource(version), version };
+  if (!released) {
+    throw new Error(
+      "This installer wasn't built for a release. Use --branch or --source."
+    );
+  }
+  return { commit, source: RELEASES, versions: released };
 };
 
 /** For --https: encrypts the page before the server has a domain. */
@@ -124,7 +145,7 @@ const addresses = () =>
 
 const main = async () => {
   if (values.help || values.version) {
-    console.log(values.help ? HELP : version);
+    console.log(values.help ? HELP : label);
     return;
   }
   const port = Number(values.port);
@@ -149,7 +170,7 @@ const main = async () => {
     },
     source: chosen.source,
     token,
-    version: chosen.version,
+    versions: chosen.versions,
   });
 
   Bun.serve({
@@ -176,7 +197,7 @@ const main = async () => {
 
   const hosts = values.local ? ["127.0.0.1"] : addresses();
   const scheme = tls ? "https" : "http";
-  console.log(`\nBytePanel installer ${version}\n\nOpen this link in your browser:\n`);
+  console.log(`\nBytePanel installer (${label})\n\nOpen this link in your browser:\n`);
   // The token goes after "#", which browsers never send to a server or log.
   for (const host of hosts.length > 0 ? hosts : ["<server address>"]) {
     console.log(`  ${scheme}://${host}:${port}/#${token}`);
@@ -200,7 +221,7 @@ this page. Its SHA-256 fingerprint is:\n\n  ${tls.fingerprint}`
   }
   if (branch) {
     console.log(
-      `\nDevelopment mode: modules will be installed from ${chosen.version}, not a release.`
+      `\nDevelopment mode: modules will be installed from ${Object.values(chosen.versions)[0]}, not a release.`
     );
   }
   console.log("\nAnyone with the link can change this server. Press Ctrl+C to stop.\n");

@@ -10,8 +10,8 @@ import { applyPlan } from "./apply";
 import type { Source } from "./files";
 import { Job } from "./job";
 import { contextFor } from "./render";
-import { planChanges, requestSchema } from "./request";
-import type { Action, Problem } from "./request";
+import { planChanges, requestSchema, targetVersion } from "./request";
+import type { Action, Problem, Versions } from "./request";
 import { run as runCommand } from "./run";
 import type { Run } from "./run";
 import { loadState } from "./state";
@@ -40,13 +40,13 @@ export interface ModuleView {
   needsAdmin: boolean;
   saved?: SavedModule;
   supportsTls: boolean;
+  version: string;
 }
 
 export interface Overview {
   job: boolean;
   modules: ModuleView[];
   proxy: Proxy;
-  version: string;
 }
 
 export interface PlanView {
@@ -61,7 +61,7 @@ export interface ApiOptions {
   run?: Run;
   source: Source;
   token: string;
-  version: string;
+  versions: Versions;
 }
 
 const MAX_BODY = 256 * 1024;
@@ -76,7 +76,7 @@ const reply = (body: unknown, status = 200) =>
   Response.json(body, { headers: { "Cache-Control": "no-store" }, status });
 
 export const createApi = (options: ApiOptions) => {
-  const { commit, dir, onFinish, run = runCommand, source, token, version } =
+  const { commit, dir, onFinish, run = runCommand, source, token, versions } =
     options;
   let job: Job | undefined;
 
@@ -119,10 +119,10 @@ export const createApi = (options: ApiOptions) => {
             version: module.version,
           },
           supportsTls: def.database.supportsTls,
+          version: targetVersion(def.id, module?.version, versions),
         };
       }),
       proxy: state.proxy,
-      version,
     };
   };
 
@@ -149,7 +149,7 @@ export const createApi = (options: ApiOptions) => {
       return reply({ error: "Another change is still running." }, 409);
     }
     const previous = await loadState(dir);
-    const plan = planChanges(previous, parsed.data, version);
+    const plan = planChanges(previous, parsed.data, versions);
     const view: PlanView = { actions: plan.actions, problems: plan.problems };
     if (!apply) {
       return reply(view);
@@ -170,7 +170,6 @@ export const createApi = (options: ApiOptions) => {
         run,
         source,
         step: current.step,
-        version,
       })
     );
     return reply(view, 202);

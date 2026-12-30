@@ -17,13 +17,14 @@ import {
   gamepanelRequest,
   requestFor,
   VERSION,
+  VERSIONS,
 } from "./helpers";
 
 const plan = (
   modules: Parameters<typeof requestFor>[0],
   state: State = emptyState(),
   mode?: "builtin" | "own"
-) => planChanges(state, requestFor(modules, mode), VERSION);
+) => planChanges(state, requestFor(modules, mode), VERSIONS);
 
 /** What applying a plan does to its state. */
 const finish = (state: State): State => {
@@ -32,7 +33,6 @@ const finish = (state: State): State => {
       Object.assign(module, {
         setupDone: true,
         status: "installed",
-        version: VERSION,
       });
     }
   }

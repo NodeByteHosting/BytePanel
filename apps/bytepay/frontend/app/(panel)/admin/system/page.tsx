@@ -39,6 +39,23 @@ export default async function SystemPage() {
         <SectionCard title={t('versions')}>
           <dl className="-m-6 divide-y divide-border/60">
             <Row label={t('running')} value={system.version} />
+            <Row
+              label={t('latest')}
+              value={
+                system.latest_version && system.latest_url ? (
+                  <a
+                    className="hover:underline"
+                    href={system.latest_url}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    {system.latest_version}
+                  </a>
+                ) : (
+                  '—'
+                )
+              }
+            />
             <Row label={t('commit')} value={system.commit ?? '—'} />
           </dl>
         </SectionCard>
@@ -55,6 +72,12 @@ export default async function SystemPage() {
         </SectionCard>
       </div>
 
+      {system.upstream_ahead && system.latest_version && (
+        <p className="flex items-start gap-2 rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm">
+          <Info className="mt-0.5 size-4 shrink-0" />
+          {t('updateAvailable', { version: system.latest_version })}
+        </p>
+      )}
       {env.debug && (
         <p className="flex items-start gap-2 rounded-xl border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm">
           <Info className="mt-0.5 size-4 shrink-0 text-destructive" />

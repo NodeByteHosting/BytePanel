@@ -21,13 +21,12 @@ export const archiveName = (id: string, version: string) =>
 export type Source =
   | { commit: string; kind: "commit"; url: string }
   | { kind: "checkout"; path: string }
-  | { kind: "release"; url: string; version: string };
+  | { kind: "release"; url: string };
 
-export const releaseSource = (version: string): Source => ({
+export const RELEASES: Source = {
   kind: "release",
-  url: `https://github.com/${REPO}/releases/download/panel-v${version}`,
-  version,
-});
+  url: `https://github.com/${REPO}/releases/download`,
+};
 
 /** Finds a branch's latest commit. For trying out changes before a release. */
 export const branchSource = async (
@@ -151,6 +150,7 @@ export const stageModule = async (
   dir: string,
   def: ModuleDefinition,
   source: Source,
+  version: string,
   run: Run,
   log: Log
 ) => {
@@ -186,11 +186,12 @@ export const stageModule = async (
     return;
   }
 
-  const name = archiveName(def.id, source.version);
+  const name = archiveName(def.id, version);
+  const release = `${source.url}/${def.releaseTag}-v${version}`;
   log(`Downloading ${name}`);
   const [sums, archive] = await Promise.all([
-    download(`${source.url}/SHA256SUMS`),
-    download(`${source.url}/${name}`),
+    download(`${release}/SHA256SUMS`),
+    download(`${release}/${name}`),
   ]);
   const actual = createHash("sha256").update(archive).digest("hex");
   if (actual !== checksumFor(sums.toString(), name)) {

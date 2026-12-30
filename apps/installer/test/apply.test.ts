@@ -19,7 +19,7 @@ import {
   bytepayRequest,
   gamepanelRequest,
   requestFor,
-  VERSION,
+  VERSIONS,
 } from "./helpers";
 
 const both = { bytepay: bytepayRequest(), gamepanel: gamepanelRequest() };
@@ -60,7 +60,7 @@ const run: Run = (command, _log, options) => {
 
 const apply = async (request: InstallRequest) => {
   const previous = await loadState(dir);
-  const plan = planChanges(previous, request, VERSION);
+  const plan = planChanges(previous, request, VERSIONS);
   expect(plan.problems).toEqual([]);
   await applyPlan(plan, {
     commit: "abc",
@@ -70,7 +70,6 @@ const apply = async (request: InstallRequest) => {
     run,
     source: { kind: "checkout", path: root },
     step: () => {},
-    version: VERSION,
   });
 };
 
@@ -200,7 +199,7 @@ describe("api", () => {
       run,
       source: { kind: "checkout", path: root },
       token: "secret",
-      version: VERSION,
+      versions: VERSIONS,
     });
   const call = (
     target: ReturnType<typeof api>,
@@ -282,7 +281,7 @@ describe("branches", () => {
       const { source, version } = await branchSource("feat/x", base, base);
       expect(version).toBe("feat/x@0123456");
       await mkdir(path.join(dir, "modules"));
-      await stageModule(dir, findModule("bytepay"), source, realRun, () => {});
+      await stageModule(dir, findModule("bytepay"), source, version, realRun, () => {});
       const staged = file("modules/.bytepay.new");
       expect(existsSync(path.join(staged, "apps/bytepay/package.json"))).toBe(
         true

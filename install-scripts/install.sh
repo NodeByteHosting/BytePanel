@@ -91,35 +91,40 @@ if [ -n "$BRANCH" ]; then
   exec "$BIN" --branch "$BRANCH" "$@"
 fi
 
-# Prints the newest matching version that includes the web installer. GitHub
+# Prints the newest matching release tag that includes the web installer. GitHub
 # lists newest releases first, each with its tag, prerelease flag, then files.
-latest_version() {
+latest_tag() {
   tr ',' '\n' | awk -v beta="$1" -v file="$NAME" '
     /^[ {]*"tag_name": *"/ { tag = $0; sub(/^[^:]*: *"/, "", tag); sub(/".*/, "", tag) }
     /^ *"prerelease": *(true|false)/ { if (beta != "true" && $0 ~ /true/) tag = "" }
     /^ *"name": *"/ {
       name = $0; sub(/^[^:]*: *"/, "", name); sub(/".*/, "", name)
-      if (!found && name == file && tag ~ /^panel-v/) {
+      if (!found && name == file && tag ~ /-v[0-9]/) {
         found = 1
-        print substr(tag, 8)
+        print tag
       }
     }'
 }
 
-if [ -z "$VERSION" ]; then
+case "$VERSION" in
+  "" | *-v[0-9]*) TAG="$VERSION" ;;
+  *) TAG="panel-v$VERSION" ;;
+esac
+
+if [ -z "$TAG" ]; then
   releases="$(curl -fsSL "https://api.github.com/repos/$REPO/releases?per_page=100")"
-  VERSION="$(printf '%s\n' "$releases" | latest_version "$BETA")"
-  if [ -z "$VERSION" ]; then
+  TAG="$(printf '%s\n' "$releases" | latest_tag "$BETA")"
+  if [ -z "$TAG" ]; then
     [ "$BETA" = true ] || fail "No stable release has the web installer yet. Add --beta to use a pre-release."
     fail "No release has the web installer yet. For development, use --branch name."
   fi
 fi
 
-URL="https://github.com/$REPO/releases/download/panel-v$VERSION"
+URL="https://github.com/$REPO/releases/download/$TAG"
 
-echo "Downloading the BytePanel installer $VERSION"
+echo "Downloading the BytePanel installer from $TAG"
 curl -fL --progress-bar -o "$work/$NAME" "$URL/$NAME" \
-  || fail "Release $VERSION has no web installer. Try a newer version."
+  || fail "Release $TAG has no web installer. Try a newer version."
 curl -fsSL -o "$work/SHA256SUMS" "$URL/SHA256SUMS"
 (cd "$work" && grep -E "^[0-9a-f]{64} [ *]$NAME\$" SHA256SUMS | sha256sum -c --quiet -) \
   || fail "The download doesn't match its checksum, so it wasn't installed."

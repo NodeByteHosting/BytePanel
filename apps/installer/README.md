@@ -45,7 +45,7 @@ Run `bytepanel` on the server. You can:
 - **Add** a module, or change any setting.
 - **Remove** a module and keep its data. Choosing it again brings it back as it was.
 - **Remove and delete** a module, including its database and uploads. An external database is never touched.
-- **Update** by running the install script again. All installed modules move to the installer's version together. Back up first.
+- **Update** by running the install script again. Each module has its own version, and moves to the one that installer was released with. A module is never moved to an older version. Back up first.
 
 A module's database choice is fixed once it holds data, because the installer doesn't move data between databases.
 
@@ -74,10 +74,11 @@ Data is in Docker volumes named `bytepanel_*`.
 
 1. Put the product in this repository, with a `Dockerfile` for each service.
 2. Copy a definition in [`modules/`](modules) and describe its files, addresses, settings, env files and services. [`types.ts`](modules/types.ts) explains each field.
-3. If it has a Next.js app, list it in `nextApps` and let its `Dockerfile` use the `prebuilt` folder, as the others do. Releases ship these apps already built, because building them needs more memory than many servers have.
-4. Add it to the list in [`modules/index.ts`](modules/index.ts).
+3. Set `releaseTag`, the prefix of its release tags, and add it to the release workflow. To give it update checks, also add it to `packages/protocol/updates.ts` and `src/releases.ts`.
+4. If it has a Next.js app, list it in `nextApps` and let its `Dockerfile` use the `prebuilt` folder, as the others do. Releases ship these apps already built, because building them needs more memory than many servers have.
+5. Add it to the list in [`modules/index.ts`](modules/index.ts).
 
-The page, env files, release archives and tests pick it up from there. To connect it to another module, use `ctx.module("<id>")`, as GamePanel and BytePay do.
+The page, env files and tests pick it up from there. To connect it to another module, use `ctx.module("<id>")`, as GamePanel and BytePay do.
 
 ## Develop
 
@@ -87,5 +88,11 @@ bun run types
 bun test
 bun run build    # Linux binaries in dist/
 bun run smoke    # Opens the built x64 binary in Chrome and checks the page draws
-bun run pack out 1.2.0   # Build apps/web and apps/bytepay/frontend first
+bun run pack bytepay out 1.2.0   # Build the module's Next.js app first
 ```
+
+## Releases and update checks
+
+The release workflow releases GamePanel (`panel-v*`), BytePay (`bytepay-v*`) and the agent (`agent-v*`) separately. Each GamePanel or BytePay release includes an installer with that version and the newest release of the other module. Until both have been released, there is no installer.
+
+Installed products check `https://nodebytehosting.github.io/BytePanel/updates/v1.json`, which lists the newest stable and pre-release version of each product. The `updates-api` workflow publishes it after every release and once a day. It needs **Settings > Pages > Source** set to **GitHub Actions**. Set `UPDATE_CHECK_URL` to use another address.

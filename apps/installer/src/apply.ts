@@ -36,7 +36,6 @@ export interface ApplyOptions {
   run: Run;
   source: Source;
   step: (text: string) => void;
-  version: string;
 }
 
 const writeConfig = async (dir: string, state: State, commit: string) => {
@@ -130,7 +129,7 @@ const ownResources = (state: State, id: string, commit: string) => {
  * survive a failure; running the same change again picks up where it stopped.
  */
 export const applyPlan = async (plan: Plan, options: ApplyOptions) => {
-  const { commit, dir, log, previous, run, source, step, version } = options;
+  const { commit, dir, log, previous, run, source, step } = options;
   const { state } = plan;
   const active = activeModules(state);
   const compose = (args: string[], extra?: RunOptions) =>
@@ -149,9 +148,9 @@ export const applyPlan = async (plan: Plan, options: ApplyOptions) => {
 
   step("Getting module files");
   await mkdir(path.join(dir, "modules"), { mode: 0o700, recursive: true });
-  for (const [id] of active) {
+  for (const [id, { version }] of active) {
     // oxlint-disable-next-line no-await-in-loop
-    await stageModule(dir, findModule(id), source, run, log);
+    await stageModule(dir, findModule(id), source, version, run, log);
   }
 
   step("Writing settings");
@@ -255,10 +254,9 @@ export const applyPlan = async (plan: Plan, options: ApplyOptions) => {
     }
   }
 
-  for (const [id, module] of active) {
+  for (const [, module] of active) {
     module.status = "installed";
     module.setupDone = true;
-    module.version = version;
   }
   await saveState(dir, saved());
 

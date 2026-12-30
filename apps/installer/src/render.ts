@@ -105,6 +105,7 @@ export const contextFor = (
     redisHost: "redis",
     secret: (key) => need(module.secrets, "secret", key),
     url: (key) => need(module.addresses, "address", key),
+    version: module.version,
   };
 };
 

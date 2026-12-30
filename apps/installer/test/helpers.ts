@@ -1,6 +1,7 @@
 import type { InstallRequest, ModuleRequest } from "../src/request";
 
 export const VERSION = "1.2.0";
+export const VERSIONS = { bytepay: "0.3.0", gamepanel: VERSION };
 
 export const gamepanelRequest = (
   change: Partial<ModuleRequest> = {}

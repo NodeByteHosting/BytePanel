@@ -54,6 +54,7 @@ import (
 	shop "nodebytehosting/bytepay-backend/internal/store"
 	"nodebytehosting/bytepay-backend/internal/support"
 	"nodebytehosting/bytepay-backend/internal/ticketmail"
+	"nodebytehosting/bytepay-backend/internal/updates"
 	"nodebytehosting/bytepay-backend/internal/webpush"
 )
 
@@ -467,7 +468,8 @@ func run(envFile string, cronOnce, listRoutes bool, log *slog.Logger) error {
 		mailer = "smtp"
 	}
 	admins.WithSystem(admin.SystemInfo{Version: version, Queue: "database", Cache: cacheKind, Mail: mailer,
-		Debug: os.Getenv("APP_DEBUG") == "true" || os.Getenv("APP_DEBUG") == "1", Environment: firstNonEmpty(os.Getenv("APP_ENV"), "production")})
+		Debug: os.Getenv("APP_DEBUG") == "true" || os.Getenv("APP_DEBUG") == "1", Environment: firstNonEmpty(os.Getenv("APP_ENV"), "production"),
+		Updates: updates.New(firstNonEmpty(os.Getenv("UPDATE_CHECK_URL"), updates.DefaultURL))})
 	r.Handle(router.Route{Group: "admin-system", Pattern: "GET /api/v1/client/admin/system", Handler: staff(admins.System)})
 	r.Handle(router.Route{Group: "admin-system", Pattern: "POST /api/v1/client/admin/system/check", Handler: staff(limits.Throttle(6, 1, "system-check")(http.HandlerFunc(admins.System)).ServeHTTP)})
 	r.Handle(router.Route{Group: "admin-settings", Pattern: "GET /api/v1/client/admin/settings", Handler: staff(admins.Settings)})

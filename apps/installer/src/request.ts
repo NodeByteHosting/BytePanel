@@ -2,6 +2,10 @@ import { randomBytes } from "node:crypto";
 
 import { z } from "zod";
 
+import {
+  compareVersions,
+  isVersion,
+} from "../../../packages/protocol/version";
 import { MODULES } from "../modules";
 import type { ModuleDefinition } from "../modules/types";
 import type { DatabaseChoice, ModuleState, State } from "./state";
@@ -245,11 +249,31 @@ const checkDatabase = (
   return { ...choice, password };
 };
 
+export type Versions = Record<string, string>;
+
+export const targetVersion = (
+  id: string,
+  installed: string | undefined,
+  versions: Versions
+): string => {
+  const offered = versions[id];
+  if (!offered) {
+    throw new Error(`This installer has no version for "${id}"`);
+  }
+  return installed &&
+    isVersion(installed) &&
+    isVersion(offered) &&
+    compareVersions(installed, offered) > 0
+    ? installed
+    : offered;
+};
+
 const checkModule = (
   def: ModuleDefinition,
   req: ModuleRequest,
   previous: ModuleState | undefined,
   request: InstallRequest,
+  versions: Versions,
   report: (path: string, message: string) => void
 ): ModuleState => {
   const addresses: Record<string, string> = {};
@@ -332,7 +356,7 @@ const checkModule = (
     secrets,
     setupDone: previous?.setupDone ?? false,
     status: "pending",
-    version: previous?.version ?? "",
+    version: targetVersion(def.id, previous?.version, versions),
   };
 };
 
@@ -373,9 +397,9 @@ const comparable = (
 const describe = (
   def: ModuleDefinition,
   previous: ModuleState | undefined,
-  next: ModuleState,
-  version: string
+  next: ModuleState
 ): Action | undefined => {
+  const { version } = next;
   const action = (kind: Action["kind"], text: string): Action => ({
     kind,
     module: def.id,
@@ -405,7 +429,7 @@ const describe = (
 export const planChanges = (
   current: State,
   request: InstallRequest,
-  version: string
+  versions: Versions
 ): Plan => {
   const plan: Plan = {
     actions: [],
@@ -434,11 +458,17 @@ export const planChanges = (
     const req = request.modules[def.id];
     const previous = current.modules[def.id];
     if (req?.enabled) {
-      const next = checkModule(def, req, previous, request, (path, message) =>
-        plan.problems.push({ message, path: `${def.id}.${path}` })
+      const next = checkModule(
+        def,
+        req,
+        previous,
+        request,
+        versions,
+        (path, message) =>
+          plan.problems.push({ message, path: `${def.id}.${path}` })
       );
       plan.state.modules[def.id] = next;
-      const action = describe(def, previous, next, version);
+      const action = describe(def, previous, next);
       if (action) {
         plan.actions.push(action);
       }
