@@ -18,7 +18,6 @@ export const env = createEnv({
     BYTEPAY_URL: process.env.BYTEPAY_URL,
     DATABASE_URL: process.env.DATABASE_URL,
     DATABASE_URL_UNPOOLED: process.env.DATABASE_URL_UNPOOLED,
-    GITHUB_TOKEN: process.env.GITHUB_TOKEN,
     NEXT_PUBLIC_SENTRY_DSN: process.env.NEXT_PUBLIC_SENTRY_DSN,
     NEXT_RUNTIME: process.env.NEXT_RUNTIME,
     PAYPAL_CLIENT_ID: process.env.PAYPAL_CLIENT_ID,
@@ -40,8 +39,7 @@ export const env = createEnv({
     SMTP_USER: process.env.SMTP_USER,
     STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
     STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET,
-    UPDATE_CHECK_AGENT_REPO: process.env.UPDATE_CHECK_AGENT_REPO,
-    UPDATE_CHECK_PANEL_REPO: process.env.UPDATE_CHECK_PANEL_REPO,
+    UPDATE_CHECK_URL: process.env.UPDATE_CHECK_URL,
   },
   server: {
     ANALYZE: z.string().optional(),
@@ -58,7 +56,6 @@ export const env = createEnv({
     BYTEPAY_URL: z.string().min(1).url().optional(),
     DATABASE_URL: z.string().min(1).url().optional(),
     DATABASE_URL_UNPOOLED: z.string().min(1).url().optional(),
-    GITHUB_TOKEN: z.string().min(1).optional(),
     NEXT_RUNTIME: z.enum(["nodejs", "edge"]).optional(),
     PAYPAL_CLIENT_ID: z.string().min(1).optional(),
     PAYPAL_CLIENT_SECRET: z.string().min(1).optional(),
@@ -82,14 +79,7 @@ export const env = createEnv({
     SMTP_USER: z.string().min(1).optional(),
     STRIPE_SECRET_KEY: z.string().startsWith("sk_").optional(),
     STRIPE_WEBHOOK_SECRET: z.string().startsWith("whsec_").optional(),
-    UPDATE_CHECK_AGENT_REPO: z
-      .string()
-      .regex(/^[\w.-]+\/[\w.-]+$/u)
-      .default("NodeByteHosting/BytePanel"),
-    UPDATE_CHECK_PANEL_REPO: z
-      .string()
-      .regex(/^[\w.-]+\/[\w.-]+$/u)
-      .default("NodeByteHosting/BytePanel"),
+    UPDATE_CHECK_URL: z.string().url().optional(),
   },
 });
 

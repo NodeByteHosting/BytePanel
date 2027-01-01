@@ -1,0 +1,40 @@
+{
+    "app_key": "base64:FCz9c5imH3/aMGQd3nbdcgzqxX3n0M3XNHhgHdModF4=",
+    "encrypted": [
+        {
+            "plain": "sk_test_123",
+            "payload": "eyJpdiI6ImZHOTNPY3lDaktIKy9iaHBPVWZBWGc9PSIsInZhbHVlIjoicU42OVJycGprd0dMVE0xU2c5dDFQZz09IiwibWFjIjoiODA5NTNjYmE3MTE3NDZhMjUyYTNkNzk3MTAxZjhiNDNiMDNkYzA0YTRkNWIyNTMyYTg1YWQyYWM4ZGZkNjI1YyIsInRhZyI6IiJ9"
+        },
+        {
+            "plain": "",
+            "payload": "eyJpdiI6IklUT2lSL2E0WmgzcEt2bFpiamE3aGc9PSIsInZhbHVlIjoiRUZIN0tFME4zRWM2bEdtdFV6aGw0Zz09IiwibWFjIjoiZjZhNWRhMDVlMmRmNjBkMTUzNTk2YTYyZmEyMzE1NDI3NmVhNjlhNzNkYTM2OThiY2IxNWY3OGQ4YTU3NGNkZiIsInRhZyI6IiJ9"
+        },
+        {
+            "plain": "unicode ✓ £ €",
+            "payload": "eyJpdiI6IkhMcTVGTmpqbTZJQzE3bTgzVEJ1QlE9PSIsInZhbHVlIjoiR09QMUZlaFQwMDZINERHNTUvWjk4QmJVTUFreEJCcFo2MFJJSFI0eGpCST0iLCJtYWMiOiJkZjVlMzQzNjlhZjk5NWRkNTZlNzhmNGY5ZDNlNDg0NzkxN2NiZjQ2N2VmNWM4MTNlMmNjNjcxMzVjMjRmZGFkIiwidGFnIjoiIn0="
+        },
+        {
+            "plain": "long-secret-long-secret-long-secret-long-secret-long-secret-long-secret-long-secret-long-secret-long-secret-long-secret-long-secret-long-secret-long-secret-long-secret-long-secret-long-secret-long-secret-long-secret-long-secret-long-secret-",
+            "payload": "eyJpdiI6ImxaMDhaUWZtdktGQk9oZzkyVWkzWUE9PSIsInZhbHVlIjoiSEQxVXlWZitJc3R4SmxRVnNyd0NpcTVBZHAwRWtnT3h1TDFMNjhhOUUySEtES0M1OENHWW5yd0J6OVlnaUxwU1ErVnZzek9jYXp2Ukp3cUF1ajJqTzhORE9YQWpETjMvd1EwSndkZ2ZBNkJ4TEl6UFcvTjIvS2VraDdBeG1wcm1SaFFwL21yZEVhMEV0UUJ1ZVIwbWlyNjNsUlRMVHdkd1BaNDM2VFNXSGlLSzFnOEd4bDV3bHlIbW90cGk5S2VDUk13OXhPS3pQS3h3REhwMWlmdm85d0o4TldQcVZ1ajNXYnYrM216K3JJT0l2Q0pyK21HdnpNRzdjZ0x6QllFMkQwNzd6Y29LeHBaUDR3NDR6UmF3WW5KZUpoT2JYRFJBSVprdStjaHJNSCsydWo2bVg5eFlOSzZoVkE3V0tqUzU2Tm55eTN0citYWFFObGc0aVhFL2t3PT0iLCJtYWMiOiJmN2JmMDcwNDZlZDgzMzllYWNmYmZkNWE3NmE3MTY2NTY3ZmFmYWZjNjlmZjMyNGRiMWNmZGEyMWE1MTQyZjViIiwidGFnIjoiIn0="
+        }
+    ],
+    "passwords": [
+        {
+            "plain": "correct horse",
+            "hash": "$2y$12$DhscgUsXDDlqbOzDJzmVbezoHcPjRkfaiqJ4FsD0IheI2T99TZtJC"
+        },
+        {
+            "plain": "p@ssw0rd!",
+            "hash": "$2y$12$xdlU9v7MzNOqgZcSEXxSxOj9sYp6t4NVW2TXfIec407ey416hOiYG"
+        },
+        {
+            "plain": "ünïcödé",
+            "hash": "$2y$12$fAoj5Mi2./F9jq5zAw9px.MIYtf/1hQfBNRb2vhkFdSJxPVmLMaIO"
+        }
+    ],
+    "signed_relative": "/api/v1/client/auth/email/verify/42/3ca93ad87e0bb737e653b66ad67731e86bbc050f?expires=3370198644&signature=4713e81df4765cf7a88675d87e9b8d3ec76791e45eaea4a73ddc9adcab5128cd",
+    "session_token": {
+        "token": "abc123",
+        "hash": "6ca13d52ca70c883e0f0bb101e425a89e8624de51db2d2392593af6a84118090"
+    }
+}

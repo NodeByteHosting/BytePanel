@@ -1,0 +1,2835 @@
+[
+    {
+        "key": "general",
+        "headline": "General",
+        "fields": [
+            {
+                "name": "company_name",
+                "type": "text",
+                "label": "Company Name",
+                "default": "Paymenter"
+            },
+            {
+                "name": "timezone",
+                "type": "select",
+                "label": "Timezone",
+                "required": true,
+                "default": "UTC",
+                "options": {
+                    "sequential": true,
+                    "pairs": [
+                        [
+                            "0",
+                            "Africa/Abidjan"
+                        ],
+                        [
+                            "1",
+                            "Africa/Accra"
+                        ],
+                        [
+                            "2",
+                            "Africa/Addis_Ababa"
+                        ],
+                        [
+                            "3",
+                            "Africa/Algiers"
+                        ],
+                        [
+                            "4",
+                            "Africa/Asmara"
+                        ],
+                        [
+                            "5",
+                            "Africa/Bamako"
+                        ],
+                        [
+                            "6",
+                            "Africa/Bangui"
+                        ],
+                        [
+                            "7",
+                            "Africa/Banjul"
+                        ],
+                        [
+                            "8",
+                            "Africa/Bissau"
+                        ],
+                        [
+                            "9",
+                            "Africa/Blantyre"
+                        ],
+                        [
+                            "10",
+                            "Africa/Brazzaville"
+                        ],
+                        [
+                            "11",
+                            "Africa/Bujumbura"
+                        ],
+                        [
+                            "12",
+                            "Africa/Cairo"
+                        ],
+                        [
+                            "13",
+                            "Africa/Casablanca"
+                        ],
+                        [
+                            "14",
+                            "Africa/Ceuta"
+                        ],
+                        [
+                            "15",
+                            "Africa/Conakry"
+                        ],
+                        [
+                            "16",
+                            "Africa/Dakar"
+                        ],
+                        [
+                            "17",
+                            "Africa/Dar_es_Salaam"
+                        ],
+                        [
+                            "18",
+                            "Africa/Djibouti"
+                        ],
+                        [
+                            "19",
+                            "Africa/Douala"
+                        ],
+                        [
+                            "20",
+                            "Africa/El_Aaiun"
+                        ],
+                        [
+                            "21",
+                            "Africa/Freetown"
+                        ],
+                        [
+                            "22",
+                            "Africa/Gaborone"
+                        ],
+                        [
+                            "23",
+                            "Africa/Harare"
+                        ],
+                        [
+                            "24",
+                            "Africa/Johannesburg"
+                        ],
+                        [
+                            "25",
+                            "Africa/Juba"
+                        ],
+                        [
+                            "26",
+                            "Africa/Kampala"
+                        ],
+                        [
+                            "27",
+                            "Africa/Khartoum"
+                        ],
+                        [
+                            "28",
+                            "Africa/Kigali"
+                        ],
+                        [
+                            "29",
+                            "Africa/Kinshasa"
+                        ],
+                        [
+                            "30",
+                            "Africa/Lagos"
+                        ],
+                        [
+                            "31",
+                            "Africa/Libreville"
+                        ],
+                        [
+                            "32",
+                            "Africa/Lome"
+                        ],
+                        [
+                            "33",
+                            "Africa/Luanda"
+                        ],
+                        [
+                            "34",
+                            "Africa/Lubumbashi"
+                        ],
+                        [
+                            "35",
+                            "Africa/Lusaka"
+                        ],
+                        [
+                            "36",
+                            "Africa/Malabo"
+                        ],
+                        [
+                            "37",
+                            "Africa/Maputo"
+                        ],
+                        [
+                            "38",
+                            "Africa/Maseru"
+                        ],
+                        [
+                            "39",
+                            "Africa/Mbabane"
+                        ],
+                        [
+                            "40",
+                            "Africa/Mogadishu"
+                        ],
+                        [
+                            "41",
+                            "Africa/Monrovia"
+                        ],
+                        [
+                            "42",
+                            "Africa/Nairobi"
+                        ],
+                        [
+                            "43",
+                            "Africa/Ndjamena"
+                        ],
+                        [
+                            "44",
+                            "Africa/Niamey"
+                        ],
+                        [
+                            "45",
+                            "Africa/Nouakchott"
+                        ],
+                        [
+                            "46",
+                            "Africa/Ouagadougou"
+                        ],
+                        [
+                            "47",
+                            "Africa/Porto-Novo"
+                        ],
+                        [
+                            "48",
+                            "Africa/Sao_Tome"
+                        ],
+                        [
+                            "49",
+                            "Africa/Tripoli"
+                        ],
+                        [
+                            "50",
+                            "Africa/Tunis"
+                        ],
+                        [
+                            "51",
+                            "Africa/Windhoek"
+                        ],
+                        [
+                            "52",
+                            "America/Adak"
+                        ],
+                        [
+                            "53",
+                            "America/Anchorage"
+                        ],
+                        [
+                            "54",
+                            "America/Anguilla"
+                        ],
+                        [
+                            "55",
+                            "America/Antigua"
+                        ],
+                        [
+                            "56",
+                            "America/Araguaina"
+                        ],
+                        [
+                            "57",
+                            "America/Argentina/Buenos_Aires"
+                        ],
+                        [
+                            "58",
+                            "America/Argentina/Catamarca"
+                        ],
+                        [
+                            "59",
+                            "America/Argentina/Cordoba"
+                        ],
+                        [
+                            "60",
+                            "America/Argentina/Jujuy"
+                        ],
+                        [
+                            "61",
+                            "America/Argentina/La_Rioja"
+                        ],
+                        [
+                            "62",
+                            "America/Argentina/Mendoza"
+                        ],
+                        [
+                            "63",
+                            "America/Argentina/Rio_Gallegos"
+                        ],
+                        [
+                            "64",
+                            "America/Argentina/Salta"
+                        ],
+                        [
+                            "65",
+                            "America/Argentina/San_Juan"
+                        ],
+                        [
+                            "66",
+                            "America/Argentina/San_Luis"
+                        ],
+                        [
+                            "67",
+                            "America/Argentina/Tucuman"
+                        ],
+                        [
+                            "68",
+                            "America/Argentina/Ushuaia"
+                        ],
+                        [
+                            "69",
+                            "America/Aruba"
+                        ],
+                        [
+                            "70",
+                            "America/Asuncion"
+                        ],
+                        [
+                            "71",
+                            "America/Atikokan"
+                        ],
+                        [
+                            "72",
+                            "America/Bahia"
+                        ],
+                        [
+                            "73",
+                            "America/Bahia_Banderas"
+                        ],
+                        [
+                            "74",
+                            "America/Barbados"
+                        ],
+                        [
+                            "75",
+                            "America/Belem"
+                        ],
+                        [
+                            "76",
+                            "America/Belize"
+                        ],
+                        [
+                            "77",
+                            "America/Blanc-Sablon"
+                        ],
+                        [
+                            "78",
+                            "America/Boa_Vista"
+                        ],
+                        [
+                            "79",
+                            "America/Bogota"
+                        ],
+                        [
+                            "80",
+                            "America/Boise"
+                        ],
+                        [
+                            "81",
+                            "America/Cambridge_Bay"
+                        ],
+                        [
+                            "82",
+                            "America/Campo_Grande"
+                        ],
+                        [
+                            "83",
+                            "America/Cancun"
+                        ],
+                        [
+                            "84",
+                            "America/Caracas"
+                        ],
+                        [
+                            "85",
+                            "America/Cayenne"
+                        ],
+                        [
+                            "86",
+                            "America/Cayman"
+                        ],
+                        [
+                            "87",
+                            "America/Chicago"
+                        ],
+                        [
+                            "88",
+                            "America/Chihuahua"
+                        ],
+                        [
+                            "89",
+                            "America/Ciudad_Juarez"
+                        ],
+                        [
+                            "90",
+                            "America/Costa_Rica"
+                        ],
+                        [
+                            "91",
+                            "America/Coyhaique"
+                        ],
+                        [
+                            "92",
+                            "America/Creston"
+                        ],
+                        [
+                            "93",
+                            "America/Cuiaba"
+                        ],
+                        [
+                            "94",
+                            "America/Curacao"
+                        ],
+                        [
+                            "95",
+                            "America/Danmarkshavn"
+                        ],
+                        [
+                            "96",
+                            "America/Dawson"
+                        ],
+                        [
+                            "97",
+                            "America/Dawson_Creek"
+                        ],
+                        [
+                            "98",
+                            "America/Denver"
+                        ],
+                        [
+                            "99",
+                            "America/Detroit"
+                        ],
+                        [
+                            "100",
+                            "America/Dominica"
+                        ],
+                        [
+                            "101",
+                            "America/Edmonton"
+                        ],
+                        [
+                            "102",
+                            "America/Eirunepe"
+                        ],
+                        [
+                            "103",
+                            "America/El_Salvador"
+                        ],
+                        [
+                            "104",
+                            "America/Fort_Nelson"
+                        ],
+                        [
+                            "105",
+                            "America/Fortaleza"
+                        ],
+                        [
+                            "106",
+                            "America/Glace_Bay"
+                        ],
+                        [
+                            "107",
+                            "America/Goose_Bay"
+                        ],
+                        [
+                            "108",
+                            "America/Grand_Turk"
+                        ],
+                        [
+                            "109",
+                            "America/Grenada"
+                        ],
+                        [
+                            "110",
+                            "America/Guadeloupe"
+                        ],
+                        [
+                            "111",
+                            "America/Guatemala"
+                        ],
+                        [
+                            "112",
+                            "America/Guayaquil"
+                        ],
+                        [
+                            "113",
+                            "America/Guyana"
+                        ],
+                        [
+                            "114",
+                            "America/Halifax"
+                        ],
+                        [
+                            "115",
+                            "America/Havana"
+                        ],
+                        [
+                            "116",
+                            "America/Hermosillo"
+                        ],
+                        [
+                            "117",
+                            "America/Indiana/Indianapolis"
+                        ],
+                        [
+                            "118",
+                            "America/Indiana/Knox"
+                        ],
+                        [
+                            "119",
+                            "America/Indiana/Marengo"
+                        ],
+                        [
+                            "120",
+                            "America/Indiana/Petersburg"
+                        ],
+                        [
+                            "121",
+                            "America/Indiana/Tell_City"
+                        ],
+                        [
+                            "122",
+                            "America/Indiana/Vevay"
+                        ],
+                        [
+                            "123",
+                            "America/Indiana/Vincennes"
+                        ],
+                        [
+                            "124",
+                            "America/Indiana/Winamac"
+                        ],
+                        [
+                            "125",
+                            "America/Inuvik"
+                        ],
+                        [
+                            "126",
+                            "America/Iqaluit"
+                        ],
+                        [
+                            "127",
+                            "America/Jamaica"
+                        ],
+                        [
+                            "128",
+                            "America/Juneau"
+                        ],
+                        [
+                            "129",
+                            "America/Kentucky/Louisville"
+                        ],
+                        [
+                            "130",
+                            "America/Kentucky/Monticello"
+                        ],
+                        [
+                            "131",
+                            "America/Kralendijk"
+                        ],
+                        [
+                            "132",
+                            "America/La_Paz"
+                        ],
+                        [
+                            "133",
+                            "America/Lima"
+                        ],
+                        [
+                            "134",
+                            "America/Los_Angeles"
+                        ],
+                        [
+                            "135",
+                            "America/Lower_Princes"
+                        ],
+                        [
+                            "136",
+                            "America/Maceio"
+                        ],
+                        [
+                            "137",
+                            "America/Managua"
+                        ],
+                        [
+                            "138",
+                            "America/Manaus"
+                        ],
+                        [
+                            "139",
+                            "America/Marigot"
+                        ],
+                        [
+                            "140",
+                            "America/Martinique"
+                        ],
+                        [
+                            "141",
+                            "America/Matamoros"
+                        ],
+                        [
+                            "142",
+                            "America/Mazatlan"
+                        ],
+                        [
+                            "143",
+                            "America/Menominee"
+                        ],
+                        [
+                            "144",
+                            "America/Merida"
+                        ],
+                        [
+                            "145",
+                            "America/Metlakatla"
+                        ],
+                        [
+                            "146",
+                            "America/Mexico_City"
+                        ],
+                        [
+                            "147",
+                            "America/Miquelon"
+                        ],
+                        [
+                            "148",
+                            "America/Moncton"
+                        ],
+                        [
+                            "149",
+                            "America/Monterrey"
+                        ],
+                        [
+                            "150",
+                            "America/Montevideo"
+                        ],
+                        [
+                            "151",
+                            "America/Montserrat"
+                        ],
+                        [
+                            "152",
+                            "America/Nassau"
+                        ],
+                        [
+                            "153",
+                            "America/New_York"
+                        ],
+                        [
+                            "154",
+                            "America/Nome"
+                        ],
+                        [
+                            "155",
+                            "America/Noronha"
+                        ],
+                        [
+                            "156",
+                            "America/North_Dakota/Beulah"
+                        ],
+                        [
+                            "157",
+                            "America/North_Dakota/Center"
+                        ],
+                        [
+                            "158",
+                            "America/North_Dakota/New_Salem"
+                        ],
+                        [
+                            "159",
+                            "America/Nuuk"
+                        ],
+                        [
+                            "160",
+                            "America/Ojinaga"
+                        ],
+                        [
+                            "161",
+                            "America/Panama"
+                        ],
+                        [
+                            "162",
+                            "America/Paramaribo"
+                        ],
+                        [
+                            "163",
+                            "America/Phoenix"
+                        ],
+                        [
+                            "164",
+                            "America/Port-au-Prince"
+                        ],
+                        [
+                            "165",
+                            "America/Port_of_Spain"
+                        ],
+                        [
+                            "166",
+                            "America/Porto_Velho"
+                        ],
+                        [
+                            "167",
+                            "America/Puerto_Rico"
+                        ],
+                        [
+                            "168",
+                            "America/Punta_Arenas"
+                        ],
+                        [
+                            "169",
+                            "America/Rankin_Inlet"
+                        ],
+                        [
+                            "170",
+                            "America/Recife"
+                        ],
+                        [
+                            "171",
+                            "America/Regina"
+                        ],
+                        [
+                            "172",
+                            "America/Resolute"
+                        ],
+                        [
+                            "173",
+                            "America/Rio_Branco"
+                        ],
+                        [
+                            "174",
+                            "America/Santarem"
+                        ],
+                        [
+                            "175",
+                            "America/Santiago"
+                        ],
+                        [
+                            "176",
+                            "America/Santo_Domingo"
+                        ],
+                        [
+                            "177",
+                            "America/Sao_Paulo"
+                        ],
+                        [
+                            "178",
+                            "America/Scoresbysund"
+                        ],
+                        [
+                            "179",
+                            "America/Sitka"
+                        ],
+                        [
+                            "180",
+                            "America/St_Barthelemy"
+                        ],
+                        [
+                            "181",
+                            "America/St_Johns"
+                        ],
+                        [
+                            "182",
+                            "America/St_Kitts"
+                        ],
+                        [
+                            "183",
+                            "America/St_Lucia"
+                        ],
+                        [
+                            "184",
+                            "America/St_Thomas"
+                        ],
+                        [
+                            "185",
+                            "America/St_Vincent"
+                        ],
+                        [
+                            "186",
+                            "America/Swift_Current"
+                        ],
+                        [
+                            "187",
+                            "America/Tegucigalpa"
+                        ],
+                        [
+                            "188",
+                            "America/Thule"
+                        ],
+                        [
+                            "189",
+                            "America/Tijuana"
+                        ],
+                        [
+                            "190",
+                            "America/Toronto"
+                        ],
+                        [
+                            "191",
+                            "America/Tortola"
+                        ],
+                        [
+                            "192",
+                            "America/Vancouver"
+                        ],
+                        [
+                            "193",
+                            "America/Whitehorse"
+                        ],
+                        [
+                            "194",
+                            "America/Winnipeg"
+                        ],
+                        [
+                            "195",
+                            "America/Yakutat"
+                        ],
+                        [
+                            "196",
+                            "Antarctica/Casey"
+                        ],
+                        [
+                            "197",
+                            "Antarctica/Davis"
+                        ],
+                        [
+                            "198",
+                            "Antarctica/DumontDUrville"
+                        ],
+                        [
+                            "199",
+                            "Antarctica/Macquarie"
+                        ],
+                        [
+                            "200",
+                            "Antarctica/Mawson"
+                        ],
+                        [
+                            "201",
+                            "Antarctica/McMurdo"
+                        ],
+                        [
+                            "202",
+                            "Antarctica/Palmer"
+                        ],
+                        [
+                            "203",
+                            "Antarctica/Rothera"
+                        ],
+                        [
+                            "204",
+                            "Antarctica/Syowa"
+                        ],
+                        [
+                            "205",
+                            "Antarctica/Troll"
+                        ],
+                        [
+                            "206",
+                            "Antarctica/Vostok"
+                        ],
+                        [
+                            "207",
+                            "Arctic/Longyearbyen"
+                        ],
+                        [
+                            "208",
+                            "Asia/Aden"
+                        ],
+                        [
+                            "209",
+                            "Asia/Almaty"
+                        ],
+                        [
+                            "210",
+                            "Asia/Amman"
+                        ],
+                        [
+                            "211",
+                            "Asia/Anadyr"
+                        ],
+                        [
+                            "212",
+                            "Asia/Aqtau"
+                        ],
+                        [
+                            "213",
+                            "Asia/Aqtobe"
+                        ],
+                        [
+                            "214",
+                            "Asia/Ashgabat"
+                        ],
+                        [
+                            "215",
+                            "Asia/Atyrau"
+                        ],
+                        [
+                            "216",
+                            "Asia/Baghdad"
+                        ],
+                        [
+                            "217",
+                            "Asia/Bahrain"
+                        ],
+                        [
+                            "218",
+                            "Asia/Baku"
+                        ],
+                        [
+                            "219",
+                            "Asia/Bangkok"
+                        ],
+                        [
+                            "220",
+                            "Asia/Barnaul"
+                        ],
+                        [
+                            "221",
+                            "Asia/Beirut"
+                        ],
+                        [
+                            "222",
+                            "Asia/Bishkek"
+                        ],
+                        [
+                            "223",
+                            "Asia/Brunei"
+                        ],
+                        [
+                            "224",
+                            "Asia/Chita"
+                        ],
+                        [
+                            "225",
+                            "Asia/Colombo"
+                        ],
+                        [
+                            "226",
+                            "Asia/Damascus"
+                        ],
+                        [
+                            "227",
+                            "Asia/Dhaka"
+                        ],
+                        [
+                            "228",
+                            "Asia/Dili"
+                        ],
+                        [
+                            "229",
+                            "Asia/Dubai"
+                        ],
+                        [
+                            "230",
+                            "Asia/Dushanbe"
+                        ],
+                        [
+                            "231",
+                            "Asia/Famagusta"
+                        ],
+                        [
+                            "232",
+                            "Asia/Gaza"
+                        ],
+                        [
+                            "233",
+                            "Asia/Hebron"
+                        ],
+                        [
+                            "234",
+                            "Asia/Ho_Chi_Minh"
+                        ],
+                        [
+                            "235",
+                            "Asia/Hong_Kong"
+                        ],
+                        [
+                            "236",
+                            "Asia/Hovd"
+                        ],
+                        [
+                            "237",
+                            "Asia/Irkutsk"
+                        ],
+                        [
+                            "238",
+                            "Asia/Jakarta"
+                        ],
+                        [
+                            "239",
+                            "Asia/Jayapura"
+                        ],
+                        [
+                            "240",
+                            "Asia/Jerusalem"
+                        ],
+                        [
+                            "241",
+                            "Asia/Kabul"
+                        ],
+                        [
+                            "242",
+                            "Asia/Kamchatka"
+                        ],
+                        [
+                            "243",
+                            "Asia/Karachi"
+                        ],
+                        [
+                            "244",
+                            "Asia/Kathmandu"
+                        ],
+                        [
+                            "245",
+                            "Asia/Khandyga"
+                        ],
+                        [
+                            "246",
+                            "Asia/Kolkata"
+                        ],
+                        [
+                            "247",
+                            "Asia/Krasnoyarsk"
+                        ],
+                        [
+                            "248",
+                            "Asia/Kuala_Lumpur"
+                        ],
+                        [
+                            "249",
+                            "Asia/Kuching"
+                        ],
+                        [
+                            "250",
+                            "Asia/Kuwait"
+                        ],
+                        [
+                            "251",
+                            "Asia/Macau"
+                        ],
+                        [
+                            "252",
+                            "Asia/Magadan"
+                        ],
+                        [
+                            "253",
+                            "Asia/Makassar"
+                        ],
+                        [
+                            "254",
+                            "Asia/Manila"
+                        ],
+                        [
+                            "255",
+                            "Asia/Muscat"
+                        ],
+                        [
+                            "256",
+                            "Asia/Nicosia"
+                        ],
+                        [
+                            "257",
+                            "Asia/Novokuznetsk"
+                        ],
+                        [
+                            "258",
+                            "Asia/Novosibirsk"
+                        ],
+                        [
+                            "259",
+                            "Asia/Omsk"
+                        ],
+                        [
+                            "260",
+                            "Asia/Oral"
+                        ],
+                        [
+                            "261",
+                            "Asia/Phnom_Penh"
+                        ],
+                        [
+                            "262",
+                            "Asia/Pontianak"
+                        ],
+                        [
+                            "263",
+                            "Asia/Pyongyang"
+                        ],
+                        [
+                            "264",
+                            "Asia/Qatar"
+                        ],
+                        [
+                            "265",
+                            "Asia/Qostanay"
+                        ],
+                        [
+                            "266",
+                            "Asia/Qyzylorda"
+                        ],
+                        [
+                            "267",
+                            "Asia/Riyadh"
+                        ],
+                        [
+                            "268",
+                            "Asia/Sakhalin"
+                        ],
+                        [
+                            "269",
+                            "Asia/Samarkand"
+                        ],
+                        [
+                            "270",
+                            "Asia/Seoul"
+                        ],
+                        [
+                            "271",
+                            "Asia/Shanghai"
+                        ],
+                        [
+                            "272",
+                            "Asia/Singapore"
+                        ],
+                        [
+                            "273",
+                            "Asia/Srednekolymsk"
+                        ],
+                        [
+                            "274",
+                            "Asia/Taipei"
+                        ],
+                        [
+                            "275",
+                            "Asia/Tashkent"
+                        ],
+                        [
+                            "276",
+                            "Asia/Tbilisi"
+                        ],
+                        [
+                            "277",
+                            "Asia/Tehran"
+                        ],
+                        [
+                            "278",
+                            "Asia/Thimphu"
+                        ],
+                        [
+                            "279",
+                            "Asia/Tokyo"
+                        ],
+                        [
+                            "280",
+                            "Asia/Tomsk"
+                        ],
+                        [
+                            "281",
+                            "Asia/Ulaanbaatar"
+                        ],
+                        [
+                            "282",
+                            "Asia/Urumqi"
+                        ],
+                        [
+                            "283",
+                            "Asia/Ust-Nera"
+                        ],
+                        [
+                            "284",
+                            "Asia/Vientiane"
+                        ],
+                        [
+                            "285",
+                            "Asia/Vladivostok"
+                        ],
+                        [
+                            "286",
+                            "Asia/Yakutsk"
+                        ],
+                        [
+                            "287",
+                            "Asia/Yangon"
+                        ],
+                        [
+                            "288",
+                            "Asia/Yekaterinburg"
+                        ],
+                        [
+                            "289",
+                            "Asia/Yerevan"
+                        ],
+                        [
+                            "290",
+                            "Atlantic/Azores"
+                        ],
+                        [
+                            "291",
+                            "Atlantic/Bermuda"
+                        ],
+                        [
+                            "292",
+                            "Atlantic/Canary"
+                        ],
+                        [
+                            "293",
+                            "Atlantic/Cape_Verde"
+                        ],
+                        [
+                            "294",
+                            "Atlantic/Faroe"
+                        ],
+                        [
+                            "295",
+                            "Atlantic/Madeira"
+                        ],
+                        [
+                            "296",
+                            "Atlantic/Reykjavik"
+                        ],
+                        [
+                            "297",
+                            "Atlantic/South_Georgia"
+                        ],
+                        [
+                            "298",
+                            "Atlantic/St_Helena"
+                        ],
+                        [
+                            "299",
+                            "Atlantic/Stanley"
+                        ],
+                        [
+                            "300",
+                            "Australia/Adelaide"
+                        ],
+                        [
+                            "301",
+                            "Australia/Brisbane"
+                        ],
+                        [
+                            "302",
+                            "Australia/Broken_Hill"
+                        ],
+                        [
+                            "303",
+                            "Australia/Darwin"
+                        ],
+                        [
+                            "304",
+                            "Australia/Eucla"
+                        ],
+                        [
+                            "305",
+                            "Australia/Hobart"
+                        ],
+                        [
+                            "306",
+                            "Australia/Lindeman"
+                        ],
+                        [
+                            "307",
+                            "Australia/Lord_Howe"
+                        ],
+                        [
+                            "308",
+                            "Australia/Melbourne"
+                        ],
+                        [
+                            "309",
+                            "Australia/Perth"
+                        ],
+                        [
+                            "310",
+                            "Australia/Sydney"
+                        ],
+                        [
+                            "311",
+                            "Europe/Amsterdam"
+                        ],
+                        [
+                            "312",
+                            "Europe/Andorra"
+                        ],
+                        [
+                            "313",
+                            "Europe/Astrakhan"
+                        ],
+                        [
+                            "314",
+                            "Europe/Athens"
+                        ],
+                        [
+                            "315",
+                            "Europe/Belgrade"
+                        ],
+                        [
+                            "316",
+                            "Europe/Berlin"
+                        ],
+                        [
+                            "317",
+                            "Europe/Bratislava"
+                        ],
+                        [
+                            "318",
+                            "Europe/Brussels"
+                        ],
+                        [
+                            "319",
+                            "Europe/Bucharest"
+                        ],
+                        [
+                            "320",
+                            "Europe/Budapest"
+                        ],
+                        [
+                            "321",
+                            "Europe/Busingen"
+                        ],
+                        [
+                            "322",
+                            "Europe/Chisinau"
+                        ],
+                        [
+                            "323",
+                            "Europe/Copenhagen"
+                        ],
+                        [
+                            "324",
+                            "Europe/Dublin"
+                        ],
+                        [
+                            "325",
+                            "Europe/Gibraltar"
+                        ],
+                        [
+                            "326",
+                            "Europe/Guernsey"
+                        ],
+                        [
+                            "327",
+                            "Europe/Helsinki"
+                        ],
+                        [
+                            "328",
+                            "Europe/Isle_of_Man"
+                        ],
+                        [
+                            "329",
+                            "Europe/Istanbul"
+                        ],
+                        [
+                            "330",
+                            "Europe/Jersey"
+                        ],
+                        [
+                            "331",
+                            "Europe/Kaliningrad"
+                        ],
+                        [
+                            "332",
+                            "Europe/Kirov"
+                        ],
+                        [
+                            "333",
+                            "Europe/Kyiv"
+                        ],
+                        [
+                            "334",
+                            "Europe/Lisbon"
+                        ],
+                        [
+                            "335",
+                            "Europe/Ljubljana"
+                        ],
+                        [
+                            "336",
+                            "Europe/London"
+                        ],
+                        [
+                            "337",
+                            "Europe/Luxembourg"
+                        ],
+                        [
+                            "338",
+                            "Europe/Madrid"
+                        ],
+                        [
+                            "339",
+                            "Europe/Malta"
+                        ],
+                        [
+                            "340",
+                            "Europe/Mariehamn"
+                        ],
+                        [
+                            "341",
+                            "Europe/Minsk"
+                        ],
+                        [
+                            "342",
+                            "Europe/Monaco"
+                        ],
+                        [
+                            "343",
+                            "Europe/Moscow"
+                        ],
+                        [
+                            "344",
+                            "Europe/Oslo"
+                        ],
+                        [
+                            "345",
+                            "Europe/Paris"
+                        ],
+                        [
+                            "346",
+                            "Europe/Podgorica"
+                        ],
+                        [
+                            "347",
+                            "Europe/Prague"
+                        ],
+                        [
+                            "348",
+                            "Europe/Riga"
+                        ],
+                        [
+                            "349",
+                            "Europe/Rome"
+                        ],
+                        [
+                            "350",
+                            "Europe/Samara"
+                        ],
+                        [
+                            "351",
+                            "Europe/San_Marino"
+                        ],
+                        [
+                            "352",
+                            "Europe/Sarajevo"
+                        ],
+                        [
+                            "353",
+                            "Europe/Saratov"
+                        ],
+                        [
+                            "354",
+                            "Europe/Simferopol"
+                        ],
+                        [
+                            "355",
+                            "Europe/Skopje"
+                        ],
+                        [
+                            "356",
+                            "Europe/Sofia"
+                        ],
+                        [
+                            "357",
+                            "Europe/Stockholm"
+                        ],
+                        [
+                            "358",
+                            "Europe/Tallinn"
+                        ],
+                        [
+                            "359",
+                            "Europe/Tirane"
+                        ],
+                        [
+                            "360",
+                            "Europe/Ulyanovsk"
+                        ],
+                        [
+                            "361",
+                            "Europe/Vaduz"
+                        ],
+                        [
+                            "362",
+                            "Europe/Vatican"
+                        ],
+                        [
+                            "363",
+                            "Europe/Vienna"
+                        ],
+                        [
+                            "364",
+                            "Europe/Vilnius"
+                        ],
+                        [
+                            "365",
+                            "Europe/Volgograd"
+                        ],
+                        [
+                            "366",
+                            "Europe/Warsaw"
+                        ],
+                        [
+                            "367",
+                            "Europe/Zagreb"
+                        ],
+                        [
+                            "368",
+                            "Europe/Zurich"
+                        ],
+                        [
+                            "369",
+                            "Indian/Antananarivo"
+                        ],
+                        [
+                            "370",
+                            "Indian/Chagos"
+                        ],
+                        [
+                            "371",
+                            "Indian/Christmas"
+                        ],
+                        [
+                            "372",
+                            "Indian/Cocos"
+                        ],
+                        [
+                            "373",
+                            "Indian/Comoro"
+                        ],
+                        [
+                            "374",
+                            "Indian/Kerguelen"
+                        ],
+                        [
+                            "375",
+                            "Indian/Mahe"
+                        ],
+                        [
+                            "376",
+                            "Indian/Maldives"
+                        ],
+                        [
+                            "377",
+                            "Indian/Mauritius"
+                        ],
+                        [
+                            "378",
+                            "Indian/Mayotte"
+                        ],
+                        [
+                            "379",
+                            "Indian/Reunion"
+                        ],
+                        [
+                            "380",
+                            "Pacific/Apia"
+                        ],
+                        [
+                            "381",
+                            "Pacific/Auckland"
+                        ],
+                        [
+                            "382",
+                            "Pacific/Bougainville"
+                        ],
+                        [
+                            "383",
+                            "Pacific/Chatham"
+                        ],
+                        [
+                            "384",
+                            "Pacific/Chuuk"
+                        ],
+                        [
+                            "385",
+                            "Pacific/Easter"
+                        ],
+                        [
+                            "386",
+                            "Pacific/Efate"
+                        ],
+                        [
+                            "387",
+                            "Pacific/Fakaofo"
+                        ],
+                        [
+                            "388",
+                            "Pacific/Fiji"
+                        ],
+                        [
+                            "389",
+                            "Pacific/Funafuti"
+                        ],
+                        [
+                            "390",
+                            "Pacific/Galapagos"
+                        ],
+                        [
+                            "391",
+                            "Pacific/Gambier"
+                        ],
+                        [
+                            "392",
+                            "Pacific/Guadalcanal"
+                        ],
+                        [
+                            "393",
+                            "Pacific/Guam"
+                        ],
+                        [
+                            "394",
+                            "Pacific/Honolulu"
+                        ],
+                        [
+                            "395",
+                            "Pacific/Kanton"
+                        ],
+                        [
+                            "396",
+                            "Pacific/Kiritimati"
+                        ],
+                        [
+                            "397",
+                            "Pacific/Kosrae"
+                        ],
+                        [
+                            "398",
+                            "Pacific/Kwajalein"
+                        ],
+                        [
+                            "399",
+                            "Pacific/Majuro"
+                        ],
+                        [
+                            "400",
+                            "Pacific/Marquesas"
+                        ],
+                        [
+                            "401",
+                            "Pacific/Midway"
+                        ],
+                        [
+                            "402",
+                            "Pacific/Nauru"
+                        ],
+                        [
+                            "403",
+                            "Pacific/Niue"
+                        ],
+                        [
+                            "404",
+                            "Pacific/Norfolk"
+                        ],
+                        [
+                            "405",
+                            "Pacific/Noumea"
+                        ],
+                        [
+                            "406",
+                            "Pacific/Pago_Pago"
+                        ],
+                        [
+                            "407",
+                            "Pacific/Palau"
+                        ],
+                        [
+                            "408",
+                            "Pacific/Pitcairn"
+                        ],
+                        [
+                            "409",
+                            "Pacific/Pohnpei"
+                        ],
+                        [
+                            "410",
+                            "Pacific/Port_Moresby"
+                        ],
+                        [
+                            "411",
+                            "Pacific/Rarotonga"
+                        ],
+                        [
+                            "412",
+                            "Pacific/Saipan"
+                        ],
+                        [
+                            "413",
+                            "Pacific/Tahiti"
+                        ],
+                        [
+                            "414",
+                            "Pacific/Tarawa"
+                        ],
+                        [
+                            "415",
+                            "Pacific/Tongatapu"
+                        ],
+                        [
+                            "416",
+                            "Pacific/Wake"
+                        ],
+                        [
+                            "417",
+                            "Pacific/Wallis"
+                        ],
+                        [
+                            "418",
+                            "UTC"
+                        ]
+                    ]
+                }
+            },
+            {
+                "name": "app_language",
+                "type": "select",
+                "label": "Default Language",
+                "required": true,
+                "default": "en",
+                "options": {
+                    "sequential": true,
+                    "pairs": [
+                        [
+                            "0",
+                            "ar"
+                        ],
+                        [
+                            "1",
+                            "bn"
+                        ],
+                        [
+                            "2",
+                            "da"
+                        ],
+                        [
+                            "3",
+                            "de"
+                        ],
+                        [
+                            "4",
+                            "en"
+                        ],
+                        [
+                            "5",
+                            "es"
+                        ],
+                        [
+                            "6",
+                            "fi"
+                        ],
+                        [
+                            "7",
+                            "fr"
+                        ],
+                        [
+                            "8",
+                            "he"
+                        ],
+                        [
+                            "9",
+                            "hi"
+                        ],
+                        [
+                            "10",
+                            "hu"
+                        ],
+                        [
+                            "11",
+                            "id"
+                        ],
+                        [
+                            "12",
+                            "it"
+                        ],
+                        [
+                            "13",
+                            "ko"
+                        ],
+                        [
+                            "14",
+                            "lv"
+                        ],
+                        [
+                            "15",
+                            "nl"
+                        ],
+                        [
+                            "16",
+                            "no"
+                        ],
+                        [
+                            "17",
+                            "pl"
+                        ],
+                        [
+                            "18",
+                            "pt"
+                        ],
+                        [
+                            "19",
+                            "sr"
+                        ],
+                        [
+                            "20",
+                            "sv"
+                        ],
+                        [
+                            "21",
+                            "tr"
+                        ],
+                        [
+                            "22",
+                            "uk"
+                        ],
+                        [
+                            "23",
+                            "zh"
+                        ]
+                    ]
+                },
+                "validation": "in:ar,bn,da,de,en,es,fi,fr,he,hi,hu,id,it,ko,lv,nl,no,pl,pt,sr,sv,tr,uk,zh"
+            },
+            {
+                "name": "allowed_languages",
+                "type": "select",
+                "label": "Allowed Languages",
+                "database_type": "array",
+                "multiple": true,
+                "required": true,
+                "default": [
+                    "ar",
+                    "bn",
+                    "da",
+                    "de",
+                    "en",
+                    "es",
+                    "fi",
+                    "fr",
+                    "he",
+                    "hi",
+                    "hu",
+                    "id",
+                    "it",
+                    "ko",
+                    "lv",
+                    "nl",
+                    "no",
+                    "pl",
+                    "pt",
+                    "sr",
+                    "sv",
+                    "tr",
+                    "uk",
+                    "zh"
+                ],
+                "options": {
+                    "sequential": false,
+                    "pairs": [
+                        [
+                            "ar",
+                            "AR"
+                        ],
+                        [
+                            "bn",
+                            "BN"
+                        ],
+                        [
+                            "da",
+                            "DA"
+                        ],
+                        [
+                            "de",
+                            "DE"
+                        ],
+                        [
+                            "en",
+                            "EN"
+                        ],
+                        [
+                            "es",
+                            "ES"
+                        ],
+                        [
+                            "fi",
+                            "FI"
+                        ],
+                        [
+                            "fr",
+                            "FR"
+                        ],
+                        [
+                            "he",
+                            "HE"
+                        ],
+                        [
+                            "hi",
+                            "HI"
+                        ],
+                        [
+                            "hu",
+                            "HU"
+                        ],
+                        [
+                            "id",
+                            "ID"
+                        ],
+                        [
+                            "it",
+                            "IT"
+                        ],
+                        [
+                            "ko",
+                            "KO"
+                        ],
+                        [
+                            "lv",
+                            "LV"
+                        ],
+                        [
+                            "nl",
+                            "NL"
+                        ],
+                        [
+                            "no",
+                            "NO"
+                        ],
+                        [
+                            "pl",
+                            "PL"
+                        ],
+                        [
+                            "pt",
+                            "PT"
+                        ],
+                        [
+                            "sr",
+                            "SR"
+                        ],
+                        [
+                            "sv",
+                            "SV"
+                        ],
+                        [
+                            "tr",
+                            "TR"
+                        ],
+                        [
+                            "uk",
+                            "UK"
+                        ],
+                        [
+                            "zh",
+                            "ZH"
+                        ]
+                    ]
+                }
+            },
+            {
+                "name": "app_url",
+                "type": "text",
+                "label": "App URL",
+                "required": true,
+                "default": "http://localhost",
+                "validation": "url"
+            },
+            {
+                "name": "logo",
+                "type": "file",
+                "label": "Logo (Light Mode)",
+                "description": "Upload a logo to be displayed on light backgrounds.",
+                "required": false
+            },
+            {
+                "name": "logo_dark",
+                "type": "file",
+                "label": "Logo (Dark Mode)",
+                "description": "Upload a logo to be displayed on dark backgrounds.",
+                "required": false
+            },
+            {
+                "name": "favicon",
+                "type": "file",
+                "label": "Favicon",
+                "description": "Upload a .ico, .png, or .svg file to be used as the browser icon.",
+                "required": false
+            },
+            {
+                "name": "logo_cdn_url",
+                "type": "text",
+                "label": "Logo URL (Light Mode)",
+                "description": "External or CDN URL for the light mode logo. Overrides the uploaded file when set.",
+                "required": false,
+                "validation": "nullable|url"
+            },
+            {
+                "name": "logo_dark_cdn_url",
+                "type": "text",
+                "label": "Logo URL (Dark Mode)",
+                "description": "External or CDN URL for the dark mode logo. Overrides the uploaded file when set.",
+                "required": false,
+                "validation": "nullable|url"
+            },
+            {
+                "name": "favicon_cdn_url",
+                "type": "text",
+                "label": "Favicon URL",
+                "description": "External or CDN URL for the favicon. Overrides the uploaded file when set.",
+                "required": false,
+                "validation": "nullable|url"
+            },
+            {
+                "name": "system_email_address",
+                "type": "email",
+                "label": "System Email Address",
+                "description": "The email address used for system emails, such as CronJob failures, updates, etc.",
+                "required": true
+            },
+            {
+                "name": "tos",
+                "type": "text",
+                "label": "Terms of Service",
+                "description": "URL to your terms of service. Leave blank to disable.",
+                "required": false
+            }
+        ]
+    },
+    {
+        "key": "security",
+        "headline": "Security",
+        "fields": [
+            {
+                "name": "captcha",
+                "type": "select",
+                "label": "Captcha",
+                "live": true,
+                "default": "disabled",
+                "options": {
+                    "sequential": false,
+                    "pairs": [
+                        [
+                            "disabled",
+                            "Disabled"
+                        ],
+                        [
+                            "recaptcha-v2",
+                            "Google reCAPTCHA v2"
+                        ],
+                        [
+                            "recaptcha-v3",
+                            "Google reCAPTCHA v3"
+                        ],
+                        [
+                            "turnstile",
+                            "Cloudflare Turnstile"
+                        ],
+                        [
+                            "hcaptcha",
+                            "hCaptcha"
+                        ]
+                    ]
+                }
+            },
+            {
+                "name": "captcha_site_key",
+                "type": "text",
+                "label": "Captcha Site Key",
+                "required": {
+                    "closure": true
+                }
+            },
+            {
+                "name": "captcha_secret",
+                "type": "text",
+                "label": "Captcha Secret",
+                "required": {
+                    "closure": true
+                }
+            },
+            {
+                "name": "trusted_proxies",
+                "type": "tags",
+                "label": "Trusted Proxies",
+                "placeholder": "IP Addresses or CIDR (e.g. 1.1.1.1/32 or 2606:4700:4700::1111)",
+                "database_type": "array"
+            },
+            {
+                "name": "session_validation",
+                "type": "select",
+                "label": "Session Validation",
+                "default": "none",
+                "options": {
+                    "sequential": false,
+                    "pairs": [
+                        [
+                            "none",
+                            "None"
+                        ],
+                        [
+                            "ip_admin",
+                            "Lock session to IP address (Admin)"
+                        ],
+                        [
+                            "ip_client",
+                            "Lock session to IP address (Client)"
+                        ],
+                        [
+                            "ip_both",
+                            "Lock session to IP address (Admin & Client)"
+                        ],
+                        [
+                            "user_agent_admin",
+                            "Lock session to User Agent (Admin)"
+                        ],
+                        [
+                            "user_agent_client",
+                            "Lock session to User Agent (Client)"
+                        ],
+                        [
+                            "user_agent",
+                            "Lock session to User Agent (Admin & Client)"
+                        ],
+                        [
+                            "ip_user_agent_admin",
+                            "Lock session to IP address and User Agent (Admin)"
+                        ],
+                        [
+                            "ip_user_agent_client",
+                            "Lock session to IP address and User Agent (Client)"
+                        ],
+                        [
+                            "ip_user_agent_both",
+                            "Lock session to IP address and User Agent (Admin & Client)"
+                        ]
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "key": "social-login",
+        "headline": "Social Login",
+        "fields": [
+            {
+                "name": "oauth_google",
+                "type": "checkbox",
+                "label": "Google Enabled",
+                "description": "<a href=\"https://paymenter.org/docs/guides/OAuth#google\" target=\"_blank\">Documentation</a>",
+                "database_type": "boolean",
+                "required": false,
+                "default": false
+            },
+            {
+                "name": "oauth_google_client_id",
+                "type": "text",
+                "label": "Google Client ID",
+                "required": false
+            },
+            {
+                "name": "oauth_google_client_secret",
+                "type": "text",
+                "label": "Google Client Secret",
+                "required": false
+            },
+            {
+                "name": "oauth_github",
+                "type": "checkbox",
+                "label": "GitHub Enabled",
+                "description": "<a href=\"https://paymenter.org/docs/guides/OAuth#github\" target=\"_blank\">Documentation</a>",
+                "database_type": "boolean",
+                "required": false,
+                "default": false
+            },
+            {
+                "name": "oauth_github_client_id",
+                "type": "text",
+                "label": "Github Client ID",
+                "required": false
+            },
+            {
+                "name": "oauth_github_client_secret",
+                "type": "text",
+                "label": "Github Client Secret",
+                "required": false
+            },
+            {
+                "name": "oauth_discord",
+                "type": "checkbox",
+                "label": "Discord Enabled",
+                "description": "<a href=\"https://paymenter.org/docs/guides/OAuth#discord\" target=\"_blank\">Documentation</a>",
+                "database_type": "boolean",
+                "required": false,
+                "default": false
+            },
+            {
+                "name": "oauth_discord_client_id",
+                "type": "text",
+                "label": "Discord Client ID",
+                "required": false
+            },
+            {
+                "name": "oauth_discord_client_secret",
+                "type": "text",
+                "label": "Discord Client Secret",
+                "required": false
+            }
+        ]
+    },
+    {
+        "key": "tax",
+        "headline": "Tax",
+        "fields": [
+            {
+                "name": "tax_enabled",
+                "type": "checkbox",
+                "label": "Tax Enabled",
+                "database_type": "boolean",
+                "default": false
+            },
+            {
+                "name": "tax_type",
+                "type": "select",
+                "label": "Tax Type",
+                "default": "inclusive",
+                "options": {
+                    "sequential": false,
+                    "pairs": [
+                        [
+                            "inclusive",
+                            "Inclusive (Price includes tax)"
+                        ],
+                        [
+                            "exclusive",
+                            "Exclusive (Price does not include tax)"
+                        ]
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "key": "mail",
+        "headline": "Mail",
+        "fields": [
+            {
+                "name": "mail_disable",
+                "type": "checkbox",
+                "label": "Disable Mail",
+                "database_type": "boolean",
+                "live": true,
+                "default": true
+            },
+            {
+                "name": "mail_must_verify",
+                "type": "checkbox",
+                "label": "Users must verify email before buying",
+                "database_type": "boolean",
+                "default": false
+            },
+            {
+                "name": "mail_host",
+                "type": "text",
+                "label": "Mail Host",
+                "required": {
+                    "closure": true
+                }
+            },
+            {
+                "name": "mail_port",
+                "type": "text",
+                "label": "Mail Port",
+                "required": {
+                    "closure": true
+                }
+            },
+            {
+                "name": "mail_username",
+                "type": "text",
+                "label": "Mail Username",
+                "required": {
+                    "closure": true
+                }
+            },
+            {
+                "name": "mail_password",
+                "type": "password",
+                "label": "Mail Password",
+                "encrypted": true,
+                "required": {
+                    "closure": true
+                }
+            },
+            {
+                "name": "mail_encryption",
+                "type": "select",
+                "label": "Mail Encryption",
+                "required": false,
+                "default": "tls",
+                "options": {
+                    "sequential": false,
+                    "pairs": [
+                        [
+                            "tls",
+                            "TLS"
+                        ],
+                        [
+                            "ssl",
+                            "SSL"
+                        ],
+                        [
+                            "",
+                            "None"
+                        ]
+                    ]
+                }
+            },
+            {
+                "name": "mail_from_address",
+                "type": "email",
+                "label": "Mail From Address",
+                "required": {
+                    "closure": true
+                }
+            },
+            {
+                "name": "mail_from_name",
+                "type": "text",
+                "label": "Mail From Name",
+                "required": {
+                    "closure": true
+                }
+            },
+            {
+                "name": "mail_header",
+                "type": "markdown",
+                "label": "Header",
+                "required": {
+                    "closure": true
+                },
+                "default": ""
+            },
+            {
+                "name": "mail_footer",
+                "type": "markdown",
+                "label": "Footer",
+                "required": {
+                    "closure": true
+                },
+                "default": ""
+            },
+            {
+                "name": "mail_css",
+                "type": "markdown",
+                "label": "Mail CSS",
+                "required": {
+                    "closure": true
+                },
+                "default": ""
+            }
+        ]
+    },
+    {
+        "key": "tickets",
+        "headline": "Tickets",
+        "fields": [
+            {
+                "name": "tickets_disabled",
+                "type": "checkbox",
+                "label": "Disable Tickets",
+                "description": "Disable the ticket system. This will disable all client side ticket functionality, including the ability to create new tickets and view existing tickets.",
+                "database_type": "boolean",
+                "default": false
+            },
+            {
+                "name": "ticket_departments",
+                "type": "tags",
+                "label": "Ticket Departments",
+                "database_type": "array",
+                "required": true,
+                "default": [
+                    "Support",
+                    "Sales"
+                ]
+            },
+            {
+                "name": "ticket_client_closing_disabled",
+                "type": "checkbox",
+                "label": "Disallow clients from closing tickets",
+                "database_type": "boolean",
+                "default": false
+            },
+            {
+                "name": "ticket_mail_piping",
+                "type": "checkbox",
+                "label": "Email Piping",
+                "database_type": "boolean",
+                "live": true,
+                "default": false
+            },
+            {
+                "name": "ticket_mail_host",
+                "type": "text",
+                "label": "Email Host",
+                "required": {
+                    "closure": true
+                }
+            },
+            {
+                "name": "ticket_mail_port",
+                "type": "number",
+                "label": "Email Port",
+                "required": {
+                    "closure": true
+                },
+                "default": 993
+            },
+            {
+                "name": "ticket_mail_email",
+                "type": "email",
+                "label": "Email Address",
+                "required": {
+                    "closure": true
+                }
+            },
+            {
+                "name": "ticket_mail_password",
+                "type": "password",
+                "label": "Email Password",
+                "encrypted": true,
+                "required": {
+                    "closure": true
+                }
+            }
+        ]
+    },
+    {
+        "key": "cronjob",
+        "headline": "Cronjob",
+        "fields": [
+            {
+                "name": "cronjob_time",
+                "type": "time",
+                "label": "Cron Job Time",
+                "description": "Time the cron job should run daily.",
+                "required": true,
+                "default": "00:00"
+            },
+            {
+                "name": "cronjob_invoice",
+                "type": "number",
+                "label": "Send invoice if due date is x days away",
+                "required": true,
+                "default": 7
+            },
+            {
+                "name": "cronjob_invoice_reminder",
+                "type": "number",
+                "label": "Send invoice reminder if due date is x days away",
+                "required": true,
+                "default": 3
+            },
+            {
+                "name": "cronjob_order_cancel",
+                "type": "number",
+                "label": "Cancel order if pending for x days",
+                "required": true,
+                "default": 7
+            },
+            {
+                "name": "cronjob_order_suspend",
+                "type": "number",
+                "label": "Suspend server if invoice is x days overdue",
+                "required": true,
+                "default": 2
+            },
+            {
+                "name": "cronjob_order_terminate",
+                "type": "number",
+                "label": "Delete server if invoice is x days overdue (also cancels the invoice)",
+                "required": true,
+                "default": 14
+            },
+            {
+                "name": "cronjob_delete_email_logs",
+                "type": "number",
+                "label": "Delete email logs older than x days",
+                "required": true,
+                "default": 90
+            },
+            {
+                "name": "cronjob_close_ticket",
+                "type": "number",
+                "label": "Close tickets if no response for x days",
+                "required": true,
+                "default": 7
+            }
+        ]
+    },
+    {
+        "key": "credits",
+        "headline": "Credits",
+        "fields": [
+            {
+                "name": "credits_enabled",
+                "type": "checkbox",
+                "label": "Credits Enabled",
+                "database_type": "boolean",
+                "default": false
+            },
+            {
+                "name": "credits_minimum_deposit",
+                "type": "number",
+                "label": "Minimum Deposit",
+                "required": true,
+                "default": 5
+            },
+            {
+                "name": "credits_maximum_deposit",
+                "type": "number",
+                "label": "Maximum Deposit",
+                "required": true,
+                "default": 100
+            },
+            {
+                "name": "credits_maximum_credit",
+                "type": "number",
+                "label": "Maximum Credit",
+                "required": true,
+                "default": 300
+            },
+            {
+                "name": "credits_auto_use",
+                "type": "checkbox",
+                "label": "Automatically use credits",
+                "description": "Automatically pay recurring invoices using available credits. (only pays if credits is more or equal to invoice amount)",
+                "database_type": "boolean",
+                "default": true
+            },
+            {
+                "name": "credits_on_downgrade",
+                "type": "checkbox",
+                "label": "Enable credits on service downgrade",
+                "description": "Enable giving back credits to users when they downgrade their service. The credits given back will be the prorated difference between the old and new service based on the remaining time in the billing cycle.",
+                "database_type": "boolean",
+                "default": true
+            }
+        ]
+    },
+    {
+        "key": "theme",
+        "headline": "Theme",
+        "fields": [
+            {
+                "name": "theme",
+                "type": "select",
+                "label": "Theme",
+                "required": true,
+                "default": "default",
+                "options": {
+                    "sequential": true,
+                    "pairs": [
+                        [
+                            "0",
+                            "default"
+                        ],
+                        [
+                            "1",
+                            "luna"
+                        ]
+                    ]
+                },
+                "validation": "in:default,luna"
+            },
+            {
+                "name": "theme_default_direct_checkout",
+                "type": "checkbox",
+                "label": "Direct Checkout",
+                "description": "Don't show the product overview page, go directly to the checkout page",
+                "database_type": "boolean",
+                "default": false
+            },
+            {
+                "name": "theme_default_small_images",
+                "type": "checkbox",
+                "label": "Small Images",
+                "description": "Show small images in the product overview page",
+                "database_type": "boolean",
+                "default": false
+            },
+            {
+                "name": "theme_default_show_category_description",
+                "type": "checkbox",
+                "label": "Show Category Description",
+                "description": "Show the category description in the product overview page/homepage",
+                "database_type": "boolean",
+                "default": true
+            },
+            {
+                "name": "theme_default_logo_display",
+                "type": "select",
+                "label": "Logo display",
+                "default": "logo-and-name",
+                "options": {
+                    "sequential": false,
+                    "pairs": [
+                        [
+                            "logo-only",
+                            "Logo only"
+                        ],
+                        [
+                            "logo-and-name",
+                            "Logo and Name"
+                        ]
+                    ]
+                }
+            },
+            {
+                "name": "theme_default_home_page_text",
+                "type": "markdown",
+                "label": "Home Page Text",
+                "default": "Welcome to Paymenter!"
+            },
+            {
+                "name": "theme_default_primary",
+                "type": "color",
+                "label": "Primary - Brand Color (Light)",
+                "default": "hsl(229, 100%, 64%)"
+            },
+            {
+                "name": "theme_default_secondary",
+                "type": "color",
+                "label": "Secondary - Brand Color (Light)",
+                "default": "hsl(237, 33%, 60%)"
+            },
+            {
+                "name": "theme_default_neutral",
+                "type": "color",
+                "label": "Borders, Accents... (Light)",
+                "default": "hsl(220, 25%, 85%)"
+            },
+            {
+                "name": "theme_default_base",
+                "type": "color",
+                "label": "Base - Text Color (Light)",
+                "default": "hsl(0, 0%, 0%)"
+            },
+            {
+                "name": "theme_default_muted",
+                "type": "color",
+                "label": "Muted - Text Color (Light)",
+                "default": "hsl(220, 0%, 53%)"
+            },
+            {
+                "name": "theme_default_inverted",
+                "type": "color",
+                "label": "Inverted - Text Color (Light)",
+                "default": "hsl(100, 100%, 100%)"
+            },
+            {
+                "name": "theme_default_background",
+                "type": "color",
+                "label": "Background - Color (Light)",
+                "default": "hsl(100, 100%, 100%)"
+            },
+            {
+                "name": "theme_default_background-secondary",
+                "type": "color",
+                "label": "Background - Secondary Color (Light)",
+                "default": "hsl(0, 0%, 97%)"
+            },
+            {
+                "name": "theme_default_dark-primary",
+                "type": "color",
+                "label": "Primary - Brand Color (Dark)",
+                "default": "hsl(229, 100%, 64%)"
+            },
+            {
+                "name": "theme_default_dark-secondary",
+                "type": "color",
+                "label": "Secondary - Brand Color (Dark)",
+                "default": "hsl(237, 33%, 60%)"
+            },
+            {
+                "name": "theme_default_dark-neutral",
+                "type": "color",
+                "label": "Borders, Accents... (Dark)",
+                "default": "hsl(0, 0%, 17%)"
+            },
+            {
+                "name": "theme_default_dark-base",
+                "type": "color",
+                "label": "Base - Text Color (Dark)",
+                "default": "hsl(100, 100%, 100%)"
+            },
+            {
+                "name": "theme_default_dark-muted",
+                "type": "color",
+                "label": "Muted - Text Color (Dark)",
+                "default": "hsl(0, 0%, 40%)"
+            },
+            {
+                "name": "theme_default_dark-inverted",
+                "type": "color",
+                "label": "Inverted - Text Color (Dark)",
+                "default": "hsl(220, 14%, 60%)"
+            },
+            {
+                "name": "theme_default_dark-background",
+                "type": "color",
+                "label": "Background - Color (Dark)",
+                "default": "hsl(240, 18%, 9%)"
+            },
+            {
+                "name": "theme_default_dark-background-secondary",
+                "type": "color",
+                "label": "Background - Secondary Color (Dark)",
+                "default": "hsl(240, 13%, 11%)"
+            }
+        ]
+    },
+    {
+        "key": "invoices",
+        "headline": "Invoices",
+        "fields": [
+            {
+                "name": "bill_to_text",
+                "type": "textarea",
+                "label": "Bill To Text",
+                "default": ""
+            },
+            {
+                "name": "invoice_number",
+                "type": "number",
+                "label": "Invoice Number",
+                "description": "The next invoice number to use. This will be incremented automatically.",
+                "required": false,
+                "default": 1
+            },
+            {
+                "name": "invoice_number_padding",
+                "type": "number",
+                "label": "Invoice Number Padding",
+                "description": "Number of digits to use for invoice numbers. Example: 0001, 0002, etc.",
+                "required": false,
+                "default": 1
+            },
+            {
+                "name": "invoice_number_format",
+                "type": "text",
+                "label": "Invoice number format",
+                "description": "Format to use for invoice numbers. Use {number} to insert the zero padded number and use {year}, {month} and {day} placeholders to insert the current date. Example: INV-{year}-{month}-{day}-{number} or INV-{year}{number}. It must at least contain {number}.",
+                "required": false,
+                "default": "INV-{number}",
+                "validation": "regex:/{number}/"
+            },
+            {
+                "name": "invoice_proforma",
+                "type": "checkbox",
+                "label": "Proforma Invoices",
+                "description": "Proforma invoices will not be assigned an official invoice number until payment is received and will be marked as \"Proforma\".",
+                "database_type": "boolean",
+                "default": false
+            },
+            {
+                "name": "invoice_snapshot",
+                "type": "checkbox",
+                "label": "Invoice Snapshot",
+                "description": "Save a snapshot of important data (name, address, etc.) on the invoice when it is paid. This ensures that if someone changes their details later, old invoices will still have the correct information.",
+                "database_type": "boolean",
+                "default": true
+            }
+        ]
+    },
+    {
+        "key": "other",
+        "headline": "Other",
+        "fields": [
+            {
+                "name": "gravatar_default",
+                "type": "select",
+                "label": "Gravatar Default",
+                "description": "Default image to use when a user does not have a Gravatar. ",
+                "default": "wavatar",
+                "options": {
+                    "sequential": false,
+                    "pairs": [
+                        [
+                            "mp",
+                            "Mystery Person"
+                        ],
+                        [
+                            "identicon",
+                            "Identicon"
+                        ],
+                        [
+                            "monsterid",
+                            "Monster"
+                        ],
+                        [
+                            "wavatar",
+                            "Wavatar"
+                        ],
+                        [
+                            "retro",
+                            "Retro"
+                        ],
+                        [
+                            "robohash",
+                            "Robohash"
+                        ]
+                    ]
+                }
+            },
+            {
+                "name": "default_currency",
+                "type": "select",
+                "label": "Default Currency",
+                "required": true,
+                "default": "USD",
+                "options": {
+                    "currencies": true
+                }
+            },
+            {
+                "name": "registration_disabled",
+                "type": "checkbox",
+                "label": "Disable User Registration",
+                "description": "Only allow existing users to log in. This will hide the registration page and prevent new users from signing up.",
+                "database_type": "boolean",
+                "default": false
+            },
+            {
+                "name": "pagination",
+                "type": "number",
+                "label": "Pagination",
+                "description": "Number of items to show per page",
+                "required": true,
+                "default": 10
+            },
+            {
+                "name": "debug",
+                "type": "checkbox",
+                "label": "Debug Mode",
+                "description": "Enable debug mode to log HTTP requests and errors",
+                "database_type": "boolean",
+                "default": false
+            }
+        ]
+    }
+]

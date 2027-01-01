@@ -1,0 +1,50 @@
+[
+    {
+        "out": "Hello Ada &lt;Lovelace&gt; &amp; &#039;co&#039;!"
+    },
+    {
+        "out": "<b>bold</b> vs &lt;b&gt;bold&lt;/b&gt;"
+    },
+    {
+        "error": "Illuminate\\View\\ViewException: syntax error, unexpected end of file, expecting \"elseif\" or \"else\" or \"endif\" (View: D:\\@nodebyte-host\\nodebyte-billing\\storage\\framework\\views\\90b5555eda2dd968f699eab1309bd439.blade.php)"
+    },
+    {
+        "error": "Illuminate\\View\\ViewException: syntax error, unexpected end of file, expecting \"elseif\" or \"else\" or \"endif\" (View: D:\\@nodebyte-host\\nodebyte-billing\\storage\\framework\\views\\90b5555eda2dd968f699eab1309bd439.blade.php)"
+    },
+    {
+        "out": "Customer reply"
+    },
+    {
+        "out": "fallback|none"
+    },
+    {
+        "out": "."
+    },
+    {
+        "out": "Reason: too slow."
+    },
+    {
+        "out": "- A x2\n- B x1\n"
+    },
+    {
+        "out": "a=1;b=two;"
+    },
+    {
+        "out": "3 3.5 ab3 0.3"
+    },
+    {
+        "out": "{{ raw }} and @if"
+    },
+    {
+        "error": "Illuminate\\View\\ViewException: syntax error, unexpected end of file, expecting \"elseif\" or \"else\" or \"endif\" (View: D:\\@nodebyte-host\\nodebyte-billing\\storage\\framework\\views\\451e0c260b84c3bc033a2afcd964399b.blade.php)"
+    },
+    {
+        "out": "eq diff yes"
+    },
+    {
+        "out": "y found"
+    },
+    {
+        "error": "Illuminate\\View\\ViewException: syntax error, unexpected end of file, expecting \"elseif\" or \"else\" or \"endif\" (View: D:\\@nodebyte-host\\nodebyte-billing\\storage\\framework\\views\\12bcd0ac8ad21de1a37e711d905bc220.blade.php)"
+    }
+]

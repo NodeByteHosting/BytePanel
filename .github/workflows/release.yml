@@ -4,11 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       component:
-        description: What to release ("both" publishes the panel and agent in one GitHub release)
+        description: What to release ("both" is the panel and the agent in one GitHub release)
         required: true
         type: choice
         options:
           - panel
+          - bytepay
           - agent
           - both
       version:
@@ -22,9 +23,9 @@ on:
         default: false
 
 permissions:
+  actions: write
   contents: write
 
-# One release at a time: a "both" release touches the panel and agent tags.
 concurrency:
   group: release
   cancel-in-progress: false
@@ -41,18 +42,11 @@ jobs:
       BETTER_AUTH_URL: http://localhost:3000
       GH_TOKEN: ${{ github.token }}
     steps:
-      # Full history so the previous tag for this component can be found for
-      # the release notes.
       - name: Checkout
         uses: actions/checkout@v6
         with:
           fetch-depth: 0
           persist-credentials: false
-
-      # COMPONENTS lists what gets built. A "both" release is tagged
-      # panel-v<version> (the panel install script looks releases up by that
-      # tag) and also gets a plain agent-v<version> tag so the agent's tag
-      # history stays complete.
       - name: Resolve components
         run: |
           if [ "$COMPONENT" = "both" ]; then
@@ -64,8 +58,16 @@ jobs:
             echo "COMPONENTS=$COMPONENT" >> "$GITHUB_ENV"
             echo "TAG=$COMPONENT-v$VERSION" >> "$GITHUB_ENV"
             echo "NOTES_PREFIX=$COMPONENT" >> "$GITHUB_ENV"
-            echo "TITLE=${COMPONENT^} v$VERSION" >> "$GITHUB_ENV"
+            case "$COMPONENT" in
+              bytepay) name=BytePay ;;
+              *) name="${COMPONENT^}" ;;
+            esac
+            echo "TITLE=$name v$VERSION" >> "$GITHUB_ENV"
           fi
+          case "$COMPONENT" in
+            panel | both) echo "MODULE=gamepanel" >> "$GITHUB_ENV" ;;
+            bytepay) echo "MODULE=bytepay" >> "$GITHUB_ENV" ;;
+          esac
 
       - name: Validate version
         run: |
@@ -88,26 +90,28 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.3.13
-
-      # Stamp the version into each component's package.json and its bun.lock
-      # workspace entry, so `--frozen-lockfile` still passes both here and when
-      # the install script runs it on a server.
+          bun-version: 1.4.4
       - name: Set version
         run: |
           bun -e '
             const { COMPONENTS, VERSION } = process.env;
             let lock = await Bun.file("bun.lock").text();
             for (const component of COMPONENTS.split(" ")) {
-              const dir = component === "panel" ? "apps/web" : "apps/agent";
-              const name = component === "panel" ? "@bytepanel/web" : "@bytepanel/agent";
-              const file = `${dir}/package.json`;
-              const pkg = await Bun.file(file).json();
-              pkg.version = VERSION;
-              await Bun.write(file, JSON.stringify(pkg, null, 2) + "\n");
-              const entry = new RegExp(String.raw`("name": "${name}",\s*"version": )"[^"]*"`);
-              if (!entry.test(lock)) throw new Error(`No bun.lock entry for ${name}`);
-              lock = lock.replace(entry, `$1"${VERSION}"`);
+              const packages = {
+                agent: [["apps/agent", "@bytepanel/agent"]],
+                bytepay: [["apps/bytepay/frontend"]],
+                panel: [["apps/web", "@bytepanel/web"], ["apps/installer", "@bytepanel/installer"]],
+              }[component];
+              for (const [dir, name] of packages) {
+                const file = `${dir}/package.json`;
+                const pkg = await Bun.file(file).json();
+                pkg.version = VERSION;
+                await Bun.write(file, JSON.stringify(pkg, null, 2) + "\n");
+                if (!name) continue;
+                const entry = new RegExp(String.raw`("name": "${name}",\s*"version": )"[^"]*"`);
+                if (!entry.test(lock)) throw new Error(`No bun.lock entry for ${name}`);
+                lock = lock.replace(entry, `$1"${VERSION}"`);
+              }
             }
             await Bun.write("bun.lock", lock);
           '
@@ -132,9 +136,6 @@ jobs:
           chmod +x release/agent/bytepanel-daemon
           (cd release/agent && zip -r "../bytepanel-agent-v$VERSION-linux-x64.zip" .)
 
-      # The panel is shipped as the committed source with the stamped version;
-      # the install script removes the agent, installs dependencies and builds
-      # on the server. The build here only verifies this release compiles.
       - name: Build and package the panel
         if: inputs.component == 'panel' || inputs.component == 'both'
         env:
@@ -143,13 +144,59 @@ jobs:
           bun run build
           mkdir -p release/panel
           git archive HEAD | tar -x -C release/panel
+          # This zip is for the older GamePanel-only install script.
+          rm -rf release/panel/apps/bytepay release/panel/apps/installer
           cp apps/web/package.json release/panel/apps/web/package.json
           cp bun.lock release/panel/bun.lock
           (cd release/panel && zip -r "../bytepanel-panel-v$VERSION.zip" .)
 
+      - name: Setup Go
+        if: inputs.component == 'bytepay'
+        uses: actions/setup-go@v6
+        with:
+          go-version-file: apps/bytepay/backend/go.mod
+          cache-dependency-path: apps/bytepay/backend/go.sum
+
+      - name: Check the BytePay backend
+        if: inputs.component == 'bytepay'
+        working-directory: apps/bytepay/backend
+        run: |
+          go vet ./...
+          go test ./...
+
+      - name: Build the BytePay frontend
+        if: inputs.component == 'bytepay'
+        working-directory: apps/bytepay/frontend
+        run: |
+          bun install --frozen-lockfile
+          bun run lint
+          bun run typecheck
+          bun run build
+
+      - name: Package the module
+        if: env.MODULE != ''
+        run: |
+          mkdir -p release
+          bun run --cwd apps/installer pack "$MODULE" ../../release "$VERSION"
+
+      - name: Build the installer
+        if: env.MODULE != ''
+        env:
+          BYTEPANEL_COMMIT_SHA: ${{ github.sha }}
+        run: |
+          versions=$(bun run apps/installer/scripts/module-versions.ts "$MODULE" "$VERSION" "${{ inputs.prerelease }}")
+          [ -n "$versions" ] || exit 0
+          echo "Module versions: $versions"
+          export BYTEPANEL_MODULE_VERSIONS="$versions"
+          bun run --cwd apps/installer build
+          bun run --cwd apps/installer smoke
+          cp apps/installer/dist/bytepanel-installer-linux-* release/
+
       - name: Checksums
         working-directory: release
-        run: sha256sum *.zip | tee SHA256SUMS
+        run: |
+          shopt -s nullglob
+          sha256sum *.zip *.tar.gz bytepanel-installer-linux-* | tee SHA256SUMS
 
       - name: Create GitHub release
         run: |
@@ -161,7 +208,11 @@ jobs:
           if [ "${{ inputs.prerelease }}" = "true" ]; then
             flags+=(--prerelease)
           fi
-          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" "${flags[@]}" release/*.zip release/SHA256SUMS
+          if [ "$NOTES_PREFIX" != "panel" ]; then
+            flags+=(--latest=false)
+          fi
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" "${flags[@]}" \
+            $(find release -maxdepth 1 -type f)
 
       - name: Tag the agent
         if: inputs.component == 'both'
@@ -169,3 +220,8 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/git/refs" \
             -f ref="refs/tags/agent-v$VERSION" \
             -f sha="$GITHUB_SHA"
+
+      - name: Update the updates API
+        run: >-
+          gh workflow run updates-api.yml --repo "$GITHUB_REPOSITORY"
+          --ref "${{ github.event.repository.default_branch }}"

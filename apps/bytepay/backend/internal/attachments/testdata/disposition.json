@@ -1,0 +1,30 @@
+[
+    {
+        "name": "report.pdf",
+        "header": "attachment; filename=report.pdf"
+    },
+    {
+        "name": "my file.txt",
+        "header": "attachment; filename=\"my file.txt\""
+    },
+    {
+        "name": "résumé.pdf",
+        "header": "attachment; filename=resume.pdf; filename*=utf-8''r%C3%A9sum%C3%A9.pdf"
+    },
+    {
+        "name": "a\"b.txt",
+        "header": "attachment; filename=\"a\\\"b.txt\""
+    },
+    {
+        "name": "100%.png",
+        "header": "attachment; filename=100.png; filename*=utf-8''100%25.png"
+    },
+    {
+        "name": "naïve café.docx",
+        "header": "attachment; filename=\"naive cafe.docx\"; filename*=utf-8''na%C3%AFve%20caf%C3%A9.docx"
+    },
+    {
+        "name": "semi;colon.txt",
+        "header": "attachment; filename=\"semi;colon.txt\""
+    }
+]

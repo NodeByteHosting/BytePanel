@@ -1,0 +1,1892 @@
+[
+    {
+        "value": 0,
+        "format": "1,000.00",
+        "money": {
+            "amount": "0.00",
+            "currency": "TST",
+            "formatted": "£0.00 TST"
+        }
+    },
+    {
+        "value": 0,
+        "format": "1.000,00",
+        "money": {
+            "amount": "0.00",
+            "currency": "TST",
+            "formatted": "£0,00 TST"
+        }
+    },
+    {
+        "value": 0,
+        "format": "1 000,00",
+        "money": {
+            "amount": "0.00",
+            "currency": "TST",
+            "formatted": "£0,00 TST"
+        }
+    },
+    {
+        "value": 0,
+        "format": "1 000.00",
+        "money": {
+            "amount": "0.00",
+            "currency": "TST",
+            "formatted": "£0.00 TST"
+        }
+    },
+    {
+        "value": 0,
+        "format": "unknown",
+        "money": {
+            "amount": "0.00",
+            "currency": "TST",
+            "formatted": "£0 TST"
+        }
+    },
+    {
+        "value": 0,
+        "format": null,
+        "money": {
+            "amount": "0.00",
+            "currency": null,
+            "formatted": "0.00"
+        }
+    },
+    {
+        "value": 1,
+        "format": "1,000.00",
+        "money": {
+            "amount": "1.00",
+            "currency": "TST",
+            "formatted": "£1.00 TST"
+        }
+    },
+    {
+        "value": 1,
+        "format": "1.000,00",
+        "money": {
+            "amount": "1.00",
+            "currency": "TST",
+            "formatted": "£1,00 TST"
+        }
+    },
+    {
+        "value": 1,
+        "format": "1 000,00",
+        "money": {
+            "amount": "1.00",
+            "currency": "TST",
+            "formatted": "£1,00 TST"
+        }
+    },
+    {
+        "value": 1,
+        "format": "1 000.00",
+        "money": {
+            "amount": "1.00",
+            "currency": "TST",
+            "formatted": "£1.00 TST"
+        }
+    },
+    {
+        "value": 1,
+        "format": "unknown",
+        "money": {
+            "amount": "1.00",
+            "currency": "TST",
+            "formatted": "£1 TST"
+        }
+    },
+    {
+        "value": 1,
+        "format": null,
+        "money": {
+            "amount": "1.00",
+            "currency": null,
+            "formatted": "1.00"
+        }
+    },
+    {
+        "value": 10,
+        "format": "1,000.00",
+        "money": {
+            "amount": "10.00",
+            "currency": "TST",
+            "formatted": "£10.00 TST"
+        }
+    },
+    {
+        "value": 10,
+        "format": "1.000,00",
+        "money": {
+            "amount": "10.00",
+            "currency": "TST",
+            "formatted": "£10,00 TST"
+        }
+    },
+    {
+        "value": 10,
+        "format": "1 000,00",
+        "money": {
+            "amount": "10.00",
+            "currency": "TST",
+            "formatted": "£10,00 TST"
+        }
+    },
+    {
+        "value": 10,
+        "format": "1 000.00",
+        "money": {
+            "amount": "10.00",
+            "currency": "TST",
+            "formatted": "£10.00 TST"
+        }
+    },
+    {
+        "value": 10,
+        "format": "unknown",
+        "money": {
+            "amount": "10.00",
+            "currency": "TST",
+            "formatted": "£10 TST"
+        }
+    },
+    {
+        "value": 10,
+        "format": null,
+        "money": {
+            "amount": "10.00",
+            "currency": null,
+            "formatted": "10.00"
+        }
+    },
+    {
+        "value": 0.5,
+        "format": "1,000.00",
+        "money": {
+            "amount": "0.50",
+            "currency": "TST",
+            "formatted": "£0.50 TST"
+        }
+    },
+    {
+        "value": 0.5,
+        "format": "1.000,00",
+        "money": {
+            "amount": "0.50",
+            "currency": "TST",
+            "formatted": "£0,50 TST"
+        }
+    },
+    {
+        "value": 0.5,
+        "format": "1 000,00",
+        "money": {
+            "amount": "0.50",
+            "currency": "TST",
+            "formatted": "£0,50 TST"
+        }
+    },
+    {
+        "value": 0.5,
+        "format": "1 000.00",
+        "money": {
+            "amount": "0.50",
+            "currency": "TST",
+            "formatted": "£0.50 TST"
+        }
+    },
+    {
+        "value": 0.5,
+        "format": "unknown",
+        "money": {
+            "amount": "0.50",
+            "currency": "TST",
+            "formatted": "£0.5 TST"
+        }
+    },
+    {
+        "value": 0.5,
+        "format": null,
+        "money": {
+            "amount": "0.50",
+            "currency": null,
+            "formatted": "0.50"
+        }
+    },
+    {
+        "value": 1.005,
+        "format": "1,000.00",
+        "money": {
+            "amount": "1.01",
+            "currency": "TST",
+            "formatted": "£1.01 TST"
+        }
+    },
+    {
+        "value": 1.005,
+        "format": "1.000,00",
+        "money": {
+            "amount": "1.01",
+            "currency": "TST",
+            "formatted": "£1,01 TST"
+        }
+    },
+    {
+        "value": 1.005,
+        "format": "1 000,00",
+        "money": {
+            "amount": "1.01",
+            "currency": "TST",
+            "formatted": "£1,01 TST"
+        }
+    },
+    {
+        "value": 1.005,
+        "format": "1 000.00",
+        "money": {
+            "amount": "1.01",
+            "currency": "TST",
+            "formatted": "£1.01 TST"
+        }
+    },
+    {
+        "value": 1.005,
+        "format": "unknown",
+        "money": {
+            "amount": "1.01",
+            "currency": "TST",
+            "formatted": "£1.005 TST"
+        }
+    },
+    {
+        "value": 1.005,
+        "format": null,
+        "money": {
+            "amount": "1.01",
+            "currency": null,
+            "formatted": "1.01"
+        }
+    },
+    {
+        "value": 2.675,
+        "format": "1,000.00",
+        "money": {
+            "amount": "2.68",
+            "currency": "TST",
+            "formatted": "£2.68 TST"
+        }
+    },
+    {
+        "value": 2.675,
+        "format": "1.000,00",
+        "money": {
+            "amount": "2.68",
+            "currency": "TST",
+            "formatted": "£2,68 TST"
+        }
+    },
+    {
+        "value": 2.675,
+        "format": "1 000,00",
+        "money": {
+            "amount": "2.68",
+            "currency": "TST",
+            "formatted": "£2,68 TST"
+        }
+    },
+    {
+        "value": 2.675,
+        "format": "1 000.00",
+        "money": {
+            "amount": "2.68",
+            "currency": "TST",
+            "formatted": "£2.68 TST"
+        }
+    },
+    {
+        "value": 2.675,
+        "format": "unknown",
+        "money": {
+            "amount": "2.68",
+            "currency": "TST",
+            "formatted": "£2.675 TST"
+        }
+    },
+    {
+        "value": 2.675,
+        "format": null,
+        "money": {
+            "amount": "2.68",
+            "currency": null,
+            "formatted": "2.68"
+        }
+    },
+    {
+        "value": 0.125,
+        "format": "1,000.00",
+        "money": {
+            "amount": "0.13",
+            "currency": "TST",
+            "formatted": "£0.13 TST"
+        }
+    },
+    {
+        "value": 0.125,
+        "format": "1.000,00",
+        "money": {
+            "amount": "0.13",
+            "currency": "TST",
+            "formatted": "£0,13 TST"
+        }
+    },
+    {
+        "value": 0.125,
+        "format": "1 000,00",
+        "money": {
+            "amount": "0.13",
+            "currency": "TST",
+            "formatted": "£0,13 TST"
+        }
+    },
+    {
+        "value": 0.125,
+        "format": "1 000.00",
+        "money": {
+            "amount": "0.13",
+            "currency": "TST",
+            "formatted": "£0.13 TST"
+        }
+    },
+    {
+        "value": 0.125,
+        "format": "unknown",
+        "money": {
+            "amount": "0.13",
+            "currency": "TST",
+            "formatted": "£0.125 TST"
+        }
+    },
+    {
+        "value": 0.125,
+        "format": null,
+        "money": {
+            "amount": "0.13",
+            "currency": null,
+            "formatted": "0.13"
+        }
+    },
+    {
+        "value": 1.115,
+        "format": "1,000.00",
+        "money": {
+            "amount": "1.12",
+            "currency": "TST",
+            "formatted": "£1.12 TST"
+        }
+    },
+    {
+        "value": 1.115,
+        "format": "1.000,00",
+        "money": {
+            "amount": "1.12",
+            "currency": "TST",
+            "formatted": "£1,12 TST"
+        }
+    },
+    {
+        "value": 1.115,
+        "format": "1 000,00",
+        "money": {
+            "amount": "1.12",
+            "currency": "TST",
+            "formatted": "£1,12 TST"
+        }
+    },
+    {
+        "value": 1.115,
+        "format": "1 000.00",
+        "money": {
+            "amount": "1.12",
+            "currency": "TST",
+            "formatted": "£1.12 TST"
+        }
+    },
+    {
+        "value": 1.115,
+        "format": "unknown",
+        "money": {
+            "amount": "1.12",
+            "currency": "TST",
+            "formatted": "£1.115 TST"
+        }
+    },
+    {
+        "value": 1.115,
+        "format": null,
+        "money": {
+            "amount": "1.12",
+            "currency": null,
+            "formatted": "1.12"
+        }
+    },
+    {
+        "value": 1.0049999,
+        "format": "1,000.00",
+        "money": {
+            "amount": "1.00",
+            "currency": "TST",
+            "formatted": "£1.00 TST"
+        }
+    },
+    {
+        "value": 1.0049999,
+        "format": "1.000,00",
+        "money": {
+            "amount": "1.00",
+            "currency": "TST",
+            "formatted": "£1,00 TST"
+        }
+    },
+    {
+        "value": 1.0049999,
+        "format": "1 000,00",
+        "money": {
+            "amount": "1.00",
+            "currency": "TST",
+            "formatted": "£1,00 TST"
+        }
+    },
+    {
+        "value": 1.0049999,
+        "format": "1 000.00",
+        "money": {
+            "amount": "1.00",
+            "currency": "TST",
+            "formatted": "£1.00 TST"
+        }
+    },
+    {
+        "value": 1.0049999,
+        "format": "unknown",
+        "money": {
+            "amount": "1.00",
+            "currency": "TST",
+            "formatted": "£1.0049999 TST"
+        }
+    },
+    {
+        "value": 1.0049999,
+        "format": null,
+        "money": {
+            "amount": "1.00",
+            "currency": null,
+            "formatted": "1.00"
+        }
+    },
+    {
+        "value": 0.285,
+        "format": "1,000.00",
+        "money": {
+            "amount": "0.29",
+            "currency": "TST",
+            "formatted": "£0.29 TST"
+        }
+    },
+    {
+        "value": 0.285,
+        "format": "1.000,00",
+        "money": {
+            "amount": "0.29",
+            "currency": "TST",
+            "formatted": "£0,29 TST"
+        }
+    },
+    {
+        "value": 0.285,
+        "format": "1 000,00",
+        "money": {
+            "amount": "0.29",
+            "currency": "TST",
+            "formatted": "£0,29 TST"
+        }
+    },
+    {
+        "value": 0.285,
+        "format": "1 000.00",
+        "money": {
+            "amount": "0.29",
+            "currency": "TST",
+            "formatted": "£0.29 TST"
+        }
+    },
+    {
+        "value": 0.285,
+        "format": "unknown",
+        "money": {
+            "amount": "0.29",
+            "currency": "TST",
+            "formatted": "£0.285 TST"
+        }
+    },
+    {
+        "value": 0.285,
+        "format": null,
+        "money": {
+            "amount": "0.29",
+            "currency": null,
+            "formatted": "0.29"
+        }
+    },
+    {
+        "value": 1.255,
+        "format": "1,000.00",
+        "money": {
+            "amount": "1.26",
+            "currency": "TST",
+            "formatted": "£1.26 TST"
+        }
+    },
+    {
+        "value": 1.255,
+        "format": "1.000,00",
+        "money": {
+            "amount": "1.26",
+            "currency": "TST",
+            "formatted": "£1,26 TST"
+        }
+    },
+    {
+        "value": 1.255,
+        "format": "1 000,00",
+        "money": {
+            "amount": "1.26",
+            "currency": "TST",
+            "formatted": "£1,26 TST"
+        }
+    },
+    {
+        "value": 1.255,
+        "format": "1 000.00",
+        "money": {
+            "amount": "1.26",
+            "currency": "TST",
+            "formatted": "£1.26 TST"
+        }
+    },
+    {
+        "value": 1.255,
+        "format": "unknown",
+        "money": {
+            "amount": "1.26",
+            "currency": "TST",
+            "formatted": "£1.255 TST"
+        }
+    },
+    {
+        "value": 1.255,
+        "format": null,
+        "money": {
+            "amount": "1.26",
+            "currency": null,
+            "formatted": "1.26"
+        }
+    },
+    {
+        "value": 8.325,
+        "format": "1,000.00",
+        "money": {
+            "amount": "8.33",
+            "currency": "TST",
+            "formatted": "£8.33 TST"
+        }
+    },
+    {
+        "value": 8.325,
+        "format": "1.000,00",
+        "money": {
+            "amount": "8.33",
+            "currency": "TST",
+            "formatted": "£8,33 TST"
+        }
+    },
+    {
+        "value": 8.325,
+        "format": "1 000,00",
+        "money": {
+            "amount": "8.33",
+            "currency": "TST",
+            "formatted": "£8,33 TST"
+        }
+    },
+    {
+        "value": 8.325,
+        "format": "1 000.00",
+        "money": {
+            "amount": "8.33",
+            "currency": "TST",
+            "formatted": "£8.33 TST"
+        }
+    },
+    {
+        "value": 8.325,
+        "format": "unknown",
+        "money": {
+            "amount": "8.33",
+            "currency": "TST",
+            "formatted": "£8.325 TST"
+        }
+    },
+    {
+        "value": 8.325,
+        "format": null,
+        "money": {
+            "amount": "8.33",
+            "currency": null,
+            "formatted": "8.33"
+        }
+    },
+    {
+        "value": 0.30000000000000004,
+        "format": "1,000.00",
+        "money": {
+            "amount": "0.30",
+            "currency": "TST",
+            "formatted": "£0.30 TST"
+        }
+    },
+    {
+        "value": 0.30000000000000004,
+        "format": "1.000,00",
+        "money": {
+            "amount": "0.30",
+            "currency": "TST",
+            "formatted": "£0,30 TST"
+        }
+    },
+    {
+        "value": 0.30000000000000004,
+        "format": "1 000,00",
+        "money": {
+            "amount": "0.30",
+            "currency": "TST",
+            "formatted": "£0,30 TST"
+        }
+    },
+    {
+        "value": 0.30000000000000004,
+        "format": "1 000.00",
+        "money": {
+            "amount": "0.30",
+            "currency": "TST",
+            "formatted": "£0.30 TST"
+        }
+    },
+    {
+        "value": 0.30000000000000004,
+        "format": "unknown",
+        "money": {
+            "amount": "0.30",
+            "currency": "TST",
+            "formatted": "£0.3 TST"
+        }
+    },
+    {
+        "value": 0.30000000000000004,
+        "format": null,
+        "money": {
+            "amount": "0.30",
+            "currency": null,
+            "formatted": "0.30"
+        }
+    },
+    {
+        "value": 9.93,
+        "format": "1,000.00",
+        "money": {
+            "amount": "9.93",
+            "currency": "TST",
+            "formatted": "£9.93 TST"
+        }
+    },
+    {
+        "value": 9.93,
+        "format": "1.000,00",
+        "money": {
+            "amount": "9.93",
+            "currency": "TST",
+            "formatted": "£9,93 TST"
+        }
+    },
+    {
+        "value": 9.93,
+        "format": "1 000,00",
+        "money": {
+            "amount": "9.93",
+            "currency": "TST",
+            "formatted": "£9,93 TST"
+        }
+    },
+    {
+        "value": 9.93,
+        "format": "1 000.00",
+        "money": {
+            "amount": "9.93",
+            "currency": "TST",
+            "formatted": "£9.93 TST"
+        }
+    },
+    {
+        "value": 9.93,
+        "format": "unknown",
+        "money": {
+            "amount": "9.93",
+            "currency": "TST",
+            "formatted": "£9.93 TST"
+        }
+    },
+    {
+        "value": 9.93,
+        "format": null,
+        "money": {
+            "amount": "9.93",
+            "currency": null,
+            "formatted": "9.93"
+        }
+    },
+    {
+        "value": 139.92999999999998,
+        "format": "1,000.00",
+        "money": {
+            "amount": "139.93",
+            "currency": "TST",
+            "formatted": "£139.93 TST"
+        }
+    },
+    {
+        "value": 139.92999999999998,
+        "format": "1.000,00",
+        "money": {
+            "amount": "139.93",
+            "currency": "TST",
+            "formatted": "£139,93 TST"
+        }
+    },
+    {
+        "value": 139.92999999999998,
+        "format": "1 000,00",
+        "money": {
+            "amount": "139.93",
+            "currency": "TST",
+            "formatted": "£139,93 TST"
+        }
+    },
+    {
+        "value": 139.92999999999998,
+        "format": "1 000.00",
+        "money": {
+            "amount": "139.93",
+            "currency": "TST",
+            "formatted": "£139.93 TST"
+        }
+    },
+    {
+        "value": 139.92999999999998,
+        "format": "unknown",
+        "money": {
+            "amount": "139.93",
+            "currency": "TST",
+            "formatted": "£139.93 TST"
+        }
+    },
+    {
+        "value": 139.92999999999998,
+        "format": null,
+        "money": {
+            "amount": "139.93",
+            "currency": null,
+            "formatted": "139.93"
+        }
+    },
+    {
+        "value": 7.5,
+        "format": "1,000.00",
+        "money": {
+            "amount": "7.50",
+            "currency": "TST",
+            "formatted": "£7.50 TST"
+        }
+    },
+    {
+        "value": 7.5,
+        "format": "1.000,00",
+        "money": {
+            "amount": "7.50",
+            "currency": "TST",
+            "formatted": "£7,50 TST"
+        }
+    },
+    {
+        "value": 7.5,
+        "format": "1 000,00",
+        "money": {
+            "amount": "7.50",
+            "currency": "TST",
+            "formatted": "£7,50 TST"
+        }
+    },
+    {
+        "value": 7.5,
+        "format": "1 000.00",
+        "money": {
+            "amount": "7.50",
+            "currency": "TST",
+            "formatted": "£7.50 TST"
+        }
+    },
+    {
+        "value": 7.5,
+        "format": "unknown",
+        "money": {
+            "amount": "7.50",
+            "currency": "TST",
+            "formatted": "£7.5 TST"
+        }
+    },
+    {
+        "value": 7.5,
+        "format": null,
+        "money": {
+            "amount": "7.50",
+            "currency": null,
+            "formatted": "7.50"
+        }
+    },
+    {
+        "value": 434.99999999999994,
+        "format": "1,000.00",
+        "money": {
+            "amount": "435.00",
+            "currency": "TST",
+            "formatted": "£435.00 TST"
+        }
+    },
+    {
+        "value": 434.99999999999994,
+        "format": "1.000,00",
+        "money": {
+            "amount": "435.00",
+            "currency": "TST",
+            "formatted": "£435,00 TST"
+        }
+    },
+    {
+        "value": 434.99999999999994,
+        "format": "1 000,00",
+        "money": {
+            "amount": "435.00",
+            "currency": "TST",
+            "formatted": "£435,00 TST"
+        }
+    },
+    {
+        "value": 434.99999999999994,
+        "format": "1 000.00",
+        "money": {
+            "amount": "435.00",
+            "currency": "TST",
+            "formatted": "£435.00 TST"
+        }
+    },
+    {
+        "value": 434.99999999999994,
+        "format": "unknown",
+        "money": {
+            "amount": "435.00",
+            "currency": "TST",
+            "formatted": "£435 TST"
+        }
+    },
+    {
+        "value": 434.99999999999994,
+        "format": null,
+        "money": {
+            "amount": "435.00",
+            "currency": null,
+            "formatted": "435.00"
+        }
+    },
+    {
+        "value": 3.4499999999999997,
+        "format": "1,000.00",
+        "money": {
+            "amount": "3.45",
+            "currency": "TST",
+            "formatted": "£3.45 TST"
+        }
+    },
+    {
+        "value": 3.4499999999999997,
+        "format": "1.000,00",
+        "money": {
+            "amount": "3.45",
+            "currency": "TST",
+            "formatted": "£3,45 TST"
+        }
+    },
+    {
+        "value": 3.4499999999999997,
+        "format": "1 000,00",
+        "money": {
+            "amount": "3.45",
+            "currency": "TST",
+            "formatted": "£3,45 TST"
+        }
+    },
+    {
+        "value": 3.4499999999999997,
+        "format": "1 000.00",
+        "money": {
+            "amount": "3.45",
+            "currency": "TST",
+            "formatted": "£3.45 TST"
+        }
+    },
+    {
+        "value": 3.4499999999999997,
+        "format": "unknown",
+        "money": {
+            "amount": "3.45",
+            "currency": "TST",
+            "formatted": "£3.45 TST"
+        }
+    },
+    {
+        "value": 3.4499999999999997,
+        "format": null,
+        "money": {
+            "amount": "3.45",
+            "currency": null,
+            "formatted": "3.45"
+        }
+    },
+    {
+        "value": 0.21000000000000002,
+        "format": "1,000.00",
+        "money": {
+            "amount": "0.21",
+            "currency": "TST",
+            "formatted": "£0.21 TST"
+        }
+    },
+    {
+        "value": 0.21000000000000002,
+        "format": "1.000,00",
+        "money": {
+            "amount": "0.21",
+            "currency": "TST",
+            "formatted": "£0,21 TST"
+        }
+    },
+    {
+        "value": 0.21000000000000002,
+        "format": "1 000,00",
+        "money": {
+            "amount": "0.21",
+            "currency": "TST",
+            "formatted": "£0,21 TST"
+        }
+    },
+    {
+        "value": 0.21000000000000002,
+        "format": "1 000.00",
+        "money": {
+            "amount": "0.21",
+            "currency": "TST",
+            "formatted": "£0.21 TST"
+        }
+    },
+    {
+        "value": 0.21000000000000002,
+        "format": "unknown",
+        "money": {
+            "amount": "0.21",
+            "currency": "TST",
+            "formatted": "£0.21 TST"
+        }
+    },
+    {
+        "value": 0.21000000000000002,
+        "format": null,
+        "money": {
+            "amount": "0.21",
+            "currency": null,
+            "formatted": "0.21"
+        }
+    },
+    {
+        "value": 1234567.891,
+        "format": "1,000.00",
+        "money": {
+            "amount": "1234567.89",
+            "currency": "TST",
+            "formatted": "£1,234,567.89 TST"
+        }
+    },
+    {
+        "value": 1234567.891,
+        "format": "1.000,00",
+        "money": {
+            "amount": "1234567.89",
+            "currency": "TST",
+            "formatted": "£1.234.567,89 TST"
+        }
+    },
+    {
+        "value": 1234567.891,
+        "format": "1 000,00",
+        "money": {
+            "amount": "1234567.89",
+            "currency": "TST",
+            "formatted": "£1 234 567,89 TST"
+        }
+    },
+    {
+        "value": 1234567.891,
+        "format": "1 000.00",
+        "money": {
+            "amount": "1234567.89",
+            "currency": "TST",
+            "formatted": "£1 234 567.89 TST"
+        }
+    },
+    {
+        "value": 1234567.891,
+        "format": "unknown",
+        "money": {
+            "amount": "1234567.89",
+            "currency": "TST",
+            "formatted": "£1234567.891 TST"
+        }
+    },
+    {
+        "value": 1234567.891,
+        "format": null,
+        "money": {
+            "amount": "1234567.89",
+            "currency": null,
+            "formatted": "1234567.89"
+        }
+    },
+    {
+        "value": 999999.995,
+        "format": "1,000.00",
+        "money": {
+            "amount": "1000000.00",
+            "currency": "TST",
+            "formatted": "£1,000,000.00 TST"
+        }
+    },
+    {
+        "value": 999999.995,
+        "format": "1.000,00",
+        "money": {
+            "amount": "1000000.00",
+            "currency": "TST",
+            "formatted": "£1.000.000,00 TST"
+        }
+    },
+    {
+        "value": 999999.995,
+        "format": "1 000,00",
+        "money": {
+            "amount": "1000000.00",
+            "currency": "TST",
+            "formatted": "£1 000 000,00 TST"
+        }
+    },
+    {
+        "value": 999999.995,
+        "format": "1 000.00",
+        "money": {
+            "amount": "1000000.00",
+            "currency": "TST",
+            "formatted": "£1 000 000.00 TST"
+        }
+    },
+    {
+        "value": 999999.995,
+        "format": "unknown",
+        "money": {
+            "amount": "1000000.00",
+            "currency": "TST",
+            "formatted": "£999999.995 TST"
+        }
+    },
+    {
+        "value": 999999.995,
+        "format": null,
+        "money": {
+            "amount": "1000000.00",
+            "currency": null,
+            "formatted": "1000000.00"
+        }
+    },
+    {
+        "value": 1000.005,
+        "format": "1,000.00",
+        "money": {
+            "amount": "1000.01",
+            "currency": "TST",
+            "formatted": "£1,000.01 TST"
+        }
+    },
+    {
+        "value": 1000.005,
+        "format": "1.000,00",
+        "money": {
+            "amount": "1000.01",
+            "currency": "TST",
+            "formatted": "£1.000,01 TST"
+        }
+    },
+    {
+        "value": 1000.005,
+        "format": "1 000,00",
+        "money": {
+            "amount": "1000.01",
+            "currency": "TST",
+            "formatted": "£1 000,01 TST"
+        }
+    },
+    {
+        "value": 1000.005,
+        "format": "1 000.00",
+        "money": {
+            "amount": "1000.01",
+            "currency": "TST",
+            "formatted": "£1 000.01 TST"
+        }
+    },
+    {
+        "value": 1000.005,
+        "format": "unknown",
+        "money": {
+            "amount": "1000.01",
+            "currency": "TST",
+            "formatted": "£1000.005 TST"
+        }
+    },
+    {
+        "value": 1000.005,
+        "format": null,
+        "money": {
+            "amount": "1000.01",
+            "currency": null,
+            "formatted": "1000.01"
+        }
+    },
+    {
+        "value": 12.345,
+        "format": "1,000.00",
+        "money": {
+            "amount": "12.35",
+            "currency": "TST",
+            "formatted": "£12.35 TST"
+        }
+    },
+    {
+        "value": 12.345,
+        "format": "1.000,00",
+        "money": {
+            "amount": "12.35",
+            "currency": "TST",
+            "formatted": "£12,35 TST"
+        }
+    },
+    {
+        "value": 12.345,
+        "format": "1 000,00",
+        "money": {
+            "amount": "12.35",
+            "currency": "TST",
+            "formatted": "£12,35 TST"
+        }
+    },
+    {
+        "value": 12.345,
+        "format": "1 000.00",
+        "money": {
+            "amount": "12.35",
+            "currency": "TST",
+            "formatted": "£12.35 TST"
+        }
+    },
+    {
+        "value": 12.345,
+        "format": "unknown",
+        "money": {
+            "amount": "12.35",
+            "currency": "TST",
+            "formatted": "£12.345 TST"
+        }
+    },
+    {
+        "value": 12.345,
+        "format": null,
+        "money": {
+            "amount": "12.35",
+            "currency": null,
+            "formatted": "12.35"
+        }
+    },
+    {
+        "value": 12.355,
+        "format": "1,000.00",
+        "money": {
+            "amount": "12.36",
+            "currency": "TST",
+            "formatted": "£12.36 TST"
+        }
+    },
+    {
+        "value": 12.355,
+        "format": "1.000,00",
+        "money": {
+            "amount": "12.36",
+            "currency": "TST",
+            "formatted": "£12,36 TST"
+        }
+    },
+    {
+        "value": 12.355,
+        "format": "1 000,00",
+        "money": {
+            "amount": "12.36",
+            "currency": "TST",
+            "formatted": "£12,36 TST"
+        }
+    },
+    {
+        "value": 12.355,
+        "format": "1 000.00",
+        "money": {
+            "amount": "12.36",
+            "currency": "TST",
+            "formatted": "£12.36 TST"
+        }
+    },
+    {
+        "value": 12.355,
+        "format": "unknown",
+        "money": {
+            "amount": "12.36",
+            "currency": "TST",
+            "formatted": "£12.355 TST"
+        }
+    },
+    {
+        "value": 12.355,
+        "format": null,
+        "money": {
+            "amount": "12.36",
+            "currency": null,
+            "formatted": "12.36"
+        }
+    },
+    {
+        "value": -1.005,
+        "format": "1,000.00",
+        "money": {
+            "amount": "-1.01",
+            "currency": "TST",
+            "formatted": "£-1.01 TST"
+        }
+    },
+    {
+        "value": -1.005,
+        "format": "1.000,00",
+        "money": {
+            "amount": "-1.01",
+            "currency": "TST",
+            "formatted": "£-1,01 TST"
+        }
+    },
+    {
+        "value": -1.005,
+        "format": "1 000,00",
+        "money": {
+            "amount": "-1.01",
+            "currency": "TST",
+            "formatted": "£-1,01 TST"
+        }
+    },
+    {
+        "value": -1.005,
+        "format": "1 000.00",
+        "money": {
+            "amount": "-1.01",
+            "currency": "TST",
+            "formatted": "£-1.01 TST"
+        }
+    },
+    {
+        "value": -1.005,
+        "format": "unknown",
+        "money": {
+            "amount": "-1.01",
+            "currency": "TST",
+            "formatted": "£-1.005 TST"
+        }
+    },
+    {
+        "value": -1.005,
+        "format": null,
+        "money": {
+            "amount": "-1.01",
+            "currency": null,
+            "formatted": "-1.01"
+        }
+    },
+    {
+        "value": -0.004,
+        "format": "1,000.00",
+        "money": {
+            "amount": "0.00",
+            "currency": "TST",
+            "formatted": "£0.00 TST"
+        }
+    },
+    {
+        "value": -0.004,
+        "format": "1.000,00",
+        "money": {
+            "amount": "0.00",
+            "currency": "TST",
+            "formatted": "£0,00 TST"
+        }
+    },
+    {
+        "value": -0.004,
+        "format": "1 000,00",
+        "money": {
+            "amount": "0.00",
+            "currency": "TST",
+            "formatted": "£0,00 TST"
+        }
+    },
+    {
+        "value": -0.004,
+        "format": "1 000.00",
+        "money": {
+            "amount": "0.00",
+            "currency": "TST",
+            "formatted": "£0.00 TST"
+        }
+    },
+    {
+        "value": -0.004,
+        "format": "unknown",
+        "money": {
+            "amount": "0.00",
+            "currency": "TST",
+            "formatted": "£-0.004 TST"
+        }
+    },
+    {
+        "value": -0.004,
+        "format": null,
+        "money": {
+            "amount": "0.00",
+            "currency": null,
+            "formatted": "0.00"
+        }
+    },
+    {
+        "value": -0.005,
+        "format": "1,000.00",
+        "money": {
+            "amount": "-0.01",
+            "currency": "TST",
+            "formatted": "£-0.01 TST"
+        }
+    },
+    {
+        "value": -0.005,
+        "format": "1.000,00",
+        "money": {
+            "amount": "-0.01",
+            "currency": "TST",
+            "formatted": "£-0,01 TST"
+        }
+    },
+    {
+        "value": -0.005,
+        "format": "1 000,00",
+        "money": {
+            "amount": "-0.01",
+            "currency": "TST",
+            "formatted": "£-0,01 TST"
+        }
+    },
+    {
+        "value": -0.005,
+        "format": "1 000.00",
+        "money": {
+            "amount": "-0.01",
+            "currency": "TST",
+            "formatted": "£-0.01 TST"
+        }
+    },
+    {
+        "value": -0.005,
+        "format": "unknown",
+        "money": {
+            "amount": "-0.01",
+            "currency": "TST",
+            "formatted": "£-0.005 TST"
+        }
+    },
+    {
+        "value": -0.005,
+        "format": null,
+        "money": {
+            "amount": "-0.01",
+            "currency": null,
+            "formatted": "-0.01"
+        }
+    },
+    {
+        "value": 5.0e-5,
+        "format": "1,000.00",
+        "money": {
+            "amount": "0.00",
+            "currency": "TST",
+            "formatted": "£0.00 TST"
+        }
+    },
+    {
+        "value": 5.0e-5,
+        "format": "1.000,00",
+        "money": {
+            "amount": "0.00",
+            "currency": "TST",
+            "formatted": "£0,00 TST"
+        }
+    },
+    {
+        "value": 5.0e-5,
+        "format": "1 000,00",
+        "money": {
+            "amount": "0.00",
+            "currency": "TST",
+            "formatted": "£0,00 TST"
+        }
+    },
+    {
+        "value": 5.0e-5,
+        "format": "1 000.00",
+        "money": {
+            "amount": "0.00",
+            "currency": "TST",
+            "formatted": "£0.00 TST"
+        }
+    },
+    {
+        "value": 5.0e-5,
+        "format": "unknown",
+        "money": {
+            "amount": "0.00",
+            "currency": "TST",
+            "formatted": "£5.0E-5 TST"
+        }
+    },
+    {
+        "value": 5.0e-5,
+        "format": null,
+        "money": {
+            "amount": "0.00",
+            "currency": null,
+            "formatted": "0.00"
+        }
+    },
+    {
+        "value": 1000000000000000.0,
+        "format": "1,000.00",
+        "money": {
+            "amount": "1000000000000000.00",
+            "currency": "TST",
+            "formatted": "£1,000,000,000,000,000.00 TST"
+        }
+    },
+    {
+        "value": 1000000000000000.0,
+        "format": "1.000,00",
+        "money": {
+            "amount": "1000000000000000.00",
+            "currency": "TST",
+            "formatted": "£1.000.000.000.000.000,00 TST"
+        }
+    },
+    {
+        "value": 1000000000000000.0,
+        "format": "1 000,00",
+        "money": {
+            "amount": "1000000000000000.00",
+            "currency": "TST",
+            "formatted": "£1 000 000 000 000 000,00 TST"
+        }
+    },
+    {
+        "value": 1000000000000000.0,
+        "format": "1 000.00",
+        "money": {
+            "amount": "1000000000000000.00",
+            "currency": "TST",
+            "formatted": "£1 000 000 000 000 000.00 TST"
+        }
+    },
+    {
+        "value": 1000000000000000.0,
+        "format": "unknown",
+        "money": {
+            "amount": "1000000000000000.00",
+            "currency": "TST",
+            "formatted": "£1.0E+15 TST"
+        }
+    },
+    {
+        "value": 1000000000000000.0,
+        "format": null,
+        "money": {
+            "amount": "1000000000000000.00",
+            "currency": null,
+            "formatted": "1000000000000000.00"
+        }
+    },
+    {
+        "value": 33.333333,
+        "format": "1,000.00",
+        "money": {
+            "amount": "33.33",
+            "currency": "TST",
+            "formatted": "£33.33 TST"
+        }
+    },
+    {
+        "value": 33.333333,
+        "format": "1.000,00",
+        "money": {
+            "amount": "33.33",
+            "currency": "TST",
+            "formatted": "£33,33 TST"
+        }
+    },
+    {
+        "value": 33.333333,
+        "format": "1 000,00",
+        "money": {
+            "amount": "33.33",
+            "currency": "TST",
+            "formatted": "£33,33 TST"
+        }
+    },
+    {
+        "value": 33.333333,
+        "format": "1 000.00",
+        "money": {
+            "amount": "33.33",
+            "currency": "TST",
+            "formatted": "£33.33 TST"
+        }
+    },
+    {
+        "value": 33.333333,
+        "format": "unknown",
+        "money": {
+            "amount": "33.33",
+            "currency": "TST",
+            "formatted": "£33.333333 TST"
+        }
+    },
+    {
+        "value": 33.333333,
+        "format": null,
+        "money": {
+            "amount": "33.33",
+            "currency": null,
+            "formatted": "33.33"
+        }
+    },
+    {
+        "value": 66.665,
+        "format": "1,000.00",
+        "money": {
+            "amount": "66.67",
+            "currency": "TST",
+            "formatted": "£66.67 TST"
+        }
+    },
+    {
+        "value": 66.665,
+        "format": "1.000,00",
+        "money": {
+            "amount": "66.67",
+            "currency": "TST",
+            "formatted": "£66,67 TST"
+        }
+    },
+    {
+        "value": 66.665,
+        "format": "1 000,00",
+        "money": {
+            "amount": "66.67",
+            "currency": "TST",
+            "formatted": "£66,67 TST"
+        }
+    },
+    {
+        "value": 66.665,
+        "format": "1 000.00",
+        "money": {
+            "amount": "66.67",
+            "currency": "TST",
+            "formatted": "£66.67 TST"
+        }
+    },
+    {
+        "value": 66.665,
+        "format": "unknown",
+        "money": {
+            "amount": "66.67",
+            "currency": "TST",
+            "formatted": "£66.665 TST"
+        }
+    },
+    {
+        "value": 66.665,
+        "format": null,
+        "money": {
+            "amount": "66.67",
+            "currency": null,
+            "formatted": "66.67"
+        }
+    },
+    {
+        "value": 2.385,
+        "format": "1,000.00",
+        "money": {
+            "amount": "2.39",
+            "currency": "TST",
+            "formatted": "£2.39 TST"
+        }
+    },
+    {
+        "value": 2.385,
+        "format": "1.000,00",
+        "money": {
+            "amount": "2.39",
+            "currency": "TST",
+            "formatted": "£2,39 TST"
+        }
+    },
+    {
+        "value": 2.385,
+        "format": "1 000,00",
+        "money": {
+            "amount": "2.39",
+            "currency": "TST",
+            "formatted": "£2,39 TST"
+        }
+    },
+    {
+        "value": 2.385,
+        "format": "1 000.00",
+        "money": {
+            "amount": "2.39",
+            "currency": "TST",
+            "formatted": "£2.39 TST"
+        }
+    },
+    {
+        "value": 2.385,
+        "format": "unknown",
+        "money": {
+            "amount": "2.39",
+            "currency": "TST",
+            "formatted": "£2.385 TST"
+        }
+    },
+    {
+        "value": 2.385,
+        "format": null,
+        "money": {
+            "amount": "2.39",
+            "currency": null,
+            "formatted": "2.39"
+        }
+    },
+    {
+        "value": 7.775,
+        "format": "1,000.00",
+        "money": {
+            "amount": "7.78",
+            "currency": "TST",
+            "formatted": "£7.78 TST"
+        }
+    },
+    {
+        "value": 7.775,
+        "format": "1.000,00",
+        "money": {
+            "amount": "7.78",
+            "currency": "TST",
+            "formatted": "£7,78 TST"
+        }
+    },
+    {
+        "value": 7.775,
+        "format": "1 000,00",
+        "money": {
+            "amount": "7.78",
+            "currency": "TST",
+            "formatted": "£7,78 TST"
+        }
+    },
+    {
+        "value": 7.775,
+        "format": "1 000.00",
+        "money": {
+            "amount": "7.78",
+            "currency": "TST",
+            "formatted": "£7.78 TST"
+        }
+    },
+    {
+        "value": 7.775,
+        "format": "unknown",
+        "money": {
+            "amount": "7.78",
+            "currency": "TST",
+            "formatted": "£7.775 TST"
+        }
+    },
+    {
+        "value": 7.775,
+        "format": null,
+        "money": {
+            "amount": "7.78",
+            "currency": null,
+            "formatted": "7.78"
+        }
+    },
+    {
+        "value": 3.3333333333333335,
+        "format": "1,000.00",
+        "money": {
+            "amount": "3.33",
+            "currency": "TST",
+            "formatted": "£3.33 TST"
+        }
+    },
+    {
+        "value": 3.3333333333333335,
+        "format": "1.000,00",
+        "money": {
+            "amount": "3.33",
+            "currency": "TST",
+            "formatted": "£3,33 TST"
+        }
+    },
+    {
+        "value": 3.3333333333333335,
+        "format": "1 000,00",
+        "money": {
+            "amount": "3.33",
+            "currency": "TST",
+            "formatted": "£3,33 TST"
+        }
+    },
+    {
+        "value": 3.3333333333333335,
+        "format": "1 000.00",
+        "money": {
+            "amount": "3.33",
+            "currency": "TST",
+            "formatted": "£3.33 TST"
+        }
+    },
+    {
+        "value": 3.3333333333333335,
+        "format": "unknown",
+        "money": {
+            "amount": "3.33",
+            "currency": "TST",
+            "formatted": "£3.3333333333333 TST"
+        }
+    },
+    {
+        "value": 3.3333333333333335,
+        "format": null,
+        "money": {
+            "amount": "3.33",
+            "currency": null,
+            "formatted": "3.33"
+        }
+    },
+    {
+        "value": 1.0,
+        "format": "1,000.00",
+        "money": {
+            "amount": "1.00",
+            "currency": "TST",
+            "formatted": "£1.00 TST"
+        }
+    },
+    {
+        "value": 1.0,
+        "format": "1.000,00",
+        "money": {
+            "amount": "1.00",
+            "currency": "TST",
+            "formatted": "£1,00 TST"
+        }
+    },
+    {
+        "value": 1.0,
+        "format": "1 000,00",
+        "money": {
+            "amount": "1.00",
+            "currency": "TST",
+            "formatted": "£1,00 TST"
+        }
+    },
+    {
+        "value": 1.0,
+        "format": "1 000.00",
+        "money": {
+            "amount": "1.00",
+            "currency": "TST",
+            "formatted": "£1.00 TST"
+        }
+    },
+    {
+        "value": 1.0,
+        "format": "unknown",
+        "money": {
+            "amount": "1.00",
+            "currency": "TST",
+            "formatted": "£1 TST"
+        }
+    },
+    {
+        "value": 1.0,
+        "format": null,
+        "money": {
+            "amount": "1.00",
+            "currency": null,
+            "formatted": "1.00"
+        }
+    }
+]

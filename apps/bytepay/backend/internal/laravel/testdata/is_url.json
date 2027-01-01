@@ -1,0 +1,152 @@
+[
+    {
+        "in": "https://example.com",
+        "any": true,
+        "https": true
+    },
+    {
+        "in": "http://example.com/path?x=1#frag",
+        "any": true,
+        "https": false
+    },
+    {
+        "in": "https://fcm.googleapis.com/fcm/send/abc:def-ghi_jkl",
+        "any": true,
+        "https": true
+    },
+    {
+        "in": "https://updates.push.services.mozilla.com/wpush/v2/gAAAAABk",
+        "any": true,
+        "https": true
+    },
+    {
+        "in": "https://web.push.apple.com/QGuQ-12",
+        "any": true,
+        "https": true
+    },
+    {
+        "in": "ftp://files.example.org",
+        "any": true,
+        "https": false
+    },
+    {
+        "in": "example.com",
+        "any": false,
+        "https": false
+    },
+    {
+        "in": "https://",
+        "any": false,
+        "https": false
+    },
+    {
+        "in": "https://exa mple.com",
+        "any": false,
+        "https": false
+    },
+    {
+        "in": "javascript:alert(1)",
+        "any": false,
+        "https": false
+    },
+    {
+        "in": "https://localhost",
+        "any": true,
+        "https": true
+    },
+    {
+        "in": "https://127.0.0.1:8443/x",
+        "any": true,
+        "https": true
+    },
+    {
+        "in": "https://[::1]/a",
+        "any": true,
+        "https": true
+    },
+    {
+        "in": "https://xn--bcher-kva.example/",
+        "any": true,
+        "https": true
+    },
+    {
+        "in": "https://bücher.example/",
+        "any": true,
+        "https": true
+    },
+    {
+        "in": "https://user:pass@host.example",
+        "any": true,
+        "https": true
+    },
+    {
+        "in": "https://example.com\n",
+        "any": true,
+        "https": true
+    },
+    {
+        "in": "https://example.com/%zz",
+        "any": false,
+        "https": false
+    },
+    {
+        "in": "https://example.com/%20ok",
+        "any": true,
+        "https": true
+    },
+    {
+        "in": "HTTPS://EXAMPLE.COM",
+        "any": true,
+        "https": true
+    },
+    {
+        "in": "mailto://x@y.z",
+        "any": true,
+        "https": false
+    },
+    {
+        "in": "https://a_b.example",
+        "any": true,
+        "https": true
+    },
+    {
+        "in": "https://-a.example",
+        "any": true,
+        "https": true
+    },
+    {
+        "in": "https://example.com:99999",
+        "any": true,
+        "https": true
+    },
+    {
+        "in": "https://e.com/?q=[1]",
+        "any": true,
+        "https": true
+    },
+    {
+        "in": "unknownproto://x.y",
+        "any": false,
+        "https": false
+    },
+    {
+        "in": "https://billing.nodebyte.test/account/discord/callback",
+        "any": true,
+        "https": true
+    },
+    {
+        "in": "http://a.b.c.d.e",
+        "any": true,
+        "https": false
+    },
+    {
+        "in": "https://example.com.",
+        "any": true,
+        "https": true
+    },
+    {
+        "in": "https://1.2.3",
+        "any": true,
+        "https": true
+    }
+]

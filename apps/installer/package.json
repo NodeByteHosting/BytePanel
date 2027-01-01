@@ -1,0 +1,28 @@
+{
+  "name": "@bytepanel/installer",
+  "version": "1.0.0-beta2",
+  "private": true,
+  "description": "BytePanel's web installer: installs, updates and removes modules on a server.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "dev": "bun run src/index.ts --source ../.. --dir .dev --local",
+    "build": "bun run scripts/build.ts",
+    "pack": "bun run scripts/pack.ts",
+    "updates-api": "bun run scripts/updates-api.ts",
+    "smoke": "bun run scripts/smoke.ts",
+    "types": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.4",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^7.0.2"
+  }
+}

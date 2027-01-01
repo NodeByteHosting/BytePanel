@@ -1,0 +1,34 @@
+[
+    {
+        "src": "Hello <b>there</b>\n\n<div>block</div>\n\nafter",
+        "html": "<p>Hello there</p>\n\n<p>after</p>\n"
+    },
+    {
+        "src": "[x](javascript:alert(1)) and ![i](data:image/png;base64,AA) and ![j](data:text/html,AA) [ok](https://a.b) [v](VBScript:x) [f](file:///etc)",
+        "html": "<p><a>x</a> and <img src=\"data:image/png;base64,AA\" alt=\"i\" /> and <img src=\"\" alt=\"j\" /> <a href=\"https://a.b\">ok</a> <a>v</a> <a>f</a></p>\n"
+    },
+    {
+        "src": "Line1\nLine2",
+        "html": "<p>Line1\nLine2</p>\n"
+    },
+    {
+        "src": "<script>alert(1)</script>",
+        "html": ""
+    },
+    {
+        "src": "a <!-- c --> b",
+        "html": "<p>a  b</p>\n"
+    },
+    {
+        "src": "- one\n- two\n\n| a | b |\n|---|---|\n| 1 | 2 |",
+        "html": "<ul>\n<li>one</li>\n<li>two</li>\n</ul>\n<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</tbody>\n</table>\n"
+    },
+    {
+        "src": "<div>\nonly html\n</div>",
+        "html": ""
+    },
+    {
+        "src": "www.example.com and https://x.y/z?q=1",
+        "html": "<p><a href=\"http://www.example.com\">www.example.com</a> and <a href=\"https://x.y/z?q=1\">https://x.y/z?q=1</a></p>\n"
+    }
+]

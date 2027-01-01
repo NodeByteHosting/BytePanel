@@ -1,0 +1,97 @@
+[
+    {
+        "raw": "",
+        "parsed": "",
+        "cleaned": ""
+    },
+    {
+        "raw": "a=1&b=2",
+        "parsed": "a=1&b=2",
+        "cleaned": "a=1&b=2"
+    },
+    {
+        "raw": "a=1&a=2",
+        "parsed": "a=2",
+        "cleaned": "a=2"
+    },
+    {
+        "raw": "a[]=1&a[]=2&a[5]=x&a[]=y",
+        "parsed": "a%5B0%5D=1&a%5B1%5D=2&a%5B5%5D=x&a%5B6%5D=y",
+        "cleaned": "a%5B0%5D=1&a%5B1%5D=2&a%5B5%5D=x&a%5B6%5D=y"
+    },
+    {
+        "raw": "a[b][c]=1&a[b][d]=2&a[b]=3",
+        "parsed": "a%5Bb%5D=3",
+        "cleaned": "a%5Bb%5D=3"
+    },
+    {
+        "raw": "a=1&a[x]=2",
+        "parsed": "a%5Bx%5D=2",
+        "cleaned": "a%5Bx%5D=2"
+    },
+    {
+        "raw": "first.name=Jo&last name=Do&x.y[z.w]=1",
+        "parsed": "first_name=Jo&last_name=Do&x_y%5Bz.w%5D=1",
+        "cleaned": "first_name=Jo&last_name=Do&x_y%5Bz.w%5D=1"
+    },
+    {
+        "raw": "a[b=1&c[=2&d]=3",
+        "parsed": "a_b=1&c_=2&d%5D=3",
+        "cleaned": "a_b=1&c_=2&d%5D=3"
+    },
+    {
+        "raw": "  lead=1&=skip&noval&empty=&space=%20%20&plus=a+b",
+        "parsed": "lead=1&noval=&empty=&space=++&plus=a+b",
+        "cleaned": "lead=1&plus=a+b"
+    },
+    {
+        "raw": "q=%E2%9C%93+%26+%3D&tilde=~&star=*&utf=caf%C3%A9",
+        "parsed": "q=%E2%9C%93+%26+%3D&tilde=%7E&star=%2A&utf=caf%C3%A9",
+        "cleaned": "q=%E2%9C%93+%26+%3D&tilde=%7E&star=%2A&utf=caf%C3%A9"
+    },
+    {
+        "raw": "bad=%zz%4&pct=100%25",
+        "parsed": "bad=%25zz%254&pct=100%25",
+        "cleaned": "bad=%25zz%254&pct=100%25"
+    },
+    {
+        "raw": "password=%20keep%20&nested[password]=%20trim%20&password_confirmation=+x+",
+        "parsed": "password=+keep+&nested%5Bpassword%5D=+trim+&password_confirmation=+x+",
+        "cleaned": "password=+keep+&nested%5Bpassword%5D=trim&password_confirmation=+x+"
+    },
+    {
+        "raw": "a[0]=x&a[01]=y&a[-1]=z&a[-0]=w&a[]=v",
+        "parsed": "a%5B0%5D=x&a%5B01%5D=y&a%5B-1%5D=z&a%5B-0%5D=w&a%5B1%5D=v",
+        "cleaned": "a%5B0%5D=x&a%5B01%5D=y&a%5B-1%5D=z&a%5B-0%5D=w&a%5B1%5D=v"
+    },
+    {
+        "raw": "a[b][]=1&a[b][]=2&a[][c]=3",
+        "parsed": "a%5Bb%5D%5B0%5D=1&a%5Bb%5D%5B1%5D=2&a%5B0%5D%5Bc%5D=3",
+        "cleaned": "a%5Bb%5D%5B0%5D=1&a%5Bb%5D%5B1%5D=2&a%5B0%5D%5Bc%5D=3"
+    },
+    {
+        "raw": "redirect=https%3A%2F%2Fexample.com%2F%3Fa%3D1%26b%3D2",
+        "parsed": "redirect=https%3A%2F%2Fexample.com%2F%3Fa%3D1%26b%3D2",
+        "cleaned": "redirect=https%3A%2F%2Fexample.com%2F%3Fa%3D1%26b%3D2"
+    },
+    {
+        "raw": "a[b]c=1&d[e][f]g[h]=2",
+        "parsed": "a%5Bb%5D=1&d%5Be%5D%5Bf%5D=2",
+        "cleaned": "a%5Bb%5D=1&d%5Be%5D%5Bf%5D=2"
+    },
+    {
+        "raw": "k%5Bx%5D=1&k[y]=2",
+        "parsed": "k%5Bx%5D=1&k%5By%5D=2",
+        "cleaned": "k%5Bx%5D=1&k%5By%5D=2"
+    },
+    {
+        "raw": "0=zero&1=one&x=y",
+        "parsed": "0=zero&1=one&x=y",
+        "cleaned": "0=zero&1=one&x=y"
+    },
+    {
+        "raw": "state=abc&code=def&scope=read+write",
+        "parsed": "state=abc&code=def&scope=read+write",
+        "cleaned": "state=abc&code=def&scope=read+write"
+    }
+]

@@ -1,0 +1,78 @@
+[
+    {
+        "src": "# Maintenance window\n\nWe will upgrade **all nodes** on _Saturday_.\n\n- Game servers: 10 minutes\n- VPS: none\n\nSee [status](https://status.nodebyte.host) or email [us](mailto:support@nodebyte.host).",
+        "html": "<h1>Maintenance window</h1>\n<p>We will upgrade <strong>all nodes</strong> on <em>Saturday</em>.</p>\n<ul>\n<li>Game servers: 10 minutes</li>\n<li>VPS: none</li>\n</ul>\n<p>See <a href=\"https://status.nodebyte.host\" rel=\"noopener noreferrer\">status</a> or email <a href=\"mailto:support&#64;nodebyte.host\" rel=\"noopener noreferrer\">us</a>.</p>"
+    },
+    {
+        "src": "## Prices\n\n| Plan | Price |\n|:--|--:|\n| Lite | £2.50 |\n| Plus | £5 |\n\n> Prices include VAT.\n\n```\ncode <b>here</b>\n```\n\nInline `code` & stuff.",
+        "html": "<h2>Prices</h2>\n<table>\n<thead>\n<tr>\n<th align=\"left\">Plan</th>\n<th align=\"right\">Price</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td align=\"left\">Lite</td>\n<td align=\"right\">£2.50</td>\n</tr>\n<tr>\n<td align=\"left\">Plus</td>\n<td align=\"right\">£5</td>\n</tr>\n</tbody>\n</table>\n<blockquote>\n<p>Prices include VAT.</p>\n</blockquote>\n<pre><code>code &lt;b&gt;here&lt;/b&gt;\n</code></pre>\n<p>Inline <code>code</code> &amp; stuff.</p>"
+    },
+    {
+        "src": "Click [here](javascript:alert(1)) or ![x](data:image/png;base64,iVBOR) or ![y](javascript:x) and [rel](/docs/start?x=1#y).",
+        "html": "<p>Click <a rel=\"noopener noreferrer\">here</a> or <img src=\"data:image/png;base64,iVBOR\" alt=\"x\" /> or <img alt=\"y\" /> and <a href=\"/docs/start?x&#61;1#y\" rel=\"noopener noreferrer\">rel</a>.</p>"
+    },
+    {
+        "src": "<p>Hello <strong onclick=\"x()\">there</strong></p><script>alert(1)</script><iframe src=\"https://evil\"></iframe>",
+        "html": "<p>Hello <strong>there</strong></p>"
+    },
+    {
+        "src": "<div class=\"note\" style=\"color:red\" data-x=\"1\" id=\"n1\" title='a \"b\" `c`'>Note &amp; more &lt;tags&gt; ©</div>",
+        "html": "<div id=\"n1\" title=\"a &#34;b&#34; &#96;c&#96; \">Note &amp; more &lt;tags&gt; ©</div>"
+    },
+    {
+        "src": "<p>Para one<p>Para two</p><ul><li>a<li>b</ul><br><hr><img src=\"https://x.y/i.png\" alt=\"pic\" width=\"10\">",
+        "html": "<p>Para one</p><p>Para two</p><ul><li>a</li><li>b</li></ul><br /><hr /><img src=\"https://x.y/i.png\" alt=\"pic\" width=\"10\" />"
+    },
+    {
+        "src": "<a href=\"https://example.com\" target=\"_blank\">Link</a> <a href=\"HTTPS://EXAMPLE.COM\">Upper</a> <a href=\"//proto.example/x\">proto</a> <a href=\"ftp://x\">ftp</a>",
+        "html": "<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\">Link</a> <a rel=\"noopener noreferrer\">Upper</a> <a href=\"//proto.example/x\" rel=\"noopener noreferrer\">proto</a> <a rel=\"noopener noreferrer\">ftp</a>"
+    },
+    {
+        "src": "<A HREF=\"https://x.example\">caps</A><!-- a comment --><style>p{}</style><b>bold</b>",
+        "html": "<a href=\"https://x.example\" rel=\"noopener noreferrer\">caps</a><b>bold</b>"
+    },
+    {
+        "src": "<table><tr><td>cell</td></tr></table>",
+        "html": "<table><tr><td>cell</td></tr></table>"
+    },
+    {
+        "src": "Plain text with an email user@example.com and 1 + 1 = 2 and ＜full＞",
+        "html": "<p>Plain text with an email <a href=\"mailto:user&#64;example.com\" rel=\"noopener noreferrer\">user&#64;example.com</a> and 1 &#43; 1 &#61; 2 and &#xFF1C;full&#xFF1E;</p>"
+    },
+    {
+        "src": "<p>Nested <em>em <strong>strong</em> text</strong></p>",
+        "html": "<p>Nested <em>em <strong>strong</strong></em> text</p>"
+    },
+    {
+        "src": "<img src=\"data:text/html;base64,PHN\"><img src=\"/local.png\"><video src=\"https://v.example/a.mp4\" controls></video>",
+        "html": "<img src=\"data:text/html;base64,PHN\" /><img src=\"/local.png\" /><video src=\"https://v.example/a.mp4\" controls></video>"
+    },
+    {
+        "src": "<a href=\"https://exa mple.com/a b\">space</a> <a href=\"https://example.com/a b\">path space</a> <a href=\"http:/x\">bad</a>",
+        "html": "<a rel=\"noopener noreferrer\">space</a> <a href=\"https://example.com/a%20b\" rel=\"noopener noreferrer\">path space</a> <a rel=\"noopener noreferrer\">bad</a>"
+    },
+    {
+        "src": "   ",
+        "html": ""
+    },
+    {
+        "src": "<details><summary>More</summary>Hidden text</details><mark>marked</mark><kbd>Ctrl</kbd>",
+        "html": "<details><summary>More</summary>Hidden text</details><mark>marked</mark><kbd>Ctrl</kbd>"
+    },
+    {
+        "src": "Line one\nLine two\n\n* star list\n* item **bold**\n\n1. one\n2. two",
+        "html": "<p>Line one\nLine two</p>\n<ul>\n<li>star list</li>\n<li>item <strong>bold</strong></li>\n</ul>\n<ol>\n<li>one</li>\n<li>two</li>\n</ol>"
+    },
+    {
+        "src": "<form action=\"https://x\"><input type=\"text\" name=\"q\"><button>Go</button></form>",
+        "html": ""
+    },
+    {
+        "src": "<svg><circle r=\"1\"></circle></svg><math><mi>x</mi></math>text",
+        "html": "text"
+    },
+    {
+        "src": "<p title=\"=+@\">attr chars</p><span lang=\"en\" dir=\"rtl\">span</span>",
+        "html": "<p title=\"&#61;&#43;&#64;\">attr chars</p><span lang=\"en\" dir=\"rtl\">span</span>"
+    }
+]

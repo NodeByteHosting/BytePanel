@@ -1,0 +1,163 @@
+{
+    "Affiliates": [
+        {
+            "name": "2024_12_25_075634_create_ext_affiliates_table",
+            "up": [
+                "create table `ext_affiliates` (`id` bigint unsigned not null auto_increment primary key, `user_id` bigint unsigned not null, `code` varchar(255) not null, `enabled` tinyint(1) not null default '1', `reward` int unsigned null, `discount` int unsigned null, `visitors` int unsigned not null default '0', `signups` int unsigned not null default '0', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_uca1400_ai_ci'",
+                "alter table `ext_affiliates` add constraint `ext_affiliates_user_id_foreign` foreign key (`user_id`) references `users` (`id`) on delete cascade",
+                "alter table `ext_affiliates` add unique `ext_affiliates_code_unique`(`code`)"
+            ],
+            "down": [
+                "drop table if exists `ext_affiliates`"
+            ]
+        },
+        {
+            "name": "2025_01_31_155928_create_ext_affiliate_orders_table",
+            "up": [
+                "create table `ext_affiliate_orders` (`id` bigint unsigned not null auto_increment primary key, `affiliate_id` bigint unsigned not null, `order_id` bigint unsigned not null) default character set utf8mb4 collate 'utf8mb4_uca1400_ai_ci'",
+                "alter table `ext_affiliate_orders` add constraint `ext_affiliate_orders_affiliate_id_foreign` foreign key (`affiliate_id`) references `ext_affiliates` (`id`) on delete cascade",
+                "alter table `ext_affiliate_orders` add constraint `ext_affiliate_orders_order_id_foreign` foreign key (`order_id`) references `orders` (`id`) on delete cascade",
+                "alter table `ext_affiliate_orders` add unique `ext_affiliate_orders_order_id_unique`(`order_id`)"
+            ],
+            "down": [
+                "drop table if exists `ext_affiliate_orders`"
+            ]
+        }
+    ],
+    "Announcements": [
+        {
+            "name": "2024_10_19_095356_create_ext_announcements_table",
+            "up": [
+                "create table `ext_announcements` (`id` bigint unsigned not null auto_increment primary key, `title` varchar(255) not null, `description` varchar(255) not null, `content` text not null, `is_active` tinyint(1) not null default '1', `published_at` datetime null, `slug` varchar(255) not null, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_uca1400_ai_ci'",
+                "alter table `ext_announcements` add unique `ext_announcements_slug_unique`(`slug`)"
+            ],
+            "down": [
+                "drop table if exists `ext_announcements`"
+            ]
+        }
+    ],
+    "Discord": [
+        {
+            "name": "2024_01_01_000000_create_ext_discord_users_table",
+            "up": [
+                "create table `ext_discord_users` (`id` bigint unsigned not null auto_increment primary key, `user_id` bigint unsigned not null, `discord_id` varchar(255) not null, `discord_username` varchar(255) not null, `discord_discriminator` varchar(255) not null default '0', `discord_avatar` varchar(255) null, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_uca1400_ai_ci'",
+                "alter table `ext_discord_users` add constraint `ext_discord_users_user_id_foreign` foreign key (`user_id`) references `users` (`id`) on delete cascade",
+                "alter table `ext_discord_users` add unique `ext_discord_users_discord_id_unique`(`discord_id`)"
+            ],
+            "down": [
+                "drop table if exists `ext_discord_users`"
+            ]
+        },
+        {
+            "name": "2024_03_19_000000_create_discord_templates_table",
+            "up": [
+                "create table `discord_templates` (`id` bigint unsigned not null auto_increment primary key, `name` varchar(255) not null, `embed_data` json not null, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_uca1400_ai_ci'"
+            ],
+            "down": [
+                "drop table if exists `discord_templates`"
+            ]
+        }
+    ],
+    "FreeTrial": [
+        {
+            "name": "2024_11_16_000001_create_ext_free_trials_table",
+            "up": [
+                "create table `ext_free_trials` (`id` bigint unsigned not null auto_increment primary key, `name` varchar(255) not null, `description` text null, `product_id` bigint unsigned not null, `plan_id` bigint unsigned not null, `duration` int not null default '1', `duration_unit` enum('minute', 'hour', 'day') not null default 'day', `limit_per_user` int not null default '1', `enabled` tinyint(1) not null default '1', `sort` tinyint unsigned null, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_uca1400_ai_ci'",
+                "alter table `ext_free_trials` add constraint `ext_free_trials_product_id_foreign` foreign key (`product_id`) references `products` (`id`) on delete cascade",
+                "alter table `ext_free_trials` add constraint `ext_free_trials_plan_id_foreign` foreign key (`plan_id`) references `plans` (`id`) on delete cascade",
+                "create table `ext_free_trial_usages` (`id` bigint unsigned not null auto_increment primary key, `free_trial_id` bigint unsigned not null, `user_id` bigint unsigned not null, `service_id` bigint unsigned null, `activated_at` timestamp not null, `expires_at` timestamp not null, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_uca1400_ai_ci'",
+                "alter table `ext_free_trial_usages` add constraint `ext_free_trial_usages_free_trial_id_foreign` foreign key (`free_trial_id`) references `ext_free_trials` (`id`) on delete cascade",
+                "alter table `ext_free_trial_usages` add constraint `ext_free_trial_usages_user_id_foreign` foreign key (`user_id`) references `users` (`id`) on delete cascade",
+                "alter table `ext_free_trial_usages` add constraint `ext_free_trial_usages_service_id_foreign` foreign key (`service_id`) references `services` (`id`) on delete cascade"
+            ],
+            "down": [
+                "drop table if exists `ext_free_trial_usages`",
+                "drop table if exists `ext_free_trials`"
+            ]
+        },
+        {
+            "name": "2024_11_16_000002_add_columns_to_ext_free_trials_table",
+            "up": [],
+            "down": [
+                "alter table `ext_free_trials` drop foreign key `ext_free_trials_product_id_foreign`",
+                "alter table `ext_free_trials` drop foreign key `ext_free_trials_plan_id_foreign`",
+                "alter table `ext_free_trials` drop `name`, drop `description`, drop `product_id`, drop `plan_id`, drop `duration`, drop `duration_unit`, drop `limit_per_user`, drop `enabled`, drop `sort`",
+                "drop table if exists `ext_free_trial_usages`"
+            ]
+        },
+        {
+            "name": "2024_11_16_000003_add_activation_method_to_ext_free_trials",
+            "up": [
+                "alter table `ext_free_trials` add `activation_method` enum('immediate', 'manual') not null default 'immediate' after `enabled`"
+            ],
+            "down": [
+                "alter table `ext_free_trials` drop `activation_method`"
+            ]
+        },
+        {
+            "name": "2024_11_16_000004_add_show_to_guests_to_ext_free_trials",
+            "up": [
+                "alter table `ext_free_trials` add `show_to_guests` tinyint(1) not null default '0' after `enabled`"
+            ],
+            "down": [
+                "alter table `ext_free_trials` drop `show_to_guests`"
+            ]
+        },
+        {
+            "name": "2024_11_20_000001_add_show_to_guests_column_fix",
+            "up": [],
+            "down": [
+                "alter table `ext_free_trials` drop `show_to_guests`"
+            ]
+        },
+        {
+            "name": "2024_11_20_000002_add_ip_tracking_to_free_trial_usages",
+            "up": [
+                "alter table `ext_free_trial_usages` add `ip_address` varchar(45) null after `user_id`",
+                "alter table `ext_free_trial_usages` add index `ext_free_trial_usages_ip_address_index`(`ip_address`)"
+            ],
+            "down": [
+                "alter table `ext_free_trial_usages` drop index `ext_free_trial_usages_ip_address_index`",
+                "alter table `ext_free_trial_usages` drop `ip_address`"
+            ]
+        },
+        {
+            "name": "2024_11_20_000003_add_slug_to_ext_free_trials",
+            "up": [
+                "alter table `ext_free_trials` add `slug` varchar(255) null after `name`",
+                "alter table `ext_free_trials` add unique `ext_free_trials_slug_unique`(`slug`)"
+            ],
+            "down": [
+                "alter table `ext_free_trials` drop `slug`"
+            ]
+        },
+        {
+            "name": "2024_11_20_000004_add_stock_to_ext_free_trials",
+            "up": [
+                "alter table `ext_free_trials` add `stock` int unsigned null after `limit_per_user`"
+            ],
+            "down": [
+                "alter table `ext_free_trials` drop `stock`"
+            ]
+        }
+    ],
+    "Knowledgebase": [
+        {
+            "name": "2025_11_01_000001_create_ext_kb_tables",
+            "up": [
+                "create table `ext_kb_categories` (`id` bigint unsigned not null auto_increment primary key, `parent_id` bigint unsigned null, `name` varchar(255) not null, `slug` varchar(255) not null, `description` text null, `is_active` tinyint(1) not null default '1', `sort_order` int unsigned not null default '0', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_uca1400_ai_ci'",
+                "alter table `ext_kb_categories` add constraint `ext_kb_categories_parent_id_foreign` foreign key (`parent_id`) references `ext_kb_categories` (`id`) on delete set null",
+                "alter table `ext_kb_categories` add index `ext_kb_categories_is_active_index`(`is_active`)",
+                "alter table `ext_kb_categories` add index `ext_kb_categories_sort_order_index`(`sort_order`)",
+                "alter table `ext_kb_categories` add unique `ext_kb_categories_slug_unique`(`slug`)",
+                "create table `ext_kb_articles` (`id` bigint unsigned not null auto_increment primary key, `category_id` bigint unsigned not null, `title` varchar(255) not null, `slug` varchar(255) not null, `summary` varchar(255) null, `content` longtext not null, `is_active` tinyint(1) not null default '1', `sort_order` int unsigned not null default '0', `published_at` timestamp null, `view_count` bigint unsigned not null default '0', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_uca1400_ai_ci'",
+                "alter table `ext_kb_articles` add constraint `ext_kb_articles_category_id_foreign` foreign key (`category_id`) references `ext_kb_categories` (`id`) on delete cascade",
+                "alter table `ext_kb_articles` add index `ext_kb_articles_category_id_is_active_index`(`category_id`, `is_active`)",
+                "alter table `ext_kb_articles` add index `ext_kb_articles_published_at_index`(`published_at`)",
+                "alter table `ext_kb_articles` add index `ext_kb_articles_sort_order_index`(`sort_order`)",
+                "alter table `ext_kb_articles` add unique `ext_kb_articles_slug_unique`(`slug`)"
+            ],
+            "down": []
+        }
+    ]
+}

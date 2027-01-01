@@ -1,0 +1,26 @@
+[
+    {
+        "in": "Thanks, that fixed it!\n\nOn Mon, Nov 3, 2026 at 10:00 AM Support <support@example.com> wrote:\n> Please try restarting.\n> Cheers",
+        "out": "Thanks, that fixed it!"
+    },
+    {
+        "in": "Still broken.\r\n\r\n-- \r\nAda\r\nSent from my iPhone",
+        "out": "Still broken."
+    },
+    {
+        "in": "Reply line one\nline two\n\nFrom: Support <support@example.com>\nSent: Monday\nSubject: Re: help\n\nold text",
+        "out": "Reply line one\nline two"
+    },
+    {
+        "in": "On Tue, Nov 4, 2026 at 9:00 AM Very Long Name\n<someone@example.com> wrote:\n> quoted\n\nTop posting after quote",
+        "out": "Top posting after quote"
+    },
+    {
+        "in": "Just text, no quotes",
+        "out": "Just text, no quotes"
+    },
+    {
+        "in": "> only quoted\n> more",
+        "out": ""
+    }
+]
